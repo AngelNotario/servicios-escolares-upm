@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\Enums\EstadoTramite;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +24,8 @@ return new class extends Migration
             $table->index('created_at');
         });
 
-        $estados = "'".implode("','", EstadoTramite::valores())."'";
+        // Estados de la primera versión (5). La migración 000500 los amplía a los 7 acordados (S1-03).
+        $estados = "'recibido','en_revision','listo','entregado','rechazado'";
         DB::statement("ALTER TABLE tramites ADD CONSTRAINT tramites_estado_check CHECK (estado IN ({$estados}))");
     }
 

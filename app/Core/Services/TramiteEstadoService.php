@@ -3,6 +3,7 @@
 namespace App\Core\Services;
 
 use App\Core\Enums\EstadoTramite;
+use App\Core\Enums\Permiso;
 use App\Core\Events\TramiteCambioEstado;
 use App\Core\Exceptions\TransicionInvalidaException;
 use App\Core\Models\TipoTramite;
@@ -28,7 +29,9 @@ class TramiteEstadoService
      */
     public function iniciar(TipoTramite $tipo, User $solicitante, array $datos = [], ?string $periodo = null): Tramite
     {
-        $this->autorizar($solicitante, EstadoTramite::Recibido);
+        if (! $solicitante->can(Permiso::TramitesCrear->value)) {
+            throw new AuthorizationException('No tienes permiso para crear trámites.');
+        }
 
         return DB::transaction(function () use ($tipo, $solicitante, $datos, $periodo): Tramite {
             $tramite = new Tramite([
@@ -50,6 +53,8 @@ class TramiteEstadoService
     /**
      * Cambia el estado de un trámite existente.
      *
+     * @param  string|null  $motivo  Obligatorio al rechazar y al pedir información (qué falta).
+     *
      * @throws TransicionInvalidaException
      * @throws AuthorizationException
      */
@@ -61,17 +66,18 @@ class TramiteEstadoService
             throw TransicionInvalidaException::faltaMotivo($destino);
         }
 
-        $this->autorizar($por, $destino);
-
         return DB::transaction(function () use ($tramite, $destino, $por, $motivo): Tramite {
             // Releer con bloqueo: si dos personas actúan a la vez, la segunda ve el estado ya cambiado.
             /** @var Tramite $actual */
             $actual = Tramite::query()->whereKey($tramite->getKey())->lockForUpdate()->firstOrFail();
             $origen = $actual->estado;
 
-            if (! $origen->puedeIrA($destino)) {
+            $permiso = $origen->permisoPara($destino);
+            if ($permiso === null) {
                 throw TransicionInvalidaException::entre($origen, $destino);
             }
+
+            $this->autorizar($por, $permiso, $actual, $destino);
 
             Tramite::conCambioDeEstadoAutorizado(function () use ($actual, $destino): void {
                 $actual->estado = $destino;
@@ -86,12 +92,15 @@ class TramiteEstadoService
         });
     }
 
-    private function autorizar(User $usuario, EstadoTramite $destino): void
+    private function autorizar(User $usuario, Permiso $permiso, Tramite $tramite, EstadoTramite $destino): void
     {
-        $permiso = $destino->permisoParaLlegar()->value;
-
-        if (! $usuario->can($permiso)) {
+        if (! $usuario->can($permiso->value)) {
             throw new AuthorizationException("No tienes permiso para pasar trámites a «{$destino->etiqueta()}».");
+        }
+
+        // Completar información es acción del solicitante sobre SU trámite.
+        if ($permiso === Permiso::TramitesCompletarInformacion && $tramite->solicitante_id !== $usuario->id) {
+            throw new AuthorizationException('Solo quien hizo la solicitud puede completar la información.');
         }
     }
 

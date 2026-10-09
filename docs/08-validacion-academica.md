@@ -6,7 +6,7 @@
 1. **Bandeja**: trámites `recibido` y `en_revision`, filtrables por eje, tipo, antigüedad; resalta los que exceden `dias_atencion`.
 2. **Revisión**: datos del solicitante, documentos (con estado de verificación de M4), resultado de reglas, historial.
 3. **Evaluación**: ejecuta reglas en servidor y guarda cada resultado en `validaciones_academicas`.
-4. **Decisión**: aprobar (si todas las obligatorias cumplen) o rechazar con motivo. Ambas pasan por `TramiteEstadoService`.
+4. **Decisión**: aprobar (si todas las obligatorias cumplen), **pedir información** (indicando qué falta; el trámite pasa a *espera de información* hasta que el alumno complete) o rechazar con motivo. Todo pasa por `TramiteEstadoService`.
 
 ## Motor de reglas
 ```php
@@ -57,4 +57,4 @@ Formato: una fila por caso. Lo que la persona diga va en sus palabras en la minu
 **Preguntas para S1-10:** ¿qué hace a un alumno *no promovido* (n.º de materias reprobadas, extraordinarios, recursamiento)? ¿quién captura calificaciones y cuándo se cierran? ¿qué excepciones existen y quién las autoriza?
 
 ## Métrica
-Tiempo de validación por expediente = `en_revision.created_at → (listo|rechazado).created_at` desde `tramite_historial`.
+Tiempo de validación por expediente = de la primera entrada a `en_revision` hasta `listo_para_entrega` o `rechazado`, desde `tramite_historial`, **descontando los periodos en `espera_informacion`** (ese tiempo depende del alumno, no del área). Propuesta a validar con el área (doc 10).

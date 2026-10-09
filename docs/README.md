@@ -9,7 +9,7 @@ Fuente de verdad del proyecto. Todo lo que diga "PENDIENTE DE LEVANTAMIENTO" no 
 | 02 | [Estructura del proyecto (carpetas)](02-estructura-proyecto.md) | S2-05 | Implementada |
 | 03 | [Plan de desarrollo por sprints](03-plan-desarrollo.md) | — | Vigente |
 | 04 | [Modelo de datos (ER)](04-modelo-datos.md) | S1-05 | Core implementado · faltan P2, P14 |
-| 05 | [Estados del trámite y folio](05-tramite-estados-y-folio.md) | S1-02, S1-03 | Implementado y probado · falta P7, P13 |
+| 05 | [Estados del trámite y folio](05-tramite-estados-y-folio.md) | S1-02, S1-03 | 7 estados implementados y probados · falta P13, P17, P18 |
 | 06 | [Roles y permisos](06-roles-permisos.md) | S1-04 | Implementado y probado · falta P8 |
 | 07 | [Contrato entre módulos](07-contrato-modulos.md) | S1-06 | Interfaces en código · acordar con M1/M3 |
 | 08 | [Módulo 2 · Validación académica](08-validacion-academica.md) | S1-07, S1-09 | Esperando levantamiento (P10, P11) |
@@ -29,8 +29,8 @@ Infraestructura (`infra/`, la ejecuta DII):
 | [Padrón solo lectura](infra/S2-06-padron-solo-lectura.md) | S2-06 | Bloqueado por acceso (P9) |
 
 Carpetas:
-- `levantamiento/` — guion de entrevista, plantilla de minuta, preguntas abiertas (P1–P16).
-- `decisiones/` — ADR: 001 monolito modular · 002 folio + SHA-256 · 003 Laravel 13 / PHP 8.4.
+- `levantamiento/` — guion de entrevista, plantilla de minuta, preguntas abiertas (P1–P18).
+- `decisiones/` — ADR: 001 monolito modular · 002 folio + SHA-256 · 003 Laravel 13 / PHP 8.4 · 004 siete estados.
 - `infra/` — runbooks y SQL de infraestructura.
 
 Regla: cuando cambie una decisión, se actualiza el doc **y** se agrega/edita un ADR. Nada se decide "solo en el chat".

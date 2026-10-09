@@ -7,6 +7,7 @@ namespace App\Core\Enums;
  * usen la misma fuente. Cambiarla = actualizar docs/06-roles-permisos.md.
  *
  * TODO(levantamiento P8): confirmar si la aprobación final es de control escolar o de secretaría académica.
+ * TODO(levantamiento P17): confirmar quién puede cancelar (hoy solo control escolar).
  */
 enum Rol: string
 {
@@ -24,12 +25,15 @@ enum Rol: string
             self::Alumno => [
                 Permiso::TramitesCrear,
                 Permiso::TramitesVerPropios,
+                Permiso::TramitesCompletarInformacion,   // solo sobre sus propios trámites
             ],
             self::ControlEscolar => [
                 Permiso::TramitesVerTodos,
                 Permiso::TramitesTomarRevision,
+                Permiso::TramitesPedirInformacion,
                 Permiso::TramitesValidar,
                 Permiso::TramitesEntregar,
+                Permiso::TramitesCancelar,               // TODO(levantamiento P17): provisional
                 Permiso::DocumentosVerificar,
                 Permiso::DocumentosEmitir,
                 Permiso::IndicadoresVer,

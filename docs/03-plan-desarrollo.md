@@ -8,7 +8,7 @@ Leyenda: `[x]` hecho y verificado · `[~]` propuesta lista / implementado, **fal
 - [ ] S1-10 Entrevistas con Servicios Escolares + revisión del formato SRG-14 → `levantamiento/` *(guion y plantilla de minuta listos; falta agendar — P1, P2)*
 - [ ] S1-01 Catálogo de trámites del MVP (requisitos y etapas) *(tabla `tipos_tramite` lista; contenido depende de S1-10)*
 - [x] S1-02 Formato del folio SE-2026-XXXX y reglas de generación/unicidad → doc 05 *(implementado y probado con concurrencia; P13 abierta)*
-- [~] S1-03 Máquina de estados → doc 05 *(implementada y probada; falta P7)*
+- [~] S1-03 Máquina de estados → doc 05 *(**7 estados del acta** implementados y probados — ADR-004; falta P17 cancelación y P18 plazo de espera)*
 - [~] S1-04 Roles y permisos → doc 06 *(implementados y probados; falta P8)*
 - [~] S1-05 Modelo ER y esquema inicial PostgreSQL → doc 04 *(Core migrado; M2/M4 diseñados; faltan P2, P14)*
 - [~] S1-06 Contrato de intercambio entre módulos → doc 07 *(interfaces en código; acordar con José Alberto)*
@@ -22,7 +22,7 @@ Leyenda: `[x]` hecho y verificado · `[~]` propuesta lista / implementado, **fal
 ## Sprint 2 · Infraestructura y esqueleto (sem 3–4)
 - [x] S2-05 Esqueleto Laravel 13 + Fortify + Bootstrap + spatie/permission + estructura de módulos (doc 02)
 - [x] Migraciones Core: users, roles, tipos_tramite, tramites, tramite_historial, folio_consecutivos
-- [x] `FolioService` + `TramiteEstadoService` con pruebas (concurrencia de folio, transiciones inválidas) — 66 pruebas en verde
+- [x] `FolioService` + `TramiteEstadoService` con pruebas (concurrencia de folio, transiciones inválidas) — 100 pruebas en verde tras pasar a 7 estados
 - [~] S2-04 CI: Pint, Larastan, pruebas con PostgreSQL en GitHub Actions *(workflows listos; se activan al subir el repo a GitHub; despliegue espera runner en el CT)*
 - [~] S2-01/02/03 CT Proxmox, subdominio TLS, PostgreSQL mínimo privilegio + respaldos *(runbooks en `infra/`, SQL probado; ejecuta DII — P16)*
 - [~] S2-06 Padrón solo lectura *(contrato + fake + `padron:probar` hechos; solicitud a DII redactada; bloqueado por P9)*
@@ -32,7 +32,7 @@ Leyenda: `[x]` hecho y verificado · `[~]` propuesta lista / implementado, **fal
 - [ ] Vista de revisión de expediente (datos + documentos + historial)
 - [ ] Motor de reglas: interfaz `ReglaAcademica`, resultado {cumple, motivo, severidad}
 - [ ] Reglas de Ingreso acordadas en S1-07 (incl. candado del certificado de bachillerato con tolerancia)
-- [ ] Aprobar / rechazar con motivo → `TramiteEstadoService`; notificación por correo institucional
+- [ ] Aprobar / pedir información (qué falta) / rechazar con motivo → `TramiteEstadoService`; notificación por correo institucional
 
 ## Sprint 4 · M2 Reinscripción/Calificaciones + M4 verificación documental (sem 7–8)
 - [ ] Reglas de Reinscripción (promovido/no promovido desde calificaciones del padrón)

@@ -21,8 +21,11 @@ Fuente única de la matriz: `app/Core/Enums/Rol.php` (`permisos()`) y `app/Core/
 | `tramites.ver_propios` | ✔ | | | |
 | `tramites.ver_todos` | | ✔ | ✔ | ✔ |
 | `tramites.tomar_revision` | | ✔ | | |
+| `tramites.pedir_informacion` | | ✔ | | |
+| `tramites.completar_informacion` (solo su trámite) | ✔ | | | |
 | `tramites.validar` (aprobar/rechazar) | | ✔ | ✔ | |
 | `tramites.entregar` | | ✔ | | |
+| `tramites.cancelar` *(provisional P17)* | | ✔ | | |
 | `documentos.verificar` | | ✔ | | |
 | `documentos.emitir` | | ✔ | ✔ | |
 | `documentos.revocar` | | | ✔ | ✔ |
@@ -47,4 +50,7 @@ Decisiones de diseño:
 
 Usuarios demo (solo `APP_ENV=local`, contraseña `password`): `alumno@demo.test`, `control.escolar@demo.test`, `secretaria.academica@demo.test`, `admin@demo.test`.
 
+Qué permiso exige cada transición de estado: doc 05 (§ Transiciones y permisos).
+
 **PENDIENTE (P8):** ¿la aprobación final la hace control escolar, secretaría académica o ambos? ¿Hay separación por carrera?
+**PENDIENTE (P17):** ¿quién puede cancelar (personal, el propio alumno) y desde qué estados?

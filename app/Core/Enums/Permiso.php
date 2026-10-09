@@ -12,8 +12,11 @@ enum Permiso: string
     case TramitesVerPropios = 'tramites.ver_propios';
     case TramitesVerTodos = 'tramites.ver_todos';
     case TramitesTomarRevision = 'tramites.tomar_revision';
+    case TramitesPedirInformacion = 'tramites.pedir_informacion';
+    case TramitesCompletarInformacion = 'tramites.completar_informacion';
     case TramitesValidar = 'tramites.validar';
     case TramitesEntregar = 'tramites.entregar';
+    case TramitesCancelar = 'tramites.cancelar';
     case DocumentosVerificar = 'documentos.verificar';
     case DocumentosEmitir = 'documentos.emitir';
     case DocumentosRevocar = 'documentos.revocar';

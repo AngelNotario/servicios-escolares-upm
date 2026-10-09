@@ -23,7 +23,8 @@ Notas de cada sesión → `levantamiento/AAAA-MM-DD-entrevista-<persona>.md`.
 - ¿Hay requisitos extra (adeudos, pagos, biblioteca)? ¿Excepciones?
 
 ## 5. Estados y folio (S1-02, S1-03)
-- Validar el flujo recibido → revisión → listo → entregado / rechazado. ¿Falta "requiere corrección"?
+- Confirmar los 7 estados acordados (doc 05). **Cancelado:** ¿quién puede cancelar (personal, el alumno)? ¿desde qué estados? ¿se pide motivo? (P17)
+- **Espera de información:** ¿hay plazo para que el alumno complete? ¿qué pasa si no lo hace? (P18)
 - ¿Usan algún folio hoy? ¿Formato SE-2026-XXXX les sirve? ¿Cuántos trámites al año?
 
 ## 6. Documentos emitidos y verificación (S1-08, M4)
