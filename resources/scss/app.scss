@@ -1,0 +1,10 @@
+// Bootstrap 5 con variables propias.
+// TODO(levantamiento): reemplazar por los colores institucionales de la UPM (manual de identidad).
+$primary: #1f3a5f;
+
+@import 'bootstrap/scss/bootstrap';
+
+.card[href]:hover,
+.card[href]:focus-visible {
+    border-color: var(--bs-primary);
+}
