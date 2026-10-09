@@ -1,0 +1,36 @@
+# Documentación — Sistema de Servicios Escolares (UPM)
+
+Fuente de verdad del proyecto. Todo lo que diga "PENDIENTE DE LEVANTAMIENTO" no se programa como regla definitiva hasta confirmarlo con Servicios Escolares (S1-10).
+
+| # | Documento | Tarea Notion | Estado |
+|---|-----------|--------------|--------|
+| 00 | [Visión y alcance](00-vision-alcance.md) | — | Borrador |
+| 01 | [Arquitectura](01-arquitectura.md) | — | Vigente |
+| 02 | [Estructura del proyecto (carpetas)](02-estructura-proyecto.md) | S2-05 | Implementada |
+| 03 | [Plan de desarrollo por sprints](03-plan-desarrollo.md) | — | Vigente |
+| 04 | [Modelo de datos (ER)](04-modelo-datos.md) | S1-05 | Core implementado · faltan P2, P14 |
+| 05 | [Estados del trámite y folio](05-tramite-estados-y-folio.md) | S1-02, S1-03 | Implementado y probado · falta P7, P13 |
+| 06 | [Roles y permisos](06-roles-permisos.md) | S1-04 | Implementado y probado · falta P8 |
+| 07 | [Contrato entre módulos](07-contrato-modulos.md) | S1-06 | Interfaces en código · acordar con M1/M3 |
+| 08 | [Módulo 2 · Validación académica](08-validacion-academica.md) | S1-07, S1-09 | Esperando levantamiento (P10, P11) |
+| 09 | [Módulo 4 · Documentos y verificación](09-documentos-verificacion.md) | S1-08, S1-11 | Flujo diseñado · RENAPO investigado |
+| 10 | [Módulo 4 · Indicadores](10-indicadores.md) | — | Propuesta para validar con el área |
+| 11 | [Convenciones de código y Git](11-convenciones.md) | S2-04 | Vigente |
+| 12 | [Entorno local](12-entorno-local.md) | — | Vigente |
+
+Infraestructura (`infra/`, la ejecuta DII):
+
+| Runbook | Tarea | Estado |
+|---|---|---|
+| [CT en Proxmox](infra/S2-01-ct-proxmox.md) | S2-01 | Listo para ejecutar |
+| [Subdominio con TLS](infra/S2-02-subdominio-tls.md) | S2-02 | Listo para ejecutar |
+| [PostgreSQL producción + respaldos](infra/S2-03-postgresql-produccion.md) | S2-03 | SQL probado |
+| [CI y despliegue](infra/S2-04-despliegue.md) | S2-04 | CI listo · despliegue espera runner |
+| [Padrón solo lectura](infra/S2-06-padron-solo-lectura.md) | S2-06 | Bloqueado por acceso (P9) |
+
+Carpetas:
+- `levantamiento/` — guion de entrevista, plantilla de minuta, preguntas abiertas (P1–P16).
+- `decisiones/` — ADR: 001 monolito modular · 002 folio + SHA-256 · 003 Laravel 13 / PHP 8.4.
+- `infra/` — runbooks y SQL de infraestructura.
+
+Regla: cuando cambie una decisión, se actualiza el doc **y** se agrega/edita un ADR. Nada se decide "solo en el chat".
