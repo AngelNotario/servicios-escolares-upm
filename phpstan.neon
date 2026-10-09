@@ -1,0 +1,9 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - database/seeders
+    # Subir de nivel conforme madure el código (acordado en docs/11-convenciones.md).
+    level: 5

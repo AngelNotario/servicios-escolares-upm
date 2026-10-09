@@ -1,0 +1,27 @@
+# S2-04 · Despliegue al CT desde main.
+#
+# Corre en un runner autoalojado DENTRO del CT (o de la red de la UPM), porque el CT no es
+# accesible desde internet. El runner abre la conexión hacia GitHub; no hay que abrir puertos.
+# Instalación del runner: docs/infra/S2-04-despliegue.md
+#
+# Se activa solo cuando DII define la variable del repositorio DESPLIEGUE_HABILITADO=true.
+name: Despliegue
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  desplegar:
+    if: >-
+      vars.DESPLIEGUE_HABILITADO == 'true' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: [self-hosted, servicios-escolares]
+    environment: produccion
+    timeout-minutes: 15
+    steps:
+      - name: Ejecutar script de despliegue
+        # El runner corre como el usuario «servicios», dueño del código.
+        run: /opt/servicios-escolares/app/scripts/desplegar.sh "${{ github.event.workflow_run.head_sha }}"
