@@ -1,47 +1,83 @@
 # 05 · Estados del trámite y folio (S1-02, S1-03)
 
-**Estado:** propuesta del equipo **implementada y probada** en el Core (S2-05). Falta confirmar P7 y P13 con Servicios Escolares.
+**Estado:** **7 estados acordados en la reunión** (acta, lámina 11 del seminario), implementados y probados. Provisional hasta la entrevista S1-10: quién cancela y desde dónde (P17). Ver [ADR-004](decisiones/ADR-004-siete-estados.md).
+
+> Corrección 2026-10-09: la primera versión tenía 5 estados y llamaba «listo» a «listo para entrega». Se agregaron **espera de información** y **cancelado**, y se renombró `listo` → `listo_para_entrega` (migración `2026_10_09_000500_core_tramites_siete_estados`).
 
 ## Máquina de estados
 
 ```mermaid
 stateDiagram-v2
-    [*] --> recibido : M1 crea solicitud + folio
-    recibido --> en_revision : M2 toma el trámite
-    en_revision --> listo : M2 aprueba y M4 emite documento
-    en_revision --> rechazado : M2 rechaza con motivo
-    recibido --> rechazado : rechazo directo (p. ej. duplicado)
-    listo --> entregado : se registra la entrega
-    rechazado --> [*]
+    [*] --> recibido : M1 crea solicitud y folio
+    recibido --> en_revision : control escolar toma el trámite
+    recibido --> rechazado : motivo obligatorio
+    en_revision --> espera_informacion : pide dato (qué falta, obligatorio)
+    espera_informacion --> en_revision : el alumno completa
+    en_revision --> listo_para_entrega : se valida y M4 emite el documento
+    en_revision --> rechazado : motivo obligatorio
+    listo_para_entrega --> entregado : se registra la entrega
+    recibido --> cancelado : provisional P17
+    en_revision --> cancelado : provisional P17
+    espera_informacion --> cancelado : provisional P17
     entregado --> [*]
+    rechazado --> [*]
+    cancelado --> [*]
 ```
 
-| De → A | Permiso requerido (doc 06) | Roles que lo tienen | Requiere |
+| # | Estado (`valor`) | Significado | Final |
 |---|---|---|---|
-| — → recibido | `tramites.crear` | alumno | — (requisitos de captura los define M1) |
+| 1 | Recibido (`recibido`) | M1 creó la solicitud y su folio | |
+| 2 | En revisión (`en_revision`) | Control escolar valida | |
+| 3 | Espera de información (`espera_informacion`) | Falta un dato o documento del alumno | |
+| 4 | Listo para entrega (`listo_para_entrega`) | Documento emitido | |
+| 5 | Entregado (`entregado`) | Se registró la entrega | ✔ |
+| 6 | Rechazado (`rechazado`) | No procede; motivo obligatorio | ✔ |
+| 7 | Cancelado (`cancelado`) | Se cancela el trámite | ✔ |
+
+## Transiciones y permisos
+El permiso depende del **par origen → destino**, no solo del destino: a *en revisión* se llega cuando control escolar toma el trámite **o** cuando el alumno completa la información.
+
+| De → A | Permiso | Roles | Requiere |
+|---|---|---|---|
+| — → recibido | `tramites.crear` | alumno | — |
 | recibido → en_revision | `tramites.tomar_revision` | control escolar | — |
-| en_revision → listo | `tramites.validar` | control escolar, secretaría académica | reglas obligatorias cumplen + documento emitido (lo verifican M2/M4 antes de llamar) |
-| recibido / en_revision → rechazado | `tramites.validar` | control escolar, secretaría académica | **motivo obligatorio** (no vacío) |
-| listo → entregado | `tramites.entregar` | control escolar | — |
+| recibido → rechazado | `tramites.validar` | control escolar, secretaría académica | **motivo** |
+| en_revision → espera_informacion | `tramites.pedir_informacion` | control escolar | **qué falta** (se guarda como motivo) |
+| espera_informacion → en_revision | `tramites.completar_informacion` | alumno, **solo el solicitante** | — |
+| en_revision → listo_para_entrega | `tramites.validar` | control escolar, secretaría académica | reglas obligatorias cumplen + documento emitido (M2/M4 lo verifican antes de llamar) |
+| en_revision → rechazado | `tramites.validar` | control escolar, secretaría académica | **motivo** |
+| listo_para_entrega → entregado | `tramites.entregar` | control escolar | — |
+| recibido / en_revision / espera_informacion → cancelado | `tramites.cancelar` | control escolar | **provisional (P17)** |
 
-Cualquier otra combinación (25 casos probados) lanza `TransicionInvalidaException`.
+Cualquier otra combinación (49 probadas) lanza `TransicionInvalidaException`.
 
-## Implementación (S2-05)
+**Supuestos provisionales (P17), aislados en `EstadoTramite::cancelacionProvisional()` y `Rol::permisos()`:**
+- Se cancela solo antes de emitir el documento; desde *listo para entrega* no, porque requeriría revocar el documento (M4).
+- Solo cancela control escolar; el alumno no puede cancelar su propio trámite.
+- El motivo de cancelación es opcional.
+
+Decisión de diseño (no regla de negocio): **pedir información exige decir qué falta**, porque el alumno lo necesita para completar y M3 se lo mostrará.
+
+## Implementación
 | Pieza | Archivo |
 |---|---|
-| Enum con transiciones, permiso por destino, etiqueta y color | `app/Core/Enums/EstadoTramite.php` |
+| Enum: 7 estados, transiciones con su permiso, etiqueta y color | `app/Core/Enums/EstadoTramite.php` |
 | Única puerta de cambio: `iniciar()` y `cambiar()` | `app/Core/Services/TramiteEstadoService.php` |
-| Evento (se dispara solo si la transacción se confirma) | `app/Core/Events/TramiteCambioEstado.php` |
+| Evento (solo si la transacción se confirma) | `app/Core/Events/TramiteCambioEstado.php` |
 | Historial de solo inserción | `app/Core/Models/TramiteHistorial.php` + tabla `tramite_historial` |
+| Restricciones en BD | `CHECK` en `tramites.estado`, `tramite_historial.estado_nuevo` y `estado_anterior` |
 
-Garantías (cada una con prueba en `tests/Feature/Core/TramiteEstadoServiceTest.php`):
-1. Transición + historial + evento en **una transacción**; si algo falla no queda nada a medias.
-2. El trámite se relee con `SELECT … FOR UPDATE`: si dos personas actúan a la vez, la segunda ve el estado ya cambiado.
-3. Asignar `$tramite->estado = …` y guardar fuera del servicio lanza `LogicException`; el folio no se puede modificar.
-4. La BD rechaza estados fuera del catálogo (`CHECK`).
-5. El modelo de historial no permite `update` ni `delete`; en producción, además, `se_app` no tiene esos privilegios (infra/S2-03).
+Garantías (cada una con prueba en `tests/Feature/Core/TramiteEstadoServiceTest.php` y `tests/Unit/Core/EstadoTramiteTest.php`):
+1. Transición + historial + evento en **una transacción**.
+2. El trámite se relee con `SELECT … FOR UPDATE`; la transición y el permiso se validan contra el estado real bloqueado.
+3. Solo el solicitante completa la información; el personal no puede hacerlo en su nombre; otro alumno tampoco.
+4. Cambiar `estado` o `folio` fuera del servicio lanza `LogicException`.
+5. La BD rechaza estados fuera del catálogo, incluido el nombre antiguo `listo`, en trámites y en historial.
+6. El historial no permite `update`/`delete` (modelo) y en producción `se_app` no tiene esos privilegios (infra/S2-03).
 
-**PENDIENTE (P7):** ¿existe "requiere corrección" (devolver al alumno sin rechazar)? Si sí, se agrega un caso al enum, sus transiciones y su prueba.
+Migración del cambio (probada en la BD local con un trámite real en `listo`): convierte `listo` → `listo_para_entrega` en `tramites` y en ambas columnas del historial; su reversa se **niega** si ya existen trámites en `espera_informacion` o `cancelado`, para no perder información.
+
+**PENDIENTE (P18):** ¿*espera de información* tiene plazo? ¿Qué pasa si el alumno nunca completa (¿se cancela?, ¿quién?).
 
 ## Folio `SE-AAAA-XXXX`
 - Formato: `SE-{año}-{consecutivo de 4 dígitos con ceros}` → `SE-2026-0001`. Reinicia cada año. `unique` en `tramites.folio`.

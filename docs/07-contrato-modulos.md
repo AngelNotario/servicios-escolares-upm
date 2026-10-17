@@ -10,8 +10,10 @@ M1 Solicitudes ──TramiteEstadoService::iniciar()──▶ Trámite [recibido
         │ evento TramiteCambioEstado
         ▼
 M2 Validación ──cambiar(en_revision)──▶ ValidacionAcademicaContract::evaluar() ──▶ aprueba ─┐   rechaza ─▶ [rechazado]
-                                                                                           ▼
-M4 Documentos ◀── EmisionDocumentoContract::emitir() ──▶ PDF + SHA-256 ──▶ cambiar(listo) ──▶ cambiar(entregado)
+        │  falta dato: cambiar(espera_informacion, «qué falta») ──▶ M3 avisa al alumno            │
+        ◀── alumno completa (M3): cambiar(en_revision) ──────────────────────────────────────      ▼
+M4 Documentos ◀── EmisionDocumentoContract::emitir() ──▶ PDF + SHA-256 ──▶ cambiar(listo_para_entrega) ──▶ cambiar(entregado)
+Cancelación (provisional P17): cambiar(cancelado) desde recibido / en_revision / espera_informacion
 M3 Seguimiento ◀── lee estado + historial (solo lectura)
 M4 Indicadores ◀── lee vistas SQL (solo lectura)
 ```
@@ -30,7 +32,7 @@ Los *bindings* viven en `CoreServiceProvider`. En pruebas se usan *fakes*.
 ## Eventos
 | Evento | Lo dispara | Payload | Escuchan |
 |---|---|---|---|
-| `TramiteCambioEstado` | `TramiteEstadoService` (después del commit) | tramiteId, folio, de, a, usuarioId, motivo | M3 (notificar alumno), correo |
+| `TramiteCambioEstado` | `TramiteEstadoService` (después del commit) | tramiteId, folio, de, a, usuarioId, motivo | M3 (notificar alumno; en `espera_informacion` el motivo es *qué falta*), correo |
 | `DocumentoEmitido` | M4 | tramite_id, codigo, sha256 | M2, M3 |
 | `DocumentoRevocado` | M4 | codigo, motivo | M3 |
 
@@ -41,6 +43,7 @@ Los *bindings* viven en `CoreServiceProvider`. En pruebas se usan *fakes*.
 | POST | `/validacion/tramites/{uuid}/evaluar` | M2 | ejecutar reglas sin recargar |
 | POST | `/validacion/tramites/{uuid}/aprobar` | M2 | — |
 | POST | `/validacion/tramites/{uuid}/rechazar` | M2 | `{motivo}` |
+| POST | `/validacion/tramites/{uuid}/pedir-informacion` | M2 | `{motivo}` (qué falta) |
 | POST | `/documentos/{documento}/verificar` | M4 | `{metodo, resultado, detalle}` |
 | POST | `/documentos/tramites/{uuid}/emitir` | M4 | `{tipo}` |
 | GET | `/verificar/{codigo}` | M4 | público |

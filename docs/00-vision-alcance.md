@@ -20,7 +20,7 @@ Transversal (todos): catálogo de trámites, folio, máquina de estados, roles, 
 
 ## Mi alcance (M2 + M4)
 Lo usa el **personal del área**, no alumnos ni aspirantes:
-- **Validación académica:** bandeja de trámites "recibidos", revisión de expediente, ejecución de reglas en servidor, aprobar / rechazar con motivo.
+- **Validación académica:** bandeja de trámites "recibidos", revisión de expediente, ejecución de reglas en servidor, aprobar / pedir información / rechazar con motivo.
 - **Documentos:** verificación de documentos entregados (CURP/cadena legible, código de barras, validación manual), emisión de constancias/expedientes en PDF con folio + hash SHA-256 y verificación pública.
 - **Indicadores:** pocos KPI con fórmula acordada con el área, calculados desde la propia BD.
 
@@ -32,7 +32,7 @@ Lo usa el **personal del área**, no alumnos ni aspirantes:
 
 ## Criterios de éxito (medir antes/después)
 - Tiempo de validación por expediente (min) — línea base tomada en el levantamiento.
-- Tiempo de emisión de un documento (de solicitud a "listo").
+- Tiempo de emisión de un documento (de solicitud a "listo para entrega").
 - % de trámites rechazados por documentación incompleta.
 - 100 % de documentos emitidos verificables por folio/hash.
 

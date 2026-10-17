@@ -25,11 +25,12 @@ erDiagram
 | `users` | id, name, email, password, … (Laravel) + columnas 2FA de Fortify | email único |
 | `roles`, `permissions`, `model_has_roles`, `role_has_permissions`, `model_has_permissions` | spatie/laravel-permission | |
 | `tipos_tramite` | id, clave, nombre, eje, activo, dias_atencion, timestamps | clave única; `CHECK eje IN (ingreso, reinscripcion, calificaciones)` |
-| `tramites` | id, uuid, folio, tipo_tramite_id, solicitante_id, estado, periodo, datos `jsonb`, timestamps | uuid y folio únicos; FK con `RESTRICT`; `CHECK estado IN (…)`; índices `(estado, tipo_tramite_id)` y `(created_at)` |
-| `tramite_historial` | id, tramite_id, estado_anterior, estado_nuevo, usuario_id, motivo, created_at | FK con `RESTRICT`; índice `(tramite_id, created_at)`; solo inserción |
+| `tramites` | id, uuid, folio, tipo_tramite_id, solicitante_id, estado, periodo, datos `jsonb`, timestamps | uuid y folio únicos; FK con `RESTRICT`; `CHECK estado IN` los **7 estados** (doc 05); índices `(estado, tipo_tramite_id)` y `(created_at)` |
+| `tramite_historial` | id, tramite_id, estado_anterior, estado_nuevo, usuario_id, motivo, created_at | FK con `RESTRICT`; `CHECK` de ambos estados contra los 7; índice `(tramite_id, created_at)`; solo inserción. `motivo` guarda también *qué falta* al pedir información |
 | `folio_consecutivos` | anio (PK), ultimo | |
 
 Notas:
+- Estados: la migración `…000200` creó la versión de 5; `…000500` la lleva a los 7 acordados y renombra `listo` → `listo_para_entrega` (doc 05). Las migraciones llevan los valores escritos, no leídos del enum, para que no cambien de significado.
 - `RESTRICT` en las FK: un trámite o usuario con historial no se puede borrar (auditoría).
 - `tramites.datos` (`jsonb`) guarda la captura específica de cada tipo de trámite mientras el SRG-14 no defina columnas fijas (P2). Cuando se conozca, lo estable pasa a columnas.
 - El modelo `User` se queda en `App\Models\User` (convención de Laravel/Fortify); los modelos de dominio viven en `App\Core\Models`.
