@@ -1,58 +1,73 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Servicios Escolares · UPM
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema institucional para el departamento de **Servicios Escolares** de la UPM, desarrollado como proyecto de **residencia profesional** (TecNM campus Tuxtla Gutiérrez) con la asesoría del Departamento de Informática Institucional (DII).
 
-## About Laravel
+Ejes funcionales: **ingreso** (aspirantes aceptados), **reinscripción** (alumnos en tránsito) y **calificaciones** (estatus promovido / no promovido).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Módulo | Responsable |
+|---|---|
+| 1 · Solicitudes, catálogo, folios y estados | José Alberto Hernández Silva |
+| 2 · Validación académica | Ángel Eduardo Notario Posadas |
+| 3 · Portal de seguimiento del alumno | José Alberto Hernández Silva |
+| 4 · Documentos, verificación e indicadores | Ángel Eduardo Notario Posadas |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack
+- **Laravel 13** (PHP 8.4) · monolito modular (`app/Core` + `app/Modules/*`)
+- **PostgreSQL** 16+ (local 18)
+- Blade + **Bootstrap 5** + JavaScript (fetch) + Vite
+- Autenticación con Laravel Fortify · roles y permisos con spatie/laravel-permission
+- Pruebas con PHPUnit contra PostgreSQL real · Laravel Pint · Larastan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Estado actual (16/10/2026)
+- **Sprint 1 (levantamiento y diseño):** documentación de S1-01 a S1-10 en [`docs/`](docs/README.md) y entregables en Word en [`docs/entregas/sprint-1/`](docs/entregas/sprint-1/).
+- **Sprint 2 (base técnica), adelantado:**
+  - inicio de sesión;
+  - 4 roles y 15 permisos;
+  - núcleo de trámites, con folio único `SE-AAAA-XXXX`;
+  - máquina de **7 estados**, con historial que no se puede modificar;
+  - contrato con el padrón de alumnos, hoy con datos ficticios.
+- **Verificación:** 100 pruebas automáticas en verde, Pint y Larastan (nivel 5) sin errores.
 
-## Learning Laravel
+## Base de datos
+- El esquema se crea con las **migraciones** de `database/migrations/` (fuente de verdad).
+- `database/schema/servicios_escolares_esquema.sql` es una **referencia** del esquema generado (solo estructura, sin datos), exportada con `pg_dump --schema-only`.
+- Modelo de datos y diagrama ER: [`docs/04-modelo-datos.md`](docs/04-modelo-datos.md).
+- Ningún dato real de alumnos se guarda en el repositorio; los seeders solo crean roles y usuarios de demostración.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Puesta en marcha (local)
+Requisitos: PHP 8.3+ con `pdo_pgsql`, Composer 2, Node 20+, PostgreSQL 15+.
 
 ```bash
-composer require laravel/boost --dev
+# 1. Base de datos (usuario se_app, bases se_local y se_testing)
+psql -U postgres -h 127.0.0.1 -v pass=UNA_CONTRASENA -f database/schema/crear-bd-local.sql
 
-php artisan boost:install
+# 2. Aplicación
+composer install
+cp .env.example .env        # poner DB_PASSWORD
+php artisan key:generate
+npm ci && npm run build
+php artisan migrate --seed
+php artisan serve           # http://127.0.0.1:8000
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Usuarios de demostración (solo `APP_ENV=local`, contraseña `password`): `alumno@demo.test`, `control.escolar@demo.test`, `secretaria.academica@demo.test`, `admin@demo.test`.
 
-## Contributing
+Verificación antes de cada commit:
+```bash
+php vendor/bin/pint --test
+php vendor/bin/phpstan analyse
+php artisan test
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Documentación
+| Tema | Documento |
+|---|---|
+| Índice general | [`docs/README.md`](docs/README.md) |
+| Plan de desarrollo por sprints | [`docs/03-plan-desarrollo.md`](docs/03-plan-desarrollo.md) |
+| Estados del trámite y folio | [`docs/05-tramite-estados-y-folio.md`](docs/05-tramite-estados-y-folio.md) |
+| Roles y permisos | [`docs/06-roles-permisos.md`](docs/06-roles-permisos.md) |
+| Decisiones de arquitectura (ADR) | [`docs/decisiones/`](docs/decisiones/) |
+| Infraestructura (para DII) | [`docs/infra/`](docs/infra/) |
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Flujo de trabajo
+Ramas `main` (estable), `develop` (integración) y `feature/<ID-Notion>-<descripción>`. Los commits siguen Conventional Commits con el ID de la tarea, por ejemplo `feat(core): ... [S1-03]`. Detalle en [`docs/11-convenciones.md`](docs/11-convenciones.md).
