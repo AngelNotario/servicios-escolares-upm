@@ -1,7 +1,7 @@
 # 03 · Plan de desarrollo (v2 · 22/10/2026)
 
 **Por qué hay versión 2:** la visita a la UPM del 22/10/2026 amplió el alcance con 15 puntos (`levantamiento/2026-10-22-visita-upm-requisitos.md`). Se agregan:
-- dos bases de datos (ADR-005);
+- una sola base de datos con todo (ADR-005, decisión del 22/10);
 - despliegue en una VM limitada (ADR-006);
 - antifraude del certificado de bachillerato;
 - calificaciones a fondo, con créditos, regularidad y alertas (doc 13);
@@ -14,7 +14,7 @@
 
 **Capacidad:** 480 h por residente ≈ 16 semanas a ~30 h/sem, en 8 sprints de 2 semanas. Las fechas son aproximadas; ajustarlas al calendario de la residencia y al receso de diciembre.
 **Leyenda:** `[x]` hecho y verificado · `[~]` implementado o propuesto, **falta validar** · `[ ]` pendiente.
-**Responsables:** **Á** = Ángel (M2 y M4) · **J** = José Alberto (M1 y M3) · **T** = transversal, se acuerda en equipo · **?** = por asignar con DII (hay más residentes en el programa).
+**Responsables:** **Á** = Ángel (M2 y M4) · **J** = José Alberto (M1 y M3) · **T** = transversal, se acuerda en equipo · **?** = por asignar (hay más residentes en el programa).
 
 ## Alcance: qué entra en la residencia y qué queda para después
 
@@ -30,11 +30,13 @@ El alcance creció más de lo que caben 480 h por persona. Para no prometer de m
 | Documentos emitidos verificables (SHA-256) | |
 | Despliegue reproducible en VM limitada (2) | |
 
-**Por confirmar con DII:**
-- quién desarrolla el portal docente (P34);
-- si las calificaciones viven en la base institucional o en la del sistema (P24).
-
-Esas dos respuestas pueden mover tareas entre columnas.
+**Decisiones del 22/10/2026:**
+- **Se hace todo el alcance**, aunque exceda las horas; la tabla de arriba marca la prioridad.
+- **Una sola base de datos** (ADR-005), ya creada.
+- **El portal de docentes está en el sistema** (P34).
+- **Las calificaciones viven en el sistema** (P24).
+- **El sistema escribe** (P20).
+- **Los requisitos de la VM los propone el equipo** (`infra/requisitos-vm.md`).
 
 ---
 
@@ -44,7 +46,7 @@ Esas dos respuestas pueden mover tareas entre columnas.
 - [x] S1-02 Folio SE-AAAA-XXXX
 - [~] S1-03 Máquina de 7 estados (ADR-004) *(faltan P17 y P18)*
 - [~] S1-04 Roles y permisos *(se amplían a docente y a portales en el Sprint 3)*
-- [~] S1-05 Modelo de datos *(se amplía: catálogos académicos y calificaciones, doc 13; dos bases, ADR-005)*
+- [x] S1-05 Modelo de datos — **base única completa** (ADR-005): 42 tablas del dominio, restricciones en la BD, seeders y 166 pruebas *(22/10/2026; detalles por parámetro: P14, P24, P29)*
 - [~] S1-06 Contrato entre módulos *(agregar contratos institucionales y de calificaciones)*
 - [ ] S1-07 Reglas de ingreso *(+ antifraude del certificado, edad/INE, cambio de carrera)*
 - [~] S1-08 Verificación documental *(+ certificados falsos, punto 3)*
@@ -57,15 +59,15 @@ Esas dos respuestas pueden mover tareas entre columnas.
 - [x] Repositorio en GitHub con `main` y `develop`
 - [~] S2-04 CI *(listo; falta confirmar la primera ejecución)*
 - [~] S2-01/02/03 Infraestructura *(S2-01 cambia de CT a VM por ADR-006; S2-03 vigente si DII da la base)*
-- [~] S2-06 Padrón solo lectura → **se convierte en la conexión institucional (ADR-005)**
+- [x] S2-06 Datos del alumno → **resuelto con la base única** (ADR-005): `PadronAlumnosContract` lee de la base del sistema
 
 ## Sprint 3 · Fundaciones ampliadas (sem 5–6)
 | Tarea | Resp. | Puntos |
 |---|---|---|
 | **Módulo de seguridad:** bitácoras de autenticación, accesos y cambios, con IP; particionado mensual; pantalla de consulta (doc 14) | Á | 15 |
 | **Portales:** `/alumno`, `/escolares`, `/docentes`, `/admin`, cada uno con su layout, menú y permisos; rol `docente` | T | 14 |
-| **Capa institucional (ADR-005):** conexión y esquema `institucional`, contratos de alumno, carrera y situación; implementación ficticia | Á | 1 |
-| **Catálogos académicos:** carreras, modalidades, planes, materias con créditos, periodos con fechas límite, parámetros académicos versionados | T | 6, 12 |
+| ~~Capa institucional~~ → **base única ya creada** (ADR-005). Queda: modelos Eloquent por dominio conforme se usen | Á | 1 |
+| **Catálogos académicos:** tablas creadas; falta la administración desde `/admin` (alta de carreras, planes, materias, periodos y parámetros) | T | 6, 12 |
 | **Diccionario de datos y catálogo de métricas:** qué se captura, para qué indicador y para qué campo del 911 | Á | 8, 10 |
 | **Despliegue en VM:** Docker Compose de bajo consumo, scripts de respaldo y restauración, medición de consumo (ADR-006) | Á | 2 |
 
@@ -84,7 +86,7 @@ Entregable: base sobre la que se construye todo lo demás, con trazabilidad acti
 | Tarea | Resp. | Puntos |
 |---|---|---|
 | Inscripción a materias (carga) por periodo, modalidad y grupo | T | 6 |
-| **Actas de calificación:** captura por el docente en su ventana, borrador, cierre y corrección autorizada con bitácora | ? / Á (reglas) | 4, 14 |
+| **Portal de docentes y actas:** captura por el docente en su ventana, borrador, cierre y corrección autorizada con bitácora | Á (portal en el sistema, P34) | 4, 14 |
 | Ciclo de la calificación: acreditada, no acreditada, regularizada, extraordinario, reprobada definitiva y recursamiento | Á | 4, 11 |
 | Créditos y avance del alumno | Á | 12 |
 | Historial académico del alumno (portal del alumno, solo lectura) | J | 14 |
@@ -116,7 +118,7 @@ Entregable: base sobre la que se construye todo lo demás, con trazabilidad acti
 | Riesgo | Mitigación |
 |---|---|
 | **Alcance mayor que las horas disponibles** | Tabla de MVP y fase 2; acordarla con el asesor y DII esta semana |
-| Base institucional desconocida (motor, esquema, permisos) | Contratos e implementación ficticia (ADR-005); el código no depende de ella |
+| Datos personales y académicos ahora bajo nuestra responsabilidad (base única) | Trazabilidad (doc 14), mínimos privilegios (S2-03), respaldos y restauración probada (ADR-006) |
 | VM con muy pocos recursos | Presupuesto de memoria por servicio, sin servicios extra, medición en el Sprint 3 (ADR-006) |
 | Reglas de calificaciones sin confirmar | Todo es parámetro por periodo; reglas como clases con pruebas que documentan el supuesto |
 | Formatos 911 que cambian cada año | Definiciones versionadas; no se programa el formato fijo en el código |

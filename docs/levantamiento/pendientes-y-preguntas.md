@@ -22,12 +22,12 @@ Cada pregunta se cierra con fecha, respuesta y quién respondió; luego se actua
 | P16 | Infraestructura: ¿repo en organización de DII? | infra | S2-04 | Abierta | La parte de la VM pasa a P21/P22 |
 | P17 | Cancelado: ¿quién puede cancelar (personal / alumno)? ¿desde qué estados? ¿se pide motivo? | 05, 06 | S1-03 (cierre) | Abierta | Provisional: control escolar, desde recibido / en revisión / espera; motivo opcional |
 | P18 | Espera de información: ¿plazo para completar? ¿qué pasa si el alumno no responde? | 05, 10 | Sprint 3 | Abierta | |
-| P19 | Base institucional: motor y versión, host, esquema, identificador del alumno (¿matrícula?) | ADR-005 | Sprint 3 | Abierta | Visita 22/10: una sola base institucional + base por sistema |
-| P20 | ¿El sistema solo **lee** la base institucional o también **escribe** (inscripción, calificaciones)? | ADR-005, 13 | Sprint 3–5 | Abierta | |
-| P21 | Recursos de la VM (vCPU, RAM, disco) y si la base de datos va dentro de la VM o en un servidor de DII | ADR-006 | Sprint 3 | Abierta | |
+| ~~P19~~ | ~~Base institucional: motor y versión~~ | ADR-005 | — | **Cerrada 22/10/2026** | Se trabaja con **una sola base** del sistema; motor no conocido, se supone PostgreSQL |
+| ~~P20~~ | ~~¿El sistema solo lee o también escribe?~~ | ADR-005 | — | **Cerrada 22/10/2026** | El sistema **escribe** |
+| P21 | Recursos de la VM | ADR-006, infra/requisitos-vm | Sprint 3 | **Propuesta enviada** | Los define el equipo: `infra/requisitos-vm.md` (2 vCPU, 4 GB, 40 + 50 GB); base dentro de la VM |
 | P22 | ¿DII permite Docker en la VM? (si no, instalación nativa con script) | ADR-006 | Sprint 3 | Abierta | |
 | P23 | Certificados falsos: ¿qué módulo externo los verifica, qué contrato expone, qué evidencia se guarda y qué pasa con el aspirante? | 09 | Sprint 4 | Abierta | Visita 22/10 |
-| P24 | Calificaciones: ¿viven en la base institucional o en la del sistema? Escala, mínima aprobatoria, ¿parciales? | 13 | Sprint 5 | Abierta | |
+| P24 | Calificaciones: escala, mínima aprobatoria, ¿parciales? | 13 | Sprint 5 | Abierta | **Dónde viven: cerrado 22/10/2026 — en el sistema.** Escala provisional 0–100 en la BD |
 | P25 | Cambio de carrera en el ingreso: requisitos, plazos, cupo, quién autoriza | 08 | Sprint 4 | Abierta | |
 | P26 | Modalidades: ¿qué cambia en lo administrativo en la mixta? Dual (una carrera): sedes, convenio, quién captura la calificación en sitio | 13 | Sprint 5 | Abierta | |
 | P27 | Pre-registro y registro: datos y documentos de cada etapa; cuándo un aspirante pasa a alumno y recibe matrícula | 04 | Sprint 4 | Abierta | |
@@ -37,7 +37,7 @@ Cada pregunta se cierra con fecha, respuesta y quién respondió; luego se actua
 | P31 | Fecha límite de regularización (antes del fin del cuatrimestre) y reglas del extraordinario | 13 | Sprint 5–6 | Abierta | |
 | P32 | Créditos: ¿mínimo o máximo por cuatrimestre? ¿Condicionan la reinscripción, el servicio social o las prácticas? | 13 | Sprint 5 | Abierta | |
 | P33 | Alertas: ¿a quién y con cuánta anticipación? ¿Por correo? | 13 | Sprint 6 | Abierta | |
-| P34 | Portal de docentes: ¿quién lo desarrolla? ¿Los docentes ya tienen cuenta institucional? | 03 | Sprint 3 | Abierta | |
+| P34 | Portal de docentes: ¿los docentes ya tienen cuenta institucional? | 03 | Sprint 3 | Abierta | **Quién: cerrado 22/10/2026 — el portal está en el sistema** |
 | P35 | Bitácoras: retención, quién las consulta, ¿hay sistema central de registros en DII? | 14 | Sprint 3 | Abierta | |
 | P36 | Corrección de calificaciones después del cierre del acta: ¿quién autoriza? | 13 | Sprint 5 | Abierta | |
 | ~~P0~~ | ~~PHP local 8.2 vs Laravel 13~~ | 12 | S2-05 | **Cerrada 2026-10-09** | PHP 8.4.26 en `C:\php84` (ADR-003) |

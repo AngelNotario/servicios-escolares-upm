@@ -30,7 +30,7 @@ La visita a la UPM agregó al sistema (detalle en `levantamiento/2026-10-22-visi
   - modalidades escolarizada, mixta y dual.
 - **Formatos** que cambian por año (911) y **métricas** desde el origen de los datos.
 - **Seguridad y trazabilidad:** bitácoras con IP de login, consultas y cambios.
-- **Operación:** dos bases de datos (institucional + propia, ADR-005) y una VM limitada y migrable en Proxmox (ADR-006).
+- **Operación:** una sola base de datos con todo (ADR-005) y una VM limitada y migrable en Proxmox (ADR-006, `infra/requisitos-vm.md`).
 
 El reparto entre la residencia (MVP) y una fase 2 está en `03-plan-desarrollo.md`.
 

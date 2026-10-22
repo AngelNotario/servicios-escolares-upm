@@ -15,7 +15,7 @@
 | `sedes_externas` | Dual: empresa o sitio donde se cursa | nombre, convenio, responsable en sitio |
 | `parametros_academicos` | Umbrales y plazos **versionados por periodo y plan** | clave, valor, vigente desde/hasta |
 
-Las tablas de identidad del alumno (nombre, CURP, carrera actual) son institucionales y se leen por contrato (ADR-005). Las calificaciones pueden ser institucionales o propias: queda por confirmar (P24).
+**Implementado (22/10/2026):** todas estas tablas existen en la base única (ADR-005), igual que las calificaciones, que viven en el sistema (P24). Ver doc 04.
 
 ## 2. Ciclo de una calificación
 
