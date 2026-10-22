@@ -12,14 +12,32 @@ Cada pregunta se cierra con fecha, respuesta y quién respondió; luego se actua
 | P6 | ¿Datos de prueba anonimizados de expedientes? | 04, 08 | Sprint 3 | Abierta | |
 | ~~P7~~ | ~~¿Existe estado "requiere corrección" (devolver sin rechazar)?~~ | 05 | S1-03 | **Cerrada 2026-10-09** | Sí: *espera de información*. Acta de reunión: 7 estados (ADR-004) |
 | P8 | Aprobación final: ¿control escolar o secretaría académica? ¿Separación por carrera? | 06 | S1-04 (cierre) | Abierta | Hoy ambos roles pueden validar |
-| P9 | Estructura del padrón y cuenta de solo lectura por VPN | 04, 07, infra/S2-06 | S2-06 | Abierta | Solicitud redactada en infra/S2-06 |
-| P10 | Criterio exacto de promovido / no promovido | 08 | S1-09 | Abierta | |
+| P9 | Estructura del padrón y cuenta de solo lectura por VPN | 04, 07, infra/S2-06 | S2-06 | Abierta | Ahora parte de P19/P20 (base institucional, ADR-005) |
+| P10 | Criterio exacto de promovido / no promovido | 08, 13 | S1-09 | Abierta | Visita 22/10: umbral de 4 materias acumuladas (ver P30) |
 | P11 | Tolerancia de entrega del certificado de bachillerato | 08 | S1-07 | Abierta | |
 | P12 | Normativa aplicable a verificación documental ("desde 2018") | 09 | S1-08 | Abierta | |
 | P13 | ¿Más de 9 999 trámites al año? (folio de 5 dígitos) | 05 | — | Abierta | El código ya lo soporta |
 | P14 | Formato del periodo / cuatrimestre (p. ej. `2026-3`) | 04 | Sprint 3 | Abierta | |
 | P15 | Colores e identidad institucional para la interfaz | 02 | — | Abierta | Hoy azul provisional |
-| P16 | Infraestructura: ¿BD en el mismo CT o en servidor PostgreSQL de DII? ¿Repo en organización de DII? | infra | S2-01, S2-03, S2-04 | Abierta | |
+| P16 | Infraestructura: ¿repo en organización de DII? | infra | S2-04 | Abierta | La parte de la VM pasa a P21/P22 |
 | P17 | Cancelado: ¿quién puede cancelar (personal / alumno)? ¿desde qué estados? ¿se pide motivo? | 05, 06 | S1-03 (cierre) | Abierta | Provisional: control escolar, desde recibido / en revisión / espera; motivo opcional |
 | P18 | Espera de información: ¿plazo para completar? ¿qué pasa si el alumno no responde? | 05, 10 | Sprint 3 | Abierta | |
+| P19 | Base institucional: motor y versión, host, esquema, identificador del alumno (¿matrícula?) | ADR-005 | Sprint 3 | Abierta | Visita 22/10: una sola base institucional + base por sistema |
+| P20 | ¿El sistema solo **lee** la base institucional o también **escribe** (inscripción, calificaciones)? | ADR-005, 13 | Sprint 3–5 | Abierta | |
+| P21 | Recursos de la VM (vCPU, RAM, disco) y si la base de datos va dentro de la VM o en un servidor de DII | ADR-006 | Sprint 3 | Abierta | |
+| P22 | ¿DII permite Docker en la VM? (si no, instalación nativa con script) | ADR-006 | Sprint 3 | Abierta | |
+| P23 | Certificados falsos: ¿qué módulo externo los verifica, qué contrato expone, qué evidencia se guarda y qué pasa con el aspirante? | 09 | Sprint 4 | Abierta | Visita 22/10 |
+| P24 | Calificaciones: ¿viven en la base institucional o en la del sistema? Escala, mínima aprobatoria, ¿parciales? | 13 | Sprint 5 | Abierta | |
+| P25 | Cambio de carrera en el ingreso: requisitos, plazos, cupo, quién autoriza | 08 | Sprint 4 | Abierta | |
+| P26 | Modalidades: ¿qué cambia en lo administrativo en la mixta? Dual (una carrera): sedes, convenio, quién captura la calificación en sitio | 13 | Sprint 5 | Abierta | |
+| P27 | Pre-registro y registro: datos y documentos de cada etapa; cuándo un aspirante pasa a alumno y recibe matrícula | 04 | Sprint 4 | Abierta | |
+| P28 | Menores de edad: ¿qué documento sustituye al INE? ¿La edad se calcula al cierre del periodo de registro? | 08 | Sprint 4 | Abierta | Visita: si cumple 18 dentro del periodo se trata como 18 |
+| P29 | Formato 911 vigente y otros formatos que cambian por año: copia de cada uno y responsable | 10 | Sprint 3 (datos), 7 (reporte) | Abierta | |
+| P30 | Reprobación acumulada ≥ 4: ¿qué resoluciones existen (repetir cuatrimestre, baja)? Valor de X días para iniciar la recuperación | 13 | Sprint 6 | Abierta | |
+| P31 | Fecha límite de regularización (antes del fin del cuatrimestre) y reglas del extraordinario | 13 | Sprint 5–6 | Abierta | |
+| P32 | Créditos: ¿mínimo o máximo por cuatrimestre? ¿Condicionan la reinscripción, el servicio social o las prácticas? | 13 | Sprint 5 | Abierta | |
+| P33 | Alertas: ¿a quién y con cuánta anticipación? ¿Por correo? | 13 | Sprint 6 | Abierta | |
+| P34 | Portal de docentes: ¿quién lo desarrolla? ¿Los docentes ya tienen cuenta institucional? | 03 | Sprint 3 | Abierta | |
+| P35 | Bitácoras: retención, quién las consulta, ¿hay sistema central de registros en DII? | 14 | Sprint 3 | Abierta | |
+| P36 | Corrección de calificaciones después del cierre del acta: ¿quién autoriza? | 13 | Sprint 5 | Abierta | |
 | ~~P0~~ | ~~PHP local 8.2 vs Laravel 13~~ | 12 | S2-05 | **Cerrada 2026-10-09** | PHP 8.4.26 en `C:\php84` (ADR-003) |
