@@ -52,3 +52,16 @@
 | Local | Windows, PHP 8.4 en `C:\php84`, `php artisan serve` + PostgreSQL 18 | `se_local` / `se_testing` |
 | Pruebas/CI | GitHub Actions (servicio postgres) | `se_testing` |
 | Producción | CT LXC en Proxmox, `servicios-escolares.upm.edu.mx` | usuario con mínimos privilegios + respaldos (S2-03) |
+
+## Actualización 22/10/2026 (visita a la UPM)
+- **Portales en la misma aplicación:** grupos de rutas `/alumno`, `/escolares`, `/docentes` y `/admin`, cada uno con su layout, menú y permisos; `/verificar` es público. Un solo login (Fortify); el portal se elige por rol.
+- **Dos bases de datos (ADR-005):** conexión `pgsql` (propia) y conexión `institucional` (datos del alumno, hoy el esquema `institucional` de la misma base). El acceso institucional es solo mediante contratos en `app/Core/Contracts`.
+- **VM limitada (ADR-006):**
+  - Docker Compose con PHP-FPM, nginx y PostgreSQL opcional, sin Redis;
+  - caché, sesiones y colas en la base de datos;
+  - un solo proceso programado (`schedule:run`) para alertas, colas y resúmenes de métricas.
+- **Nuevos módulos:**
+  - `Seguridad` (bitácoras, doc 14);
+  - `Academico` (catálogos, calificaciones y regularidad, doc 13);
+  - `Alertas`;
+  - `Formatos` (911 y otros versionados).

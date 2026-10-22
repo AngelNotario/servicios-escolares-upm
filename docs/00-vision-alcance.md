@@ -18,6 +18,22 @@ Sistema institucional para el departamento de **Servicios Escolares de la UPM**,
 
 Transversal (todos): catálogo de trámites, folio, máquina de estados, roles, modelo ER, contrato entre módulos.
 
+## Ampliación del alcance (visita 22/10/2026)
+La visita a la UPM agregó al sistema (detalle en `levantamiento/2026-10-22-visita-upm-requisitos.md`):
+- **Portales:** alumno, Servicios Escolares (interno), docentes (subida de calificaciones), administración y verificación pública.
+- **Pre-registro y registro** como base de todo el sistema y de sus datos.
+- **Calificaciones a fondo:** actas, extraordinario, créditos, regularidad (reprobación acumulada ≥ 4, plazos de regularización y recuperación) y alertas.
+- **Ingreso:**
+  - antifraude del certificado de bachillerato;
+  - cambio de carrera;
+  - regla de edad e INE para menores;
+  - modalidades escolarizada, mixta y dual.
+- **Formatos** que cambian por año (911) y **métricas** desde el origen de los datos.
+- **Seguridad y trazabilidad:** bitácoras con IP de login, consultas y cambios.
+- **Operación:** dos bases de datos (institucional + propia, ADR-005) y una VM limitada y migrable en Proxmox (ADR-006).
+
+El reparto entre la residencia (MVP) y una fase 2 está en `03-plan-desarrollo.md`.
+
 ## Mi alcance (M2 + M4)
 Lo usa el **personal del área**, no alumnos ni aspirantes:
 - **Validación académica:** bandeja de trámites "recibidos", revisión de expediente, ejecución de reglas en servidor, aprobar / pedir información / rechazar con motivo.
