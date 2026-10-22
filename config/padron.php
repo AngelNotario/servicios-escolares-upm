@@ -3,9 +3,17 @@
 return [
 
     /*
-    | fake = datos ficticios (desarrollo/pruebas) · db = conexión real de solo lectura (S2-06)
+    | Datos del alumno (ADR-005). Desde el 22/10/2026 se trabaja con UNA sola base:
+    | db   = tablas de la base del sistema (alumnos, personas, calificaciones…)
+    | fake = datos ficticios en memoria (pruebas)
     */
-    'driver' => env('PADRON_DRIVER', 'fake'),
+    'driver' => env('PADRON_DRIVER', 'db'),
+
+    /*
+    | Solo si en el futuro los datos del alumno se separan en otra base: true usa la conexión
+    | «padron» de abajo; false (por defecto) usa la conexión principal del sistema.
+    */
+    'conexion_separada' => (bool) env('PADRON_CONEXION_SEPARADA', false),
 
     'conexion' => [
         'driver' => 'pgsql',

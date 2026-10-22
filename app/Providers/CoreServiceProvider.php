@@ -14,10 +14,10 @@ class CoreServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Conexión de solo lectura al padrón (S2-06).
+        // Conexión opcional para el día que los datos del alumno vivan en otra base (ADR-005).
         config(['database.connections.padron' => config('padron.conexion')]);
 
-        // Conexión con el usuario dueño del esquema, solo para migraciones en producción (S2-03).
+        // Conexión con el usuario dueño del esquema, solo para migraciones y particiones en producción (S2-03).
         if (config('escolares.db_migraciones.username')) {
             config(['database.connections.pgsql_migraciones' => array_merge(
                 (array) config('database.connections.pgsql'),
@@ -29,9 +29,12 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->singleton(TramiteEstadoService::class);
 
         $this->app->singleton(PadronAlumnosContract::class, function () {
-            return config('padron.driver') === 'db'
-                ? new PadronAlumnosBaseDatos(DB::connection('padron'))
-                : new FakePadronAlumnos;
+            if (config('padron.driver') === 'fake') {
+                return new FakePadronAlumnos;
+            }
+
+            // ADR-005: hoy una sola base → conexión principal.
+            return new PadronAlumnosBaseDatos(DB::connection(config('padron.conexion_separada') ? 'padron' : null));
         });
     }
 }

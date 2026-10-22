@@ -1,30 +1,36 @@
-# ADR-005 · Base de datos institucional del alumno + base propia del sistema
+# ADR-005 · Una sola base de datos para todo el sistema
 
-- **Estado:** Aceptada (forma de trabajo) · la conexión definitiva está por confirmar con DII (P19, P20)
-- **Fecha:** 2026-10-22
-- **Decide:** residentes · registra Ángel Eduardo Notario Posadas
+- **Estado:** Aceptada (22/10/2026). Reemplaza la propuesta de dos bases del mismo día.
+- **Decide:** Ángel Eduardo Notario Posadas, con indicación del área
+- **Archivo:** se conserva el nombre `ADR-005-dos-bases-de-datos.md` para no romper referencias.
 
 ## Contexto
-En la UPM, los datos de los alumnos viven en **una sola base institucional** que comparten todos los sistemas. Cada sistema recibe **una base aparte** para lo suyo. Lo más probable es que este sistema use dos bases, pero aún no es seguro. La indicación es **trabajar como una sola por ahora**.
+En la UPM existe una base institucional con los datos de los alumnos, y cada sistema recibe una base aparte. Se evaluó conectarse a ambas.
+
+La indicación final del 22/10/2026 es **trabajar con una sola base**: en ella viven los datos del alumno, las calificaciones y todo lo propio del sistema. Además, el sistema **escribe** (no solo lee) y las calificaciones **viven en el sistema** (P20, P24).
 
 ## Decisión
-1. Hoy hay **una sola base PostgreSQL** (local `se_local`), pero el código se escribe como si fueran dos:
-   - **Datos del alumno** (identidad, carrera, situación, calificaciones si viven allá): solo se leen o escriben a través de **contratos** en `app/Core/Contracts` (por ejemplo `PadronAlumnosContract`). Ningún módulo hace `JOIN` contra tablas institucionales.
-   - **Datos del sistema** (trámites, historial, documentos, bitácoras, alertas): tablas propias en la conexión `pgsql`.
-2. La relación entre ambas se hace por un **identificador estable del alumno** (matrícula o el id que defina DII), nunca por llaves foráneas entre bases.
-3. Los datos institucionales que hoy simulamos van en el **esquema `institucional`** de la misma base local, con su propia conexión `institucional` en Laravel. Pasar a dos bases es solo cambiar variables de entorno: `INSTITUCIONAL_DB_*`.
-4. Cada contrato tiene dos implementaciones: **base de datos** y **ficticia**. Las pruebas usan la ficticia; el entorno local puede usar cualquiera.
-5. Si un reporte necesita cruzar datos (métricas, 911), se copia lo necesario a tablas propias (**instantánea por periodo**) en vez de consultar en vivo entre bases.
+1. **Una base PostgreSQL** (16+; local 18) con todas las tablas:
+   - personas, aspirantes y alumnos;
+   - catálogos académicos y calificaciones;
+   - trámites, documentos, alertas, métricas y bitácoras.
+
+   El modelo completo está en el doc 04.
+2. Como no se conoce el motor de la base institucional (P19), **se supone PostgreSQL**. Si alguna vez hay que intercambiar datos con ella, se hará por exportación/importación o por contrato, no por consultas cruzadas.
+3. **Se conserva una sola puerta para los datos del alumno**, el contrato `PadronAlumnosContract`. Hoy lo implementa `PadronAlumnosBaseDatos` sobre la misma base. Si en el futuro los datos del alumno se separan, basta con `PADRON_CONEXION_SEPARADA=true` y las variables `PADRON_DB_*`; no hay que reescribir módulos.
+4. **La integridad la cuida también la base de datos:**
+   - restricciones `CHECK` en los valores permitidos;
+   - llaves foráneas con `RESTRICT`;
+   - índices únicos parciales, por ejemplo un solo caso académico abierto por tipo y alumno.
+
+   Los valores permitidos se escriben en cada migración y no se leen del código.
+5. **Bitácoras particionadas por mes** (doc 14) para que crezcan sin degradar la VM (ADR-006).
 
 ## Alternativas consideradas
-- **Escribir directo sobre la base institucional**: acopla el sistema a un esquema ajeno que no controlamos y pone en riesgo a los demás sistemas.
-- **Replicar toda la base del alumno**: duplica datos personales y obliga a sincronizar todo.
-- **`postgres_fdw` / vistas entre bases**: posible si DII lo permite, pero depende de que ambas sean PostgreSQL y del permiso de DII; queda como optimización futura.
+- **Dos bases (institucional + propia):** era la propuesta inicial; se descartó por indicación del área. El contrato del alumno deja abierta esa posibilidad.
+- **Una base por módulo:** complica las transacciones (folio + trámite + historial) y los reportes.
 
 ## Consecuencias
-- Un poco más de código (repositorios y contratos), a cambio de no reescribir módulos cuando se separen las bases.
-- Las pruebas no dependen de la base institucional.
-- Pendiente con DII:
-  - motor y versión de la base institucional;
-  - si el sistema solo lee o también escribe (por ejemplo las calificaciones de docentes);
-  - nombre del identificador del alumno.
+- Transacciones reales entre módulos y reportes y métricas con consultas directas.
+- Los datos personales y académicos son responsabilidad de este sistema: la trazabilidad (doc 14), los respaldos y los mínimos privilegios (S2-03) son obligatorios.
+- `PADRON_DRIVER=db` en local y producción; `fake` solo en pruebas.

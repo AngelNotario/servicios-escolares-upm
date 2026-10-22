@@ -55,7 +55,7 @@
 
 ## Actualización 22/10/2026 (visita a la UPM)
 - **Portales en la misma aplicación:** grupos de rutas `/alumno`, `/escolares`, `/docentes` y `/admin`, cada uno con su layout, menú y permisos; `/verificar` es público. Un solo login (Fortify); el portal se elige por rol.
-- **Dos bases de datos (ADR-005):** conexión `pgsql` (propia) y conexión `institucional` (datos del alumno, hoy el esquema `institucional` de la misma base). El acceso institucional es solo mediante contratos en `app/Core/Contracts`.
+- **Una sola base de datos (ADR-005):** todo en la conexión `pgsql`. Los datos del alumno se piden por `PadronAlumnosContract`, que deja abierta una separación futura.
 - **VM limitada (ADR-006):**
   - Docker Compose con PHP-FPM, nginx y PostgreSQL opcional, sin Redis;
   - caché, sesiones y colas en la base de datos;

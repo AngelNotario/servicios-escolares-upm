@@ -8,7 +8,7 @@ Fuente de verdad del proyecto. Todo lo que diga "PENDIENTE DE LEVANTAMIENTO" no 
 | 01 | [Arquitectura](01-arquitectura.md) | — | Vigente |
 | 02 | [Estructura del proyecto (carpetas)](02-estructura-proyecto.md) | S2-05 | Implementada |
 | 03 | [Plan de desarrollo por sprints](03-plan-desarrollo.md) | — | **v2 (22/10/2026)** |
-| 04 | [Modelo de datos (ER)](04-modelo-datos.md) | S1-05 | Core implementado · faltan P2, P14 |
+| 04 | [Modelo de datos (ER)](04-modelo-datos.md) | S1-05 | **Base única completa (42 tablas)** · detalles P14, P24, P29 |
 | 05 | [Estados del trámite y folio](05-tramite-estados-y-folio.md) | S1-02, S1-03 | 7 estados implementados y probados · falta P13, P17, P18 |
 | 06 | [Roles y permisos](06-roles-permisos.md) | S1-04 | Implementado y probado · falta P8 |
 | 07 | [Contrato entre módulos](07-contrato-modulos.md) | S1-06 | Interfaces en código · acordar con M1/M3 |
@@ -28,11 +28,12 @@ Infraestructura (`infra/`, la ejecuta DII):
 | [Subdominio con TLS](infra/S2-02-subdominio-tls.md) | S2-02 | Listo para ejecutar |
 | [PostgreSQL producción + respaldos](infra/S2-03-postgresql-produccion.md) | S2-03 | SQL probado |
 | [CI y despliegue](infra/S2-04-despliegue.md) | S2-04 | CI listo · despliegue espera runner |
-| [Padrón solo lectura](infra/S2-06-padron-solo-lectura.md) | S2-06 | Bloqueado por acceso (P9) |
+| [Padrón solo lectura](infra/S2-06-padron-solo-lectura.md) | S2-06 | Superado por ADR-005 (base única) |
+| [Requisitos de la VM](infra/requisitos-vm.md) | ADR-006 | Propuesta para DII |
 
 Carpetas:
 - `levantamiento/` — guion de entrevista, plantilla de minuta, preguntas abiertas (P1–P36), registro de la visita del 22/10.
-- `decisiones/` — ADR: 001 monolito modular · 002 folio + SHA-256 · 003 Laravel 13 / PHP 8.4 · 004 siete estados · 005 dos bases de datos · 006 VM limitada y migrable.
+- `decisiones/` — ADR: 001 monolito modular · 002 folio + SHA-256 · 003 Laravel 13 / PHP 8.4 · 004 siete estados · 005 una sola base de datos · 006 VM limitada y migrable.
 - `infra/` — runbooks y SQL de infraestructura.
 
 Regla: cuando cambie una decisión, se actualiza el doc **y** se agrega/edita un ADR. Nada se decide "solo en el chat".
