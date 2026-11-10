@@ -1,10 +1,13 @@
 SHELL := /bin/bash
 COMPOSE := docker compose
+DEV := docker compose -f docker-compose.dev.yml
 
 .DEFAULT_GOAL := help
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+
+# --- servidor ---------------------------------------------------------------
 
 up: ## Levanta la pila (construye la imagen)
 	$(COMPOSE) up -d --build
@@ -40,7 +43,9 @@ psql: ## Consola de PostgreSQL
 	$(COMPOSE) exec db psql -U escolares -d escolares
 
 assets: ## Compila assets con Node (Vite)
-	docker run --rm -it -v "$(PWD)/src:/app" -w /app node:22-alpine sh -c "npm ci && npm run build"
+	docker run --rm -u "$(shell id -u):$(shell id -g)" -e HOME=/tmp -e npm_config_cache=/tmp/.npm \
+		-v "$(PWD)/src:/app" -w /app node:22-alpine \
+		sh -c "npm install --no-audit --no-fund && npm run build"
 
 ca: ## Exporta el certificado raíz de Caddy a ./caddy-root.crt
 	$(COMPOSE) cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
@@ -50,3 +55,49 @@ db-backup: ## Respalda PostgreSQL en ./backups/
 	@mkdir -p backups
 	docker exec escolares-db-1 pg_dump -U escolares -d escolares | gzip > backups/escolares-$$(date +%Y%m%d-%H%M%S).sql.gz
 	@ls -lh backups | tail -3
+
+# --- despliegue -------------------------------------------------------------
+
+deploy: ## Trae origin/main y despliega (lo mismo que hace el timer)
+	./deploy.sh
+
+deploy-force: ## Redespliega el commit actual aunque no haya cambios
+	./deploy.sh --force
+
+deploy-status: ## Últimas corridas del despliegue automático
+	journalctl -u escolares-deploy.service --no-pager -n 40
+
+# --- desarrollo local (laptop del alumno) -----------------------------------
+
+dev: ## Levanta el entorno local en http://localhost:8000
+	$(DEV) up -d --build
+
+dev-init: ## Primera vez: APP_KEY, tablas y assets
+	$(DEV) exec app php artisan key:generate
+	$(DEV) exec app php artisan migrate --force
+	$(MAKE) assets
+
+dev-down: ## Apaga el entorno local (conserva la base)
+	$(DEV) down
+
+dev-reset: ## Borra la base local y la recrea
+	$(DEV) down -v
+	$(DEV) up -d --build
+	$(DEV) exec app php artisan migrate --force
+
+dev-logs: ## Logs del entorno local
+	$(DEV) logs -f --tail=100 app
+
+dev-shell: ## Shell en el contenedor local
+	$(DEV) exec app sh
+
+# --- calidad ----------------------------------------------------------------
+
+test: ## Pruebas (PHPUnit) en la base local
+	$(DEV) exec -T app php artisan test
+
+lint: ## Formatea el código con Pint
+	$(DEV) exec -T app ./vendor/bin/pint
+
+lint-check: ## Verifica el estilo sin modificar
+	$(DEV) exec -T app ./vendor/bin/pint --test

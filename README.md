@@ -6,6 +6,10 @@ Laravel 13 (PHP 8.3-FPM) + Caddy + PostgreSQL 16 + worker de colas
 + scheduler, todo en contenedores. El código vive en `./src` y se monta dentro de
 los contenedores, así que los cambios se ven sin reconstruir la imagen.
 
+> **¿Vas a programar?** Lee [`docs/desarrollo.md`](docs/desarrollo.md): cómo
+> levantar el entorno en tu laptop, dónde va cada archivo y cómo llega tu cambio
+> al sitio de pruebas.
+
 ## Arranque
 
 ```bash
@@ -54,32 +58,49 @@ en otra ciudad (`192.168.120.0/24` en LAZARO), que ya tiene ruta y permiso de
 firewall hacia esta LAN; un SSH con contraseña quedaría expuesto a fuerza bruta
 desde ahí y desde cualquier equipo del campus.
 
-**El canal de trabajo es el repositorio git de `/opt/escolares`** (rama `main`,
-70 archivos, sin `vendor/`, `node_modules/`, `build/`, `.env` ni `backups/`):
+**El canal de trabajo es Git.** El repo de este directorio tiene como `origin`
+el repositorio privado de GitHub y una **llave de despliegue de solo lectura**
+(`/root/.ssh/escolares_deploy`) para que el servidor pueda hacer `fetch` sin
+poder escribir nada.
+
+### Despliegue automático
+
+`escolares-deploy.timer` corre `deploy.sh` cada 3 minutos:
+
+1. `git fetch` y compara `origin/main` con lo desplegado; si no cambió, termina.
+2. Se niega a seguir si el árbol de trabajo tiene cambios locales (el servidor no
+   se edita a mano).
+3. `git merge --ff-only`, `docker compose up -d` (reconstruye solo si cambió el
+   `Dockerfile` o el compose), `composer install` si cambió `composer.lock`,
+   `migrate --force`, assets si cambió el frontend, limpia cachés y reinicia los
+   workers.
+4. Humo: `artisan about` + `migrate:status`. Si falla, **revierte el código** al
+   commit anterior y lo deja en el log.
 
 ```bash
-# en el CT
-cd /opt/escolares
-git status
-git add -A && git commit -m "…"
+make deploy          # forzar una pasada ahora
+make deploy-force    # redesplegar el mismo commit
+make deploy-status   # últimas corridas (journalctl)
+```
 
-# publicar a un remoto (GitHub/GitLab por HTTPS: el CT sí tiene salida a internet)
-git remote add origin https://github.com/ORG/escolares.git
+⚠️ Las **migraciones no se revierten solas**. Si un despliegue falla por una
+migración a medias, hay que arreglarla a mano (`make psql`,
+`make artisan CMD="migrate:rollback --step=1"`) y corregir el commit.
+
+### Primera puesta en marcha del remoto (una sola vez)
+
+```bash
+cd /opt/escolares
+git remote add origin git@github.com:ORG/escolares.git
 git push -u origin main
+# la llave pública de /root/.ssh/escolares_deploy.pub se registra en
+# GitHub → Settings → Deploy keys (sin "Allow write access")
+systemctl enable --now escolares-deploy.timer
 ```
 
-Al bajar cambios:
-
-```bash
-cd /opt/escolares
-git pull
-docker compose exec app php artisan migrate --force   # si hay migraciones
-make assets                                          # si cambiaron CSS/JS
-docker compose exec app php artisan optimize:clear    # si cambió configuración
-```
-
-Alternativa sin remoto: trabajar con `pct exec 100` desde el PVE `192.168.50.252`
-(es como se administra este CT; no requiere SSH).
+Si algún día hay que desactivar el despliegue automático:
+`systemctl disable --now escolares-deploy.timer` y se despliega a mano con
+`make deploy`.
 
 ### Si algún día hace falta SSH de verdad
 
@@ -102,6 +123,8 @@ No lo abras a internet. Los dos caminos razonables son:
 | `make psql` | consola de PostgreSQL |
 | `make shell` | shell en el contenedor PHP |
 | `make assets` | compila CSS/JS con Vite |
+| `make test` | PHPUnit |
+| `make lint` | Pint |
 | `make db-backup` | `pg_dump` comprimido en `./backups` |
 
 ## Servicios
@@ -113,6 +136,10 @@ No lo abras a internet. Los dos caminos razonables son:
 | `queue` | escolares/app:dev | `queue:work` |
 | `scheduler` | escolares/app:dev | `schedule:work` |
 | `db` | postgres:16-alpine | volumen `pgdata`, sin puerto publicado |
+
+`docker-compose.dev.yml` es el equivalente para la laptop del alumno: solo
+`app` (servidor integrado de PHP en `http://localhost:8000`) y `db` (en
+`localhost:5433`), sin TLS ni basic auth.
 
 ## Credenciales
 

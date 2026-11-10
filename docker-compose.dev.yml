@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# Entorno de desarrollo para las laptops de los alumnos.
+#
+#   docker compose -f docker-compose.dev.yml up -d --build
+#   http://localhost:8000
+#
+# No usa Caddy, ni TLS, ni basic auth, ni workers: solo PHP y PostgreSQL, que es
+# lo mínimo para trabajar. La configuración de Laravel llega por variables de
+# entorno del contenedor, así que `src/.env` solo necesita APP_KEY (las variables
+# reales del proceso tienen prioridad sobre las del archivo .env).
+# ---------------------------------------------------------------------------
+name: escolares-dev
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: escolares/app:dev
+    working_dir: /var/www/html
+    # Ojo: `artisan serve` NO propaga el entorno del contenedor al servidor que
+    # arranca (solo una lista blanca), así que aquí se lanza `php -S` directo
+    # para que las variables de abajo sí lleguen a Laravel.
+    command:
+      - php
+      - -d
+      - variables_order=EGPCS
+      - -S
+      - 0.0.0.0:8000
+      - -t
+      - public
+      - /opt/dev-router.php
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/var/www/html
+      - ./docker/php/php.ini:/usr/local/etc/php/conf.d/zz-escolares.ini:ro
+      - ./docker/php/dev-router.php:/opt/dev-router.php:ro
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: escolares
+      DB_USERNAME: escolares
+      DB_PASSWORD: escolares
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: debug
+      PHP_CLI_SERVER_WORKERS: "4"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: escolares
+      POSTGRES_USER: escolares
+      POSTGRES_PASSWORD: escolares
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5433:5432" # para conectarse con DBeaver/pgAdmin desde la laptop
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U escolares -d escolares"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  pgdata-dev:
