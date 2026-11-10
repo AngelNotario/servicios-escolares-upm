@@ -2,8 +2,399 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ---------------------------------------------------------------------------
+   Portada del entorno de pruebas (resources/views/home.blade.php).
+
+   Identidad UPM: morado institucional, verde de acento y naranja para avisos.
+   Son clases propias (no utilidades de Tailwind) para que la portada no dependa
+   de que el escaneo de clases incluya este archivo.
+   --------------------------------------------------------------------------- */
+
+:root {
+    --upm-purple: #2e2a77;
+    --upm-purple-dark: #1f1c5a;
+    --upm-purple-light: #4a46a0;
+    --upm-green: #6fb341;
+    --upm-green-dark: #4f8a2e;
+    --upm-orange: #f7941d;
+    --upm-ink: #1b1b2f;
+    --upm-muted: #5b5b73;
+    --upm-line: #e3e3ee;
+    --upm-bg: #f7f7fb;
+    --upm-surface: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.upm-page {
+    margin: 0;
+    background: var(--upm-bg);
+    color: var(--upm-ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.upm-page h1,
+.upm-page h2,
+.upm-page h3 {
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--upm-purple);
+    font-weight: 700;
+}
+
+.upm-page p {
+    margin: 0;
+}
+
+.upm-page a {
+    color: var(--upm-purple);
+}
+
+.upm-wrap {
+    width: min(1080px, 100% - 2.5rem);
+    margin-inline: auto;
+}
+
+/* --- barra superior ------------------------------------------------------- */
+
+.upm-topbar {
+    background: var(--upm-purple);
+    color: #fff;
+}
+
+.upm-topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.upm-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.upm-brand__mark {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.6rem;
+    background: var(--upm-green);
+    color: #10310a;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.upm-brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.upm-brand__text strong {
+    font-size: 1.05rem;
+}
+
+.upm-brand__text small {
+    font-size: 0.78rem;
+    color: #cdcaf0;
+}
+
+.upm-tag {
+    border: 1px solid rgba(247, 148, 29, 0.55);
+    color: var(--upm-orange);
+    background: rgba(247, 148, 29, 0.12);
+    border-radius: 999px;
+    padding: 0.28rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* --- hero ----------------------------------------------------------------- */
+
+.upm-main {
+    padding-block: 3.5rem 4rem;
+}
+
+.upm-hero {
+    max-width: 46rem;
+}
+
+.upm-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--upm-green-dark);
+    margin-bottom: 0.8rem;
+}
+
+.upm-hero h1 {
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    margin-bottom: 1.1rem;
+}
+
+.upm-lead {
+    font-size: 1.1rem;
+    color: var(--upm-muted);
+    max-width: 40rem;
+}
+
+.upm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.upm-btn {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    border-radius: 0.55rem;
+    border: 1.5px solid var(--upm-purple);
+    color: var(--upm-purple);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.upm-btn:hover {
+    background: var(--upm-purple);
+    color: #fff;
+}
+
+.upm-btn--primary {
+    background: var(--upm-purple);
+    color: #fff;
+}
+
+.upm-btn--primary:hover {
+    background: var(--upm-purple-dark);
+    border-color: var(--upm-purple-dark);
+}
+
+.upm-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 2.75rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--upm-line);
+}
+
+.upm-facts dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--upm-muted);
+    margin-bottom: 0.2rem;
+}
+
+.upm-facts dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--upm-ink);
+}
+
+/* --- secciones ------------------------------------------------------------ */
+
+.upm-section {
+    margin-top: 3.5rem;
+    scroll-margin-top: 1.5rem;
+}
+
+.upm-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.upm-section__head h2 {
+    font-size: 1.6rem;
+}
+
+.upm-section__head p {
+    color: var(--upm-muted);
+    font-size: 0.98rem;
+}
+
+.upm-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+    gap: 1rem;
+}
+
+.upm-card {
+    background: var(--upm-surface);
+    border: 1px solid var(--upm-line);
+    border-radius: 0.75rem;
+    padding: 1.15rem 1.25rem;
+}
+
+.upm-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+}
+
+.upm-card h3 {
+    font-size: 1.08rem;
+}
+
+.upm-card p {
+    color: var(--upm-muted);
+    font-size: 0.95rem;
+}
+
+.upm-status {
+    flex: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--upm-muted);
+    background: var(--upm-bg);
+    border: 1px solid var(--upm-line);
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+}
+
+/* --- pasos ---------------------------------------------------------------- */
+
+.upm-steps {
+    list-style: none;
+    counter-reset: paso;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+}
+
+.upm-steps li {
+    counter-increment: paso;
+    background: var(--upm-surface);
+    border: 1px solid var(--upm-line);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+.upm-steps li::before {
+    content: counter(paso);
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--upm-green);
+    color: #10310a;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 0.7rem;
+}
+
+.upm-steps h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+}
+
+.upm-steps p {
+    color: var(--upm-muted);
+    font-size: 0.94rem;
+}
+
+.upm-page pre {
+    margin: 0.85rem 0 0;
+    padding: 0.75rem 0.9rem;
+    background: #1b1b2f;
+    color: #eaeaf5;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.upm-page code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+}
+
+.upm-page p code,
+.upm-page li code {
+    background: #ecebf6;
+    color: var(--upm-purple-dark);
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.3rem;
+}
+
+.upm-note {
+    margin-top: 1.5rem;
+    color: var(--upm-muted);
+    font-size: 0.95rem;
+    border-left: 3px solid var(--upm-green);
+    padding-left: 0.9rem;
+}
+
+/* --- pie ------------------------------------------------------------------ */
+
+.upm-footer {
+    background: var(--upm-purple-dark);
+    color: #d8d6ee;
+    font-size: 0.9rem;
+}
+
+.upm-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    padding-block: 1.5rem;
+}
+
+.upm-footer__meta {
+    color: #a7a3cf;
+}
+
+@media (max-width: 640px) {
+    .upm-page {
+        font-size: 16px;
+    }
+
+    .upm-main {
+        padding-block: 2.5rem 3rem;
+    }
+
+    .upm-topbar__inner {
+        justify-content: flex-start;
+    }
 }

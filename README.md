@@ -9,6 +9,9 @@ los contenedores, así que los cambios se ven sin reconstruir la imagen.
 > **¿Vas a programar?** Lee [`docs/desarrollo.md`](docs/desarrollo.md): cómo
 > levantar el entorno en tu laptop, dónde va cada archivo y cómo llega tu cambio
 > al sitio de pruebas.
+>
+> **¿Empiezan un módulo?** Llenen [`docs/entregable-0.md`](docs/entregable-0.md)
+> antes de escribir código y mándenlo en un pull request.
 
 ## Arranque
 
