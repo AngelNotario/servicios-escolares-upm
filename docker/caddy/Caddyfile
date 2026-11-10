@@ -3,16 +3,24 @@
 	email admin@upm.edu.mx
 }
 
-# CA local de Caddy (tls internal). El certificado raíz para instalar en los
-# equipos cliente está en el volumen caddy_data:
-#   /data/caddy/pki/authorities/local/root.crt
-escolares.upm.net {
-	tls internal
+# ---------------------------------------------------------------------------
+# Snippet común: aplicación Laravel (PHP-FPM) con autenticación básica.
+#
+# Hay DOS sitios para el mismo host a propósito:
+#   - https (443): acceso interno LAN, con la CA local de Caddy.
+#   - http  (80) : origen del Cloudflare Tunnel. Cloudflare termina el TLS
+#                  público y habla http con este origen; NO debe redirigir a
+#                  https o el túnel entra en bucle de 308.
+# ---------------------------------------------------------------------------
+(escolares_app) {
 	encode zstd gzip
-
 	root * /var/www/html/public
 	php_fastcgi app:9000
 	file_server
+
+	basic_auth {
+		escolares $2a$14$OOyl2VNmAtesDBJQMigMVORN1UJ3nK8N7Nxuz56JwjIL9Qfwhajre
+	}
 
 	header {
 		X-Content-Type-Options nosniff
@@ -26,4 +34,17 @@ escolares.upm.net {
 		output stdout
 		format console
 	}
+}
+
+# Acceso interno (LAN / WireGuard): TLS con la CA local de Caddy.
+# El certificado raíz para instalar en los equipos cliente está en el volumen
+# caddy_data: /data/caddy/pki/authorities/local/root.crt  (`make ca`)
+escolares.upm.edu.mx {
+	tls internal
+	import escolares_app
+}
+
+# Origen para Cloudflare Tunnel (sin TLS, sin redirección).
+http://escolares.upm.edu.mx {
+	import escolares_app
 }
