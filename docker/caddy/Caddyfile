@@ -1,0 +1,29 @@
+{
+	admin off
+	email admin@upm.edu.mx
+}
+
+# CA local de Caddy (tls internal). El certificado raíz para instalar en los
+# equipos cliente está en el volumen caddy_data:
+#   /data/caddy/pki/authorities/local/root.crt
+escolares.upm.net {
+	tls internal
+	encode zstd gzip
+
+	root * /var/www/html/public
+	php_fastcgi app:9000
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		X-XSS-Protection "1; mode=block"
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
