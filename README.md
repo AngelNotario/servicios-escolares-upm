@@ -91,7 +91,7 @@ migración a medias, hay que arreglarla a mano (`make psql`,
 
 ```bash
 cd /opt/escolares
-git remote add origin git@github.com:ORG/escolares.git
+git remote add origin git@github.com:dsdelao/escolares.git
 git push -u origin main
 # la llave pública de /root/.ssh/escolares_deploy.pub se registra en
 # GitHub → Settings → Deploy keys (sin "Allow write access")

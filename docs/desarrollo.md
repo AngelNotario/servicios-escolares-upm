@@ -36,7 +36,7 @@ Se necesitan ~5 GB libres y 4 GB de RAM para Docker.
 ## 2. Primer arranque
 
 ```bash
-git clone git@github.com:ORG/escolares.git
+git clone git@github.com:dsdelao/escolares.git
 cd escolares
 
 cp src/.env.example src/.env       # solo se usa APP_KEY; lo demás llega del compose
@@ -143,3 +143,15 @@ da el responsable del proyecto; no se escriben en el repo.
 
 El detalle del CT (TLS interno, túnel, basic auth, WireGuard, respaldos) está en
 el `README.md` de la raíz y en la ficha del CT en la base de conocimiento.
+
+## 8. Comprobar que tu cambio llegó al sitio
+
+Después de fusionar a `main`, en menos de 3 minutos el servidor lo despliega:
+
+- `make deploy-status` — últimas 30 líneas del log del despliegue.
+- `make deploy` — revisa y despliega ahora mismo, sin esperar al timer.
+- `https://escolares.upm.edu.mx` — recarga con tu usuario de basic auth
+  (`Ctrl+F5` para no quedarte con el HTML en caché).
+
+Si el despliegue falló, `deploy.sh` revirtió el código: revisa el log, corrige
+en una rama y vuelve a integrar. Las migraciones no se revierten solas.
