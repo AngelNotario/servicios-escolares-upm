@@ -168,7 +168,7 @@
     margin-top: 1.75rem;
 }
 
-.upm-btn {
+.upm-page .upm-btn {
     display: inline-block;
     padding: 0.7rem 1.25rem;
     border-radius: 0.55rem;
@@ -180,17 +180,17 @@
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.upm-btn:hover {
+.upm-page .upm-btn:hover {
     background: var(--upm-purple);
     color: #fff;
 }
 
-.upm-btn--primary {
+.upm-page .upm-btn--primary {
     background: var(--upm-purple);
     color: #fff;
 }
 
-.upm-btn--primary:hover {
+.upm-page .upm-btn--primary:hover {
     background: var(--upm-purple-dark);
     border-color: var(--upm-purple-dark);
 }
