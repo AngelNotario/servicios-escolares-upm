@@ -49,14 +49,17 @@ class AccesoPorRolTest extends TestCase
 
     public function test_el_menu_solo_muestra_lo_permitido(): void
     {
+        // El alumno va a su portal: ve su menú y no el del personal.
         $this->actingAs($this->usuarioCon(Rol::Alumno))
-            ->get('/inicio')
+            ->get(route('alumno.panel'))
             ->assertOk()
-            ->assertDontSee('Validación académica');
+            ->assertSee('Mis trámites')
+            ->assertDontSee('Validación');
 
         $this->actingAs($this->usuarioCon(Rol::ControlEscolar))
             ->get('/inicio')
             ->assertOk()
-            ->assertSee('Validación académica');
+            ->assertSee('Validación académica')
+            ->assertDontSee('Mis trámites');
     }
 }

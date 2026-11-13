@@ -7,7 +7,7 @@
     <title>@yield('titulo', 'Inicio') · {{ config('app.name') }}</title>
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
 </head>
-<body class="bg-body-tertiary">
+<body class="bg-body-tertiary @yield('clase_body')">
 <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
@@ -19,6 +19,15 @@
         </button>
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav me-auto">
+                @can('tramites.ver_propios')
+                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.panel')) active @endif" href="{{ route('alumno.panel') }}">Mi panel</a></li>
+                    @can('tramites.crear')
+                        <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.ingreso.*')) active @endif" href="{{ route('alumno.ingreso.create') }}">Solicitud de ingreso</a></li>
+                        <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.documentos.*')) active @endif" href="{{ route('alumno.documentos.index') }}">Mis documentos</a></li>
+                    @endcan
+                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.tramites.*')) active @endif" href="{{ route('alumno.tramites.index') }}">Mis trámites</a></li>
+                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.perfil')) active @endif" href="{{ route('alumno.perfil') }}">Perfil</a></li>
+                @endcan
                 @canany(['tramites.tomar_revision', 'tramites.validar'])
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('validacion.*')) active @endif" href="{{ route('validacion.index') }}">Validación</a></li>
                 @endcanany
@@ -44,8 +53,12 @@
     @if (session('status'))
         <div class="alert alert-success" role="status">{{ session('status') }}</div>
     @endif
+    @error('solicitud')
+        <div class="alert alert-danger" role="alert">{{ $message }}</div>
+    @enderror
 
     @yield('contenido')
 </main>
+@stack('scripts')
 </body>
 </html>

@@ -61,6 +61,13 @@ El alcance creció más de lo que caben 480 h por persona. Para no prometer de m
 - [~] S2-01/02/03 Infraestructura *(S2-01 cambia de CT a VM por ADR-006; S2-03 vigente si DII da la base)*
 - [x] S2-06 Datos del alumno → **resuelto con la base única** (ADR-005): `PadronAlumnosContract` lee de la base del sistema
 
+## Portal del alumno · módulos 1 y 3 (adelantado, 13/11/2026)
+- [x] Solicitud de ingreso con folio y pre-registro (M1), basada en el prototipo de José Alberto
+- [x] Documentos del aspirante en disco privado con SHA-256 (M1) y revisión por el personal (M4)
+- [x] Seguimiento: panel, lista, detalle con historial, completar información, comprobante y perfil (M3)
+- [ ] Catálogo de trámites además de la solicitud de ingreso (espera S1-01)
+- [ ] Vigencia de credenciales y QR (esperan reglas del área y ADR-002)
+
 ## Sprint 3 · Fundaciones ampliadas (sem 5–6)
 | Tarea | Resp. | Puntos |
 |---|---|---|

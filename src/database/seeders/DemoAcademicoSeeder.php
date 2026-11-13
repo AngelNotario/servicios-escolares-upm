@@ -2,11 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Core\Enums\Rol;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
+use Spatie\Permission\Models\Role;
 
 /**
  * Datos académicos FICTICIOS para desarrollo y pruebas: dos carreras demo (una con modalidad dual),
@@ -85,6 +87,32 @@ class DemoAcademicoSeeder extends Seeder
                 }
             }
             DB::table('alumnos')->where('id', $alumno)->update(['creditos_acumulados' => $creditos]);
+        }
+
+        // Convocatoria de ingreso abierta (demo) para probar la solicitud de ingreso del portal del alumno.
+        $hoy = now(config('escolares.zona_horaria'))->startOfDay();
+        $periodoIngreso = DB::table('periodos')->insertGetId([
+            'clave' => 'DEMO-2027-1', 'nombre' => 'Enero–Abril 2027 (demo)', 'fecha_inicio' => '2027-01-11', 'fecha_fin' => '2027-04-30',
+            'inicio_registro' => $hoy->copy()->subDays(15)->toDateString(), 'fin_registro' => $hoy->copy()->addDays(45)->toDateString(),
+            'estado' => 'planeado', 'created_at' => $t, 'updated_at' => $t,
+        ]);
+        $convocatoria = DB::table('convocatorias')->insertGetId([
+            'periodo_id' => $periodoIngreso, 'nombre' => 'Convocatoria de ingreso enero 2027 (demo)',
+            'fecha_inicio' => $hoy->copy()->subDays(15)->toDateString(), 'fecha_fin' => $hoy->copy()->addDays(45)->toDateString(),
+            'activa' => true, 'created_at' => $t, 'updated_at' => $t,
+        ]);
+        foreach (['ACTA_NACIMIENTO', 'CURP', 'CERT_BACHILLERATO', 'COMPROBANTE_DOMICILIO', 'FOTOGRAFIA'] as $claveDoc) {
+            DB::table('convocatoria_documentos')->insert([
+                'convocatoria_id' => $convocatoria,
+                'tipo_documento_id' => DB::table('tipos_documento')->where('clave', $claveDoc)->value('id'),
+                'obligatorio' => true, 'aplica_a' => 'todos',
+            ]);
+        }
+
+        // Aspirante demo sin datos todavía: para llenar la solicitud de ingreso desde cero.
+        $aspirante = User::query()->firstOrCreate(['email' => 'aspirante@demo.test'], ['name' => 'Aspirante demo', 'password' => 'password']);
+        if (Role::query()->where('name', Rol::Alumno->value)->exists()) {
+            $aspirante->syncRoles([Rol::Alumno->value]);
         }
 
         // Vincula la cuenta demo de alumno con su persona, si existe.

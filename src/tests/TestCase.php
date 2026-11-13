@@ -25,6 +25,7 @@ abstract class TestCase extends BaseTestCase
         $usuario = User::factory()->create();
         $usuario->assignRole($rol->value);
 
-        return $usuario;
+        // Recargar para tener todas las columnas (p. ej. persona_id), como al iniciar sesión de verdad.
+        return $usuario->refresh();
     }
 }

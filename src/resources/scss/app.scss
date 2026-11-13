@@ -8,3 +8,95 @@ $primary: #1f3a5f;
 .card[href]:focus-visible {
     border-color: var(--bs-primary);
 }
+
+// --- Portal del alumno (módulos 1 y 3; basado en el prototipo de José Alberto) ---
+.seccion-numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--bs-primary);
+    color: #fff;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.folio {
+    font-family: var(--bs-font-monospace);
+    letter-spacing: .05em;
+}
+
+.pasos {
+    display: flex;
+    gap: .5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+        flex: 1;
+        text-align: center;
+        font-size: .875rem;
+        padding-top: .75rem;
+        border-top: 4px solid var(--bs-border-color);
+        color: var(--bs-secondary-color);
+    }
+
+    li.hecho {
+        border-color: var(--bs-success);
+        color: var(--bs-body-color);
+    }
+
+    li.actual {
+        border-color: var(--bs-primary);
+        color: var(--bs-primary);
+        font-weight: 600;
+    }
+}
+
+.linea-tiempo {
+    list-style: none;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--bs-border-color);
+
+    li {
+        position: relative;
+        padding-bottom: 1rem;
+    }
+
+    li::before {
+        content: '';
+        position: absolute;
+        left: calc(-1.25rem - 7px);
+        top: .35rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--bs-primary);
+    }
+}
+
+.credencial {
+    max-width: 22rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--bs-primary), shade-color($primary, 40%));
+    color: #fff;
+}
+
+@media print {
+    .navbar,
+    .no-imprimir {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    .comprobante {
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+}

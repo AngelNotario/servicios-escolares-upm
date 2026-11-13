@@ -2,8 +2,13 @@
 
 namespace App\Providers;
 
+use App\Core\Models\Tramite;
+use App\Models\Documento;
+use App\Policies\DocumentoPolicy;
+use App\Policies\TramitePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Fortify;
 
@@ -20,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
         Model::shouldBeStrict(! $this->app->isProduction());
 
         Paginator::useBootstrapFive();
+
+        Gate::policy(Tramite::class, TramitePolicy::class);
+        Gate::policy(Documento::class, DocumentoPolicy::class);
 
         // Proxies de confianza: se configuran en bootstrap/app.php (Cloudflare Tunnel del entorno UPM).
 
