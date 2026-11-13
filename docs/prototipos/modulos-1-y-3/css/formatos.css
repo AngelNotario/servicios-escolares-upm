@@ -1,0 +1,313 @@
+
+/* ========================================
+   VARIABLES GENERALES
+======================================== */
+
+:root {
+    --azul: #12345b;
+    --azul-claro: #eaf1f8;
+    --fondo: #f3f6fa;
+    --borde: #d7dfe8;
+    --texto: #263445;
+}
+
+/* ========================================
+   ESTILOS GENERALES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+header {
+    background: var(--azul);
+    color: white;
+    padding: 22px 30px;
+}
+
+header h1 {
+    margin: 0 0 7px;
+    font-size: 23px;
+}
+
+header p {
+    margin: 0;
+    color: #d9e5f2;
+}
+
+/* ========================================
+   CONTENEDOR
+======================================== */
+
+.contenedor {
+    max-width: 1150px;
+    margin: 28px auto;
+    padding: 0 18px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+h2 {
+    color: var(--azul);
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.descripcion {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* ========================================
+   FORMULARIOS
+======================================== */
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo.completo {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font: inherit;
+    width: 100%;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #94b7db;
+    border-color: var(--azul);
+}
+
+.ayuda {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ========================================
+   MENSAJES
+======================================== */
+
+.alerta {
+    background: var(--azul-claro);
+    border-left: 4px solid var(--azul);
+    padding: 13px;
+    border-radius: 5px;
+    margin: 18px 0;
+    line-height: 1.5;
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    background: var(--azul);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4d7d;
+}
+
+button.secundario {
+    background: #e5eaf0;
+    color: #263445;
+}
+
+button.secundario:hover {
+    background: #d3dce6;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* ========================================
+   DOCUMENTO GENERADO
+======================================== */
+
+.documento {
+    background: white;
+    border: 1px solid var(--borde);
+    padding: 45px 55px;
+    min-height: 650px;
+    line-height: 1.7;
+}
+
+.encabezado-documento {
+    text-align: center;
+    border-bottom: 2px solid var(--azul);
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+}
+
+.encabezado-documento h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.encabezado-documento p {
+    margin: 5px 0;
+}
+
+.documento h3 {
+    text-align: center;
+    font-size: 17px;
+    margin: 30px 0;
+}
+
+.datos-documento p {
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.parrafo {
+    text-align: justify;
+    margin-top: 25px;
+}
+
+/* ========================================
+   FIRMAS
+======================================== */
+
+.firmas {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin-top: 85px;
+    flex-wrap: wrap;
+}
+
+.firma {
+    width: 270px;
+    max-width: 100%;
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 9px;
+}
+
+.pie-documento {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 60px;
+    text-align: center;
+}
+
+/* ========================================
+   DISEÑO RESPONSIVO
+======================================== */
+
+@media (max-width: 700px) {
+
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .documento {
+        padding: 25px 18px;
+    }
+
+    header {
+        padding: 20px;
+    }
+}
+
+/* ========================================
+   CONFIGURACIÓN DE IMPRESIÓN
+======================================== */
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    header,
+    .panel.formulario-panel,
+    .acciones-impresion,
+    .descripcion-vista {
+        display: none !important;
+    }
+
+    .contenedor {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+    }
+
+    .panel {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .documento {
+        border: none;
+        min-height: auto;
+        padding: 0;
+    }
+
+    .firmas {
+        break-inside: avoid;
+    }
+
+    .pie-documento {
+        color: #555;
+    }
+}

@@ -1,0 +1,219 @@
+
+/* ========================================
+   VARIABLES GENERALES
+======================================== */
+
+:root {
+    --navy: #0a3158;
+    --blue: #075be8;
+    --bg: #f3f6fb;
+    --border: #dce4ef;
+    --text: #1a2c47;
+}
+
+/* ========================================
+   ESTILOS GENERALES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 22px 5%;
+}
+
+header h2 {
+    margin: 0 0 7px;
+}
+
+header p {
+    margin: 0;
+    color: #c9d8e8;
+}
+
+/* ========================================
+   DISTRIBUCIÓN GENERAL
+======================================== */
+
+.layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    min-height: calc(100vh - 83px);
+}
+
+/* ========================================
+   MENÚ LATERAL
+======================================== */
+
+aside {
+    background: #102d4c;
+    padding: 24px 15px;
+}
+
+aside a {
+    display: block;
+    color: #dce8f7;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+aside a:hover,
+aside a.active {
+    background: #1456a5;
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
+
+main {
+    padding: 30px;
+    width: 100%;
+    max-width: 1250px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px #0000000a;
+}
+
+.subtitle {
+    color: #64748b;
+}
+
+/* ========================================
+   FORMULARIOS
+======================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input:disabled,
+select:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+
+button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   INDICADORES
+======================================== */
+
+.badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eaf2ff;
+    color: #075be8;
+    font-size: 13px;
+}
+
+.notice {
+    background: #eff6ff;
+    border-left: 4px solid #075be8;
+    padding: 16px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+/* ========================================
+   MENSAJES
+======================================== */
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ========================================
+   DISEÑO RESPONSIVO
+======================================== */
+
+@media (max-width: 800px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    aside a {
+        white-space: nowrap;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

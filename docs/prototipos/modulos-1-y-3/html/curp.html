@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Validación de CURP | UPM</title>
+
+   
+<!-- Archivo de estilos -->
+<link rel="stylesheet" href="../css/curp.css">
+
+<!-- Librería para generar códigos QR -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- Archivo JavaScript principal -->
+<script src="../js/curp.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+    <h2>UPM | Servicios Escolares</h2>
+    <p>Universidad Politécnica Mesoamericana</p>
+</header>
+
+<main class="container">
+
+    <section class="card">
+
+        <h1>Registro y validación inicial de CURP</h1>
+
+        <p class="subtitle">
+            Captura los datos del alumno y sube su constancia CURP.
+            El sistema generará un código QR para consultar
+            el documento dentro de este prototipo.
+        </p>
+
+        <form id="formulario">
+
+            <div class="field">
+                <label for="proceso">Tipo de proceso</label>
+
+                <select id="proceso" required>
+                    <option value="">
+                        Selecciona un proceso
+                    </option>
+                    <option value="ingreso">
+                        Nuevo ingreso
+                    </option>
+                    <option value="reinscripcion">
+                        Reinscripción
+                    </option>
+                </select>
+            </div>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Nombre del alumno"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="matricula">
+                        Matrícula (si aplica)
+                    </label>
+
+                    <input
+                        type="text"
+                        id="matricula"
+                        placeholder="Matrícula institucional"
+                        maxlength="40"
+                    >
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label for="curp">CURP</label>
+
+                <input
+                    type="text"
+                    id="curp"
+                    maxlength="18"
+                    placeholder="Ingresa los 18 caracteres"
+                    autocomplete="off"
+                    required
+                >
+
+                <small>
+                    Se revisará la estructura de la CURP.
+                    Esto no equivale a una consulta oficial
+                    ante RENAPO.
+                </small>
+            </div>
+
+            <div class="field">
+
+                <label for="documento">
+                    Constancia CURP
+                </label>
+
+                <div class="upload">
+
+                    <p>Selecciona tu documento CURP</p>
+
+                    <input
+                        type="file"
+                        id="documento"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <p class="subtitle">
+                        PDF, JPG o PNG.
+                        Tamaño máximo: 5 MB.
+                    </p>
+
+                </div>
+            </div>
+
+            <button type="submit">
+                Validar y generar QR
+            </button>
+
+        </form>
+
+        <div
+            id="mensaje"
+            class="message"
+            role="status"
+        ></div>
+
+        <div class="info">
+            <strong>Importante</strong>
+
+            <p>
+                El código QR generado corresponde a una
+                consulta local del documento dentro del
+                prototipo UPM. No certifica que la CURP
+                exista en RENAPO.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- RESULTADO DEL REGISTRO -->
+
+    <section id="resultado" class="card resultado">
+
+        <h2>Documento registrado</h2>
+
+        <div class="documento-box">
+
+            <p>
+                <strong>Alumno:</strong>
+                <span id="resNombre"></span>
+            </p>
+
+            <p>
+                <strong>CURP:</strong>
+                <span id="resCURP"></span>
+            </p>
+
+            <p>
+                <strong>Proceso:</strong>
+                <span id="resProceso"></span>
+            </p>
+
+            <p>
+                <strong>Archivo:</strong>
+                <span id="resArchivo"></span>
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+                Pendiente de verificación oficial
+            </p>
+
+        </div>
+
+        <h2 class="centrado titulo-qr">
+            Código QR del documento
+        </h2>
+
+        <p class="subtitle centrado">
+            Código QR de consulta temporal
+            dentro del navegador.
+        </p>
+
+        <div class="qr-box">
+            <div id="codigoQR"></div>
+        </div>
+
+        <div class="acciones">
+
+            <button
+                type="button"
+                id="descargarQR"
+            >
+                Descargar código QR
+            </button>
+
+            <button
+                type="button"
+                id="verDocumento"
+                class="secondary"
+            >
+                Ver documento
+            </button>
+
+        </div>
+
+        <p class="nota">
+            El QR de este prototipo utiliza una dirección
+            temporal del navegador. No permite abrir
+            el documento desde otro dispositivo.
+        </p>
+
+        <iframe
+            id="vistaDocumento"
+            title="Vista previa de la constancia CURP"
+        ></iframe>
+
+    </section>
+
+</main>
+
+</body>
+</html>

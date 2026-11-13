@@ -93,7 +93,9 @@ dev-shell: ## Shell en el contenedor local
 
 # --- calidad ----------------------------------------------------------------
 
-test: ## Pruebas (PHPUnit) en la base local
+test: ## Pruebas (PHPUnit) en la base escolares_testing (se crea si falta)
+	@$(DEV) exec -T db psql -U escolares -d escolares -tAc "SELECT 1 FROM pg_database WHERE datname='escolares_testing'" | grep -q 1 \
+		|| $(DEV) exec -T db createdb -U escolares escolares_testing
 	$(DEV) exec -T app php artisan test
 
 lint: ## Formatea el código con Pint

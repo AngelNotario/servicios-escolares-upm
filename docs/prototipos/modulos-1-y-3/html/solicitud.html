@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Solicitud de ingreso | UPM</title>
+
+    <link rel="stylesheet" href="../css/solicitud.css">
+    <script src="../js/solicitud.js" defer></script>
+</head>
+
+<body>
+
+<header class="encabezado">
+    <div class="encabezado-contenido">
+        <h2>UPM | Servicios Escolares</h2>
+        <p>Universidad Politécnica Mesoamericana</p>
+    </div>
+</header>
+
+<main class="contenedor">
+
+    <div class="titulo-pagina">
+        <h1>Solicitud de ingreso</h1>
+        <p>
+            Completa el formulario para iniciar tu
+            proceso de admisión.
+        </p>
+    </div>
+
+    <div class="aviso">
+        <strong>Importante:</strong>
+        Verifica que tus datos sean correctos.
+        Los campos marcados con * son obligatorios.
+    </div>
+
+    <form id="formSolicitud" novalidate>
+
+        <!-- DATOS PERSONALES -->
+
+        <section class="tarjeta">
+            <div class="seccion-titulo">
+                <span class="numero">1</span>
+                <h2>Datos personales</h2>
+            </div>
+
+            <div class="grid">
+
+                <div class="campo">
+                    <label for="nombre">Nombre(s) *</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        maxlength="80"
+                        autocomplete="given-name"
+                        required
+                    >
+                    <small class="error" id="errorNombre"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="apellidoPaterno">
+                        Apellido paterno *
+                    </label>
+                    <input
+                        type="text"
+                        id="apellidoPaterno"
+                        maxlength="60"
+                        required
+                    >
+                    <small class="error" id="errorApellidoPaterno"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="apellidoMaterno">
+                        Apellido materno
+                    </label>
+                    <input
+                        type="text"
+                        id="apellidoMaterno"
+                        maxlength="60"
+                    >
+                    <small class="error" id="errorApellidoMaterno"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="curp">CURP *</label>
+                    <input
+                        type="text"
+                        id="curp"
+                        maxlength="18"
+                        placeholder="18 caracteres"
+                        required
+                    >
+                    <small class="error" id="errorCurp"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="fechaNacimiento">
+                        Fecha de nacimiento *
+                    </label>
+                    <input
+                        type="date"
+                        id="fechaNacimiento"
+                        required
+                    >
+                    <small class="error" id="errorFechaNacimiento"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="sexo">Sexo *</label>
+                    <select id="sexo" required>
+                        <option value="">Selecciona</option>
+                        <option value="H">Hombre</option>
+                        <option value="M">Mujer</option>
+                    </select>
+                    <small class="error" id="errorSexo"></small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+
+        <section class="tarjeta">
+            <div class="seccion-titulo">
+                <span class="numero">2</span>
+                <h2>Datos de contacto</h2>
+            </div>
+
+            <div class="grid">
+
+                <div class="campo">
+                    <label for="correo">
+                        Correo electrónico *
+                    </label>
+                    <input
+                        type="email"
+                        id="correo"
+                        maxlength="150"
+                        autocomplete="email"
+                        placeholder="ejemplo@correo.com"
+                        required
+                    >
+                    <small class="error" id="errorCorreo"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">
+                        Teléfono celular *
+                    </label>
+                    <input
+                        type="tel"
+                        id="telefono"
+                        maxlength="10"
+                        inputmode="numeric"
+                        placeholder="10 dígitos"
+                        required
+                    >
+                    <small class="error" id="errorTelefono"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="estado">
+                        Estado de residencia *
+                    </label>
+                    <select id="estado" required>
+                        <option value="">Selecciona</option>
+                        <option value="Tabasco">Tabasco</option>
+                        <option value="Chiapas">Chiapas</option>
+                        <option value="Campeche">Campeche</option>
+                        <option value="Yucatán">Yucatán</option>
+                        <option value="Quintana Roo">Quintana Roo</option>
+                        <option value="Otro">Otro estado</option>
+                    </select>
+                    <small class="error" id="errorEstado"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="municipio">
+                        Municipio *
+                    </label>
+                    <input
+                        type="text"
+                        id="municipio"
+                        maxlength="100"
+                        required
+                    >
+                    <small class="error" id="errorMunicipio"></small>
+                </div>
+
+                <div class="campo completo">
+                    <label for="domicilio">
+                        Domicilio *
+                    </label>
+                    <input
+                        type="text"
+                        id="domicilio"
+                        maxlength="200"
+                        placeholder="Calle, número, colonia y localidad"
+                        required
+                    >
+                    <small class="error" id="errorDomicilio"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="codigoPostal">
+                        Código postal *
+                    </label>
+                    <input
+                        type="text"
+                        id="codigoPostal"
+                        maxlength="5"
+                        inputmode="numeric"
+                        required
+                    >
+                    <small class="error" id="errorCodigoPostal"></small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DATOS ACADÉMICOS -->
+
+        <section class="tarjeta">
+            <div class="seccion-titulo">
+                <span class="numero">3</span>
+                <h2>Datos académicos</h2>
+            </div>
+
+            <div class="grid">
+
+                <div class="campo">
+                    <label for="escuelaProcedencia">
+                        Institución de procedencia *
+                    </label>
+                    <input
+                        type="text"
+                        id="escuelaProcedencia"
+                        maxlength="150"
+                        required
+                    >
+                    <small class="error" id="errorEscuelaProcedencia"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="promedio">
+                        Promedio de bachillerato *
+                    </label>
+                    <input
+                        type="number"
+                        id="promedio"
+                        min="0"
+                        max="10"
+                        step="0.01"
+                        placeholder="Ej. 8.50"
+                        required
+                    >
+                    <small class="error" id="errorPromedio"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="carrera">
+                        Carrera solicitada *
+                    </label>
+                    <select id="carrera" required>
+                        <option value="">Selecciona una carrera</option>
+                        <option value="Ingeniería en Software">
+                            Ingeniería en Software
+                        </option>
+                        <option value="Ingeniería Industrial">
+                            Ingeniería Industrial
+                        </option>
+                        <option value="Otra">
+                            Otra carrera del catálogo institucional
+                        </option>
+                    </select>
+                    <small class="error" id="errorCarrera"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="modalidad">
+                        Modalidad *
+                    </label>
+                    <select id="modalidad" required>
+                        <option value="">Selecciona</option>
+                        <option value="Escolarizada">Escolarizada</option>
+                        <option value="Mixta">Mixta</option>
+                        <option value="En línea">En línea</option>
+                    </select>
+                    <small class="error" id="errorModalidad"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="periodo">
+                        Periodo de ingreso *
+                    </label>
+                    <input
+                        type="text"
+                        id="periodo"
+                        maxlength="80"
+                        placeholder="Ej. Enero–Abril 2027"
+                        required
+                    >
+                    <small class="error" id="errorPeriodo"></small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONFIRMACIÓN -->
+
+        <section class="tarjeta">
+            <div class="seccion-titulo">
+                <span class="numero">4</span>
+                <h2>Confirmación de solicitud</h2>
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="privacidad">
+                <span>
+                    Confirmo que los datos proporcionados
+                    son correctos y acepto el tratamiento
+                    de mis datos conforme al aviso de privacidad
+                    institucional correspondiente. *
+                </span>
+            </label>
+
+            <small class="error" id="errorPrivacidad"></small>
+
+            <div class="acciones">
+                <button type="submit" id="btnEnviar">
+                    Generar solicitud
+                </button>
+
+                <button
+                    type="reset"
+                    class="secundario"
+                >
+                    Limpiar formulario
+                </button>
+            </div>
+
+            <div id="mensaje" class="mensaje oculto" role="status"></div>
+        </section>
+
+    </form>
+
+    <!-- RESULTADO -->
+
+    <section id="resultado" class="tarjeta oculto">
+
+        <div class="resultado-icono">✓</div>
+
+        <h2>Solicitud generada correctamente</h2>
+
+        <p>
+            Tu solicitud de demostración ha sido registrada
+            en este navegador.
+        </p>
+
+        <div class="folio-contenedor">
+            <span>Folio de solicitud</span>
+            <strong id="folioGenerado"></strong>
+        </div>
+
+        <div class="resumen">
+            <p>
+                <strong>Aspirante:</strong>
+                <span id="resNombre"></span>
+            </p>
+
+            <p>
+                <strong>CURP:</strong>
+                <span id="resCurp"></span>
+            </p>
+
+            <p>
+                <strong>Carrera:</strong>
+                <span id="resCarrera"></span>
+            </p>
+
+            <p>
+                <strong>Modalidad:</strong>
+                <span id="resModalidad"></span>
+            </p>
+
+            <p>
+                <strong>Periodo:</strong>
+                <span id="resPeriodo"></span>
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+                <span class="estado-pendiente">
+                    Pendiente de revisión
+                </span>
+            </p>
+        </div>
+
+        <div class="acciones">
+            <button type="button" id="btnImprimir">
+                Imprimir comprobante
+            </button>
+
+            <button
+                type="button"
+                id="btnNueva"
+                class="secundario"
+            >
+                Nueva solicitud
+            </button>
+        </div>
+
+    </section>
+
+    <div class="nota">
+        <strong>Prototipo académico:</strong>
+        los datos no se envían a la universidad.
+        El folio no tiene validez oficial.
+    </div>
+
+</main>
+
+</body>
+</html>

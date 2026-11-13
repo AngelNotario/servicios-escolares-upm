@@ -10,6 +10,9 @@ los contenedores, así que los cambios se ven sin reconstruir la imagen.
 > levantar el entorno en tu laptop, dónde va cada archivo y cómo llega tu cambio
 > al sitio de pruebas.
 >
+> **Sistema de Servicios Escolares:** el diseño, las decisiones (ADR) y el plan
+> están en [`docs/sistema/`](docs/sistema/README.md).
+>
 > **¿Empiezan un módulo?** Llenen [`docs/entregable-0.md`](docs/entregable-0.md)
 > antes de escribir código y mándenlo en un pull request.
 

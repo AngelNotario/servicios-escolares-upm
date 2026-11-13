@@ -2,24 +2,20 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(RolesPermisosSeeder::class);
+        $this->call(CatalogosBaseSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (app()->environment('local')) {
+            $this->call(UsuariosDemoSeeder::class);
+            $this->call(DemoAcademicoSeeder::class);
+        }
+
+        // TODO(levantamiento S1-01): CatalogoTramitesSeeder cuando el catálogo esté acordado.
     }
 }

@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentos | Servicios Escolares UPM</title>
+
+<link rel="stylesheet" href="../css/documentos.css">
+<script src="../js/documentos.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h2>UPM | Servicios Escolares</h2>
+        <p>Gestión de documentos del aspirante</p>
+    </div>
+
+    <div>
+        <label for="rol">Vista de demostración</label>
+        <select id="rol">
+            <option value="aspirante">Aspirante</option>
+            <option value="escolares">Servicios Escolares</option>
+            <option value="admin">Administrador</option>
+        </select>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside>
+    <a href="tramites.html">Catálogo de trámites</a>
+    <a href="curp.html">Validar CURP</a>
+    <a href="documentos.html" class="active">Documentos</a>
+    <a href="accesos.html">Control de accesos</a>
+</aside>
+
+<main>
+    <h1>Control de documentos</h1>
+
+    <p class="subtitle" id="descripcion">
+        Carga y seguimiento de documentos del aspirante.
+    </p>
+
+    <section class="grid">
+        <div class="stat">
+            Documentos requeridos
+            <strong id="total">4</strong>
+        </div>
+
+        <div class="stat">
+            En revisión
+            <strong id="revision">0</strong>
+        </div>
+
+        <div class="stat">
+            Aprobados
+            <strong id="aprobados">0</strong>
+        </div>
+
+        <div class="stat">
+            Rechazados
+            <strong id="rechazados">0</strong>
+        </div>
+    </section>
+
+    <!-- PANEL DEL ASPIRANTE -->
+
+    <section class="card" id="panelAspirante">
+        <h2>Cargar documento</h2>
+
+        <p class="subtitle">
+            Selecciona un documento pendiente o rechazado.
+        </p>
+
+        <form id="formCarga">
+            <div class="field">
+                <label for="tipo">Tipo de documento</label>
+
+                <select id="tipo" required>
+                    <option value="">Selecciona</option>
+                    <option>CURP</option>
+                    <option>Acta de nacimiento</option>
+                    <option>Certificado de estudios</option>
+                    <option>Comprobante de domicilio</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="archivo">Archivo</label>
+
+                <div class="upload">
+                    <input
+                        type="file"
+                        id="archivo"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <p class="subtitle">
+                        PDF, JPG o PNG. Máximo 5 MB.
+                    </p>
+                </div>
+            </div>
+
+            <button type="submit">
+                Registrar carga de prueba
+            </button>
+        </form>
+
+        <div class="notice" id="mensajeCarga" role="status">
+            Los archivos no se envían ni se guardan
+            en esta demostración.
+        </div>
+    </section>
+
+    <!-- PANEL DE SERVICIOS ESCOLARES -->
+
+    <section class="card hidden" id="panelPersonal">
+        <h2>Revisión de documentos</h2>
+
+        <p class="subtitle">
+            Revisa los documentos enviados por el aspirante.
+            Puedes aprobarlos o rechazarlos con una observación.
+        </p>
+    </section>
+
+    <!-- PANEL ADMINISTRATIVO -->
+
+    <section class="card hidden" id="panelAdmin">
+        <h2>Administración de accesos</h2>
+
+        <p class="subtitle">
+            Vista ilustrativa de roles. Los permisos reales
+            se configurarán en el servidor.
+        </p>
+
+        <div class="notice">
+            Roles previstos: Aspirante, Servicios Escolares
+            y Administrador.
+        </div>
+    </section>
+
+    <!-- LISTADO -->
+
+    <section class="card">
+        <h2>Listado de documentos</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Archivo</th>
+                        <th>Estado</th>
+                        <th>Observación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- HISTORIAL -->
+
+    <section class="card">
+        <h2>Historial de movimientos</h2>
+
+        <p class="subtitle">
+            Registro de las operaciones realizadas
+            en esta sesión.
+        </p>
+
+        <div id="historial"></div>
+    </section>
+
+    <div class="notice">
+        <strong>Nota:</strong> este prototipo utiliza roles
+        simulados. No representa un sistema de autenticación
+        ni un almacenamiento seguro de documentos.
+    </div>
+</main>
+</div>
+
+</body>
+</html>

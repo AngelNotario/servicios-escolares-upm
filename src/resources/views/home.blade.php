@@ -33,7 +33,10 @@
                 Todo lo que se publica aquí pasó por revisión y se desplegó solo.
             </p>
             <div class="upm-actions">
-                <a class="upm-btn upm-btn--primary" href="https://github.com/dsdelao/escolares">
+                <a class="upm-btn upm-btn--primary" href="{{ route('login') }}">
+                    Entrar al sistema
+                </a>
+                <a class="upm-btn" href="https://github.com/dsdelao/escolares">
                     Ver el repositorio
                 </a>
                 <a class="upm-btn" href="#como">Cómo participar</a>

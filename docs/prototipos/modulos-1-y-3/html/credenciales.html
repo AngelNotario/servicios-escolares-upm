@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de credenciales | UPM</title>
+
+    <link rel="stylesheet" href="../css/credenciales.css">
+    <script src="../js/credenciales.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h2>UPM | Servicios Escolares</h2>
+        <p>Control cuatrimestral de credenciales estudiantiles</p>
+    </div>
+
+    <div>
+        <label for="rol">Vista de demostración</label>
+        <select id="rol">
+            <option value="escolares">Servicios Escolares</option>
+            <option value="admin">Administrador</option>
+            <option value="alumno">Alumno</option>
+        </select>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside>
+        <a href="tramites.html">Catálogo de trámites</a>
+        <a href="curp.html">Validar CURP</a>
+        <a href="documentos.html">Documentos</a>
+        <a href="accesos.html">Control de accesos</a>
+        <a href="credenciales.html" class="active">Credenciales</a>
+    </aside>
+
+    <main>
+
+        <h1>Vigencia de credenciales</h1>
+
+        <p class="subtitle">
+            Comparación de credenciales contra la lista oficial
+            de inscritos del cuatrimestre, proporcionada por
+            Servicios Escolares.
+        </p>
+
+        <div class="notice">
+            <strong>S3-10:</strong>
+            La ausencia de una matrícula en la lista no produce
+            una baja inmediata. Primero se genera una propuesta
+            que debe ser revisada y confirmada por Servicios Escolares.
+        </div>
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="stats">
+            <div class="stat">
+                Credenciales registradas
+                <strong id="total">0</strong>
+                <small>Expedientes de demostración</small>
+            </div>
+
+            <div class="stat">
+                Activas
+                <strong id="activas">0</strong>
+                <small>Credenciales habilitadas</small>
+            </div>
+
+            <div class="stat">
+                Vencidas
+                <strong id="vencidas">0</strong>
+                <small>Fuera de vigencia</small>
+            </div>
+
+            <div class="stat">
+                Desactivadas
+                <strong id="desactivadas">0</strong>
+                <small>Inhabilitadas manualmente</small>
+            </div>
+        </section>
+
+        <!-- CARGA DE CSV -->
+
+        <section class="card" id="panelCarga">
+
+            <h2>1. Cargar lista de inscritos</h2>
+
+            <p class="subtitle">
+                Importa un archivo CSV que contenga las matrículas
+                de los estudiantes inscritos o reinscritos
+                en el nuevo periodo.
+            </p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="periodo">Periodo académico</label>
+                    <input
+                        id="periodo"
+                        placeholder="Ej. Enero–Abril 2027"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="csv">Lista de inscritos (.csv)</label>
+                    <input
+                        type="file"
+                        id="csv"
+                        accept=".csv,text/csv"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="inicio">Inicio de vigencia</label>
+                    <input type="date" id="inicio">
+                </div>
+
+                <div class="field">
+                    <label for="fin">Fin de vigencia</label>
+                    <input type="date" id="fin">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="btnComparar">
+                    Comparar lista de inscritos
+                </button>
+
+                <button
+                    type="button"
+                    id="btnEjemplo"
+                    class="secondary"
+                >
+                    Usar lista de ejemplo
+                </button>
+            </div>
+
+            <div
+                class="notice mensaje-carga"
+                id="mensajeCarga"
+                role="status"
+            >
+                No se ha cargado ninguna lista.
+            </div>
+
+        </section>
+
+        <!-- RESULTADOS DE COMPARACIÓN -->
+
+        <section class="card hidden" id="panelResultados">
+
+            <h2>2. Resultados de la comparación</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    Matrículas en la lista
+                    <strong id="totalLista">0</strong>
+                </div>
+
+                <div class="summary-item">
+                    Inscritos con credencial
+                    <strong id="coincidencias">0</strong>
+                </div>
+
+                <div class="summary-item">
+                    Credenciales no encontradas
+                    <strong id="ausentes">0</strong>
+                </div>
+
+            </div>
+
+            <div class="notice warning">
+                <strong>Revisión obligatoria:</strong>
+                los estudiantes ausentes podrían tener
+                reinscripciones pendientes o errores de captura.
+                No desactives credenciales sin validar la lista
+                y las excepciones.
+            </div>
+
+            <h3>Credenciales que no aparecen en la lista</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="check-cell">Seleccionar</th>
+                            <th>Matrícula</th>
+                            <th>Estudiante</th>
+                            <th>Estado actual</th>
+                            <th>Observación</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaAusentes"></tbody>
+                </table>
+            </div>
+
+            <div class="actions acciones-resultados">
+                <button
+                    type="button"
+                    id="btnDesactivar"
+                    class="danger"
+                >
+                    Desactivar seleccionadas
+                </button>
+
+                <button type="button" id="btnRenovar">
+                    Renovar inscritas
+                </button>
+            </div>
+
+            <h3 class="titulo-nuevas">
+                Matrículas nuevas o sin credencial
+            </h3>
+
+            <p class="subtitle">
+                Estas matrículas están en la lista importada,
+                pero no tienen una credencial registrada en
+                este prototipo. Requieren revisión antes
+                de emitir una nueva credencial.
+            </p>
+
+            <div id="nuevas" class="notice"></div>
+
+        </section>
+
+        <!-- LISTADO DE CREDENCIALES -->
+
+        <section class="card">
+
+            <h2>3. Listado de credenciales</h2>
+
+            <div class="toolbar">
+
+                <div>
+                    <label for="buscar">Buscar estudiante</label>
+                    <input
+                        id="buscar"
+                        placeholder="Nombre o matrícula"
+                    >
+                </div>
+
+                <div>
+                    <label for="filtroEstado">Estado</label>
+                    <select id="filtroEstado">
+                        <option value="todos">Todos</option>
+                        <option value="Activa">Activas</option>
+                        <option value="Vencida">Vencidas</option>
+                        <option value="Desactivada">Desactivadas</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="table-wrap tabla-listado">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Estudiante</th>
+                            <th>Carrera</th>
+                            <th>Cuatrimestre</th>
+                            <th>Periodo</th>
+                            <th>Fin de vigencia</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- HISTORIAL -->
+
+        <section class="card">
+            <h2>4. Historial de movimientos</h2>
+
+            <p class="subtitle">
+                Registro de acciones realizadas durante esta sesión.
+            </p>
+
+            <div id="historial"></div>
+        </section>
+
+        <div class="notice">
+            <strong>Nota técnica:</strong>
+            este es un prototipo local. El CSV se procesa
+            únicamente en el navegador; no se envía al servidor.
+            Los cambios se pierden al recargar la página.
+            En producción, la lista deberá validarse como oficial
+            y las acciones deberán estar protegidas mediante
+            autenticación, permisos y auditoría.
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

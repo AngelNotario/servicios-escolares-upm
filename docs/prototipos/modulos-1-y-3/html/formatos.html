@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Formatos firmables | Servicios Escolares UPM</title>
+
+    <link rel="stylesheet" href="../css/formatos.css">
+    <script src="../js/formatos.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Servicios Escolares UPM</h1>
+    <p>S3-07 | Generación de formatos firmables</p>
+</header>
+
+<main class="contenedor">
+
+    <!-- FORMULARIO -->
+
+    <section class="panel formulario-panel">
+        <h2>Datos para generar el formato</h2>
+
+        <p class="descripcion">
+            Completa la información del alumno o aspirante.
+            El sistema determinará quién debe firmar
+            según la edad registrada.
+        </p>
+
+        <form id="formulario" class="formulario">
+
+            <div class="campo completo">
+                <label for="nombre">
+                    Nombre completo del alumno *
+                </label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    required
+                    maxlength="150"
+                    placeholder="Nombre y apellidos"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="fechaNacimiento">
+                    Fecha de nacimiento *
+                </label>
+
+                <input
+                    type="date"
+                    id="fechaNacimiento"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="matricula">
+                    Matrícula o folio
+                </label>
+
+                <input
+                    type="text"
+                    id="matricula"
+                    maxlength="40"
+                    placeholder="Ej. SE-2026-0001"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="tramite">
+                    Tipo de trámite *
+                </label>
+
+                <select id="tramite" required>
+                    <option value="">
+                        Selecciona un trámite
+                    </option>
+
+                    <option value="Ingreso e inscripción">
+                        Ingreso e inscripción
+                    </option>
+
+                    <option value="Reinscripción">
+                        Reinscripción
+                    </option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="carrera">
+                    Carrera *
+                </label>
+
+                <input
+                    type="text"
+                    id="carrera"
+                    maxlength="120"
+                    required
+                    placeholder="Nombre de la carrera"
+                >
+            </div>
+
+            <div class="campo completo">
+                <label for="periodo">
+                    Periodo académico *
+                </label>
+
+                <input
+                    type="text"
+                    id="periodo"
+                    maxlength="60"
+                    required
+                    placeholder="Ej. Septiembre - Diciembre 2026"
+                >
+            </div>
+
+            <!-- MENSAJE DE EDAD -->
+
+            <div class="campo completo">
+                <div id="mensajeEdad" class="alerta">
+                    Ingresa la fecha de nacimiento para
+                    determinar el responsable de la firma.
+                </div>
+            </div>
+
+            <!-- DATOS DEL TUTOR -->
+
+            <div
+                id="datosTutor"
+                class="campo completo oculto"
+            >
+                <div class="formulario">
+
+                    <div class="campo completo">
+                        <label for="nombreTutor">
+                            Nombre completo del padre,
+                            madre o tutor *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombreTutor"
+                            maxlength="150"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="parentesco">
+                            Parentesco *
+                        </label>
+
+                        <select id="parentesco">
+                            <option value="">
+                                Selecciona
+                            </option>
+
+                            <option value="Padre">
+                                Padre
+                            </option>
+
+                            <option value="Madre">
+                                Madre
+                            </option>
+
+                            <option value="Tutor legal">
+                                Tutor legal
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BOTONES -->
+
+            <div class="campo completo">
+                <div class="acciones">
+                    <button type="submit">
+                        Generar vista previa
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="secundario"
+                    >
+                        Limpiar formulario
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- VISTA PREVIA DEL DOCUMENTO -->
+
+    <section
+        id="seccionVista"
+        class="panel oculto"
+    >
+        <h2 class="descripcion-vista">
+            Vista previa del documento
+        </h2>
+
+        <p class="descripcion descripcion-vista">
+            Revisa la información antes de imprimir.
+            Este formato es demostrativo y requiere
+            aprobación institucional.
+        </p>
+
+        <article id="documento" class="documento">
+
+            <div class="encabezado-documento">
+                <h2>
+                    UNIVERSIDAD POLITÉCNICA MESOAMERICANA
+                </h2>
+
+                <p>
+                    ÁREA DE SERVICIOS ESCOLARES
+                </p>
+
+                <p>
+                    FORMATO DE SOLICITUD Y
+                    CONFIRMACIÓN DE DATOS
+                </p>
+            </div>
+
+            <p id="fechaDocumento"></p>
+
+            <h3>
+                SOLICITUD DE TRÁMITE ESCOLAR
+            </h3>
+
+            <div class="datos-documento">
+
+                <p>
+                    <strong>Nombre:</strong>
+                    <span id="docNombre"></span>
+                </p>
+
+                <p>
+                    <strong>Matrícula / Folio:</strong>
+                    <span id="docMatricula"></span>
+                </p>
+
+                <p>
+                    <strong>Trámite:</strong>
+                    <span id="docTramite"></span>
+                </p>
+
+                <p>
+                    <strong>Carrera:</strong>
+                    <span id="docCarrera"></span>
+                </p>
+
+                <p>
+                    <strong>Periodo académico:</strong>
+                    <span id="docPeriodo"></span>
+                </p>
+
+                <p>
+                    <strong>Edad:</strong>
+                    <span id="docEdad"></span>
+                </p>
+
+            </div>
+
+            <p id="declaracion" class="parrafo"></p>
+
+            <!-- FIRMA DEL ALUMNO -->
+
+            <div id="firmaAlumno" class="firmas oculto">
+                <div class="firma">
+                    <strong id="nombreFirmaAlumno"></strong>
+                    <div>Firma del alumno</div>
+                </div>
+            </div>
+
+            <!-- FIRMA DEL TUTOR -->
+
+            <div id="firmaTutor" class="firmas oculto">
+                <div class="firma">
+                    <strong id="nombreFirmaTutor"></strong>
+
+                    <div id="textoParentesco">
+                        Firma del padre, madre o tutor
+                    </div>
+                </div>
+            </div>
+
+            <p class="pie-documento">
+                Formato demostrativo del proyecto
+                de Servicios Escolares UPM.
+                No constituye un documento oficial
+                hasta su aprobación institucional.
+            </p>
+
+        </article>
+
+        <!-- ACCIONES DE IMPRESIÓN -->
+
+        <div class="acciones acciones-impresion">
+
+            <button type="button" id="btnImprimir">
+                Imprimir / Guardar como PDF
+            </button>
+
+            <button
+                type="button"
+                id="btnEditar"
+                class="secundario"
+            >
+                Editar información
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

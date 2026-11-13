@@ -1,0 +1,79 @@
+# CI: estilo (Pint), análisis estático (Larastan), build de assets y pruebas contra PostgreSQL 16,
+# las mismas versiones que el entorno de pruebas (PHP 8.3 + PostgreSQL 16).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad-y-pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: escolares
+          POSTGRES_PASSWORD: escolares
+          POSTGRES_DB: escolares_testing
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U escolares -d escolares_testing"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_USERNAME: escolares
+      DB_PASSWORD: escolares
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, pdo_pgsql, pgsql, gd, zip, bcmath
+          coverage: none
+
+      - name: Dependencias PHP
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dependencias JS y build
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Preparar .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Estilo (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Análisis estático (Larastan)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      - name: Pruebas
+        run: php artisan test

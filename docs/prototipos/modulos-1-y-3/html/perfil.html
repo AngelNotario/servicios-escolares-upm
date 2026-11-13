@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perfil Institucional | UPM</title>
+
+    <link rel="stylesheet" href="../css/perfil.css">
+
+    <!-- Librería para generar códigos QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="../js/perfil.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h2>UPM | Servicios Escolares</h2>
+    <p>Universidad Politécnica Mesoamericana</p>
+</header>
+
+<main class="container">
+
+    <!-- REGISTRO DEL ASPIRANTE -->
+    <section class="card" id="registro">
+
+        <h1>Perfil de ingreso del aspirante</h1>
+
+        <p class="subtitle">
+            Registra los datos del aspirante para generar
+            su perfil digital y código QR institucional.
+        </p>
+
+        <form id="formulario">
+
+            <div class="grid">
+
+                <div class="field">
+                    <label for="nombre">Nombre completo</label>
+                    <input id="nombre" type="text" maxlength="150" required>
+                </div>
+
+                <div class="field">
+                    <label for="curp">CURP</label>
+                    <input id="curp" type="text" maxlength="18" required>
+                </div>
+
+                <div class="field">
+                    <label for="carrera">Carrera solicitada</label>
+                    <input
+                        id="carrera"
+                        type="text"
+                        maxlength="120"
+                        placeholder="Ej. Ingeniería en Sistemas"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="modalidad">Modalidad</label>
+                    <select id="modalidad" required>
+                        <option value="">Selecciona</option>
+                        <option>Escolarizada</option>
+                        <option>Mixta</option>
+                        <option>En línea</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="periodo">Periodo de ingreso</label>
+                    <input
+                        id="periodo"
+                        type="text"
+                        maxlength="80"
+                        placeholder="Ej. Septiembre–Diciembre 2026"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="foto">Fotografía del aspirante</label>
+                    <input
+                        id="foto"
+                        type="file"
+                        accept="image/jpeg,image/png"
+                        required
+                    >
+                    <p class="small">JPG o PNG, máximo 2 MB.</p>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Crear perfil y generar QR
+            </button>
+
+        </form>
+
+        <div id="mensaje" class="message" role="status"></div>
+
+        <div class="notice notice-spacing">
+            <strong>Prototipo:</strong>
+            los datos se guardan únicamente en este navegador
+            para realizar pruebas. No existe todavía una base
+            de datos ni un servicio público de consulta.
+        </div>
+
+    </section>
+
+    <!-- PERFIL INSTITUCIONAL -->
+    <section id="perfil" class="card hidden">
+
+        <h2>Perfil institucional</h2>
+
+        <div class="profile">
+
+            <div>
+                <img
+                    id="fotoPerfil"
+                    class="photo"
+                    alt="Fotografía del alumno"
+                >
+            </div>
+
+            <div>
+
+                <div class="detail">
+                    <strong>Nombre:</strong>
+                    <span id="pNombre"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Folio:</strong>
+                    <span id="pFolio"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Matrícula:</strong>
+                    <span id="pMatricula">Sin asignar</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Carrera:</strong>
+                    <span id="pCarrera"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Modalidad:</strong>
+                    <span id="pModalidad"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Periodo:</strong>
+                    <span id="pPeriodo"></span>
+                </div>
+
+                <div class="detail">
+                    <strong>Cuatrimestre:</strong>
+                    <span id="pCuatrimestre">No aplica</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Estado:</strong>
+                    <span id="pEstado" class="badge">Aspirante</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CÓDIGO QR -->
+        <div class="qr-area">
+
+            <h3>Código QR institucional</h3>
+
+            <p class="subtitle">
+                Identificador único asociado al perfil.
+            </p>
+
+            <div class="qr-frame">
+                <div id="codigoQR"></div>
+            </div>
+
+            <div class="actions actions-center">
+                <button type="button" id="descargarQR">
+                    Descargar QR
+                </button>
+            </div>
+
+            <p class="small">
+                Este QR es de demostración. Su enlace no permite
+                consultar el expediente desde otro dispositivo.
+            </p>
+
+        </div>
+
+        <hr class="separator">
+
+        <!-- SIMULACIÓN DE ACEPTACIÓN -->
+        <h3>Simulación de aceptación</h3>
+
+        <p class="subtitle">
+            Esta acción representa la aprobación del aspirante
+            por Servicios Escolares. En el sistema real estará
+            disponible solo para personal autorizado.
+        </p>
+
+        <div id="datosAceptacion" class="grid">
+
+            <div class="field">
+                <label for="nuevaMatricula">
+                    Matrícula asignada
+                </label>
+
+                <input
+                    id="nuevaMatricula"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Ej. UPM-2026-00123"
+                >
+            </div>
+
+            <div class="field">
+                <label for="cuatrimestre">Cuatrimestre</label>
+
+                <select id="cuatrimestre">
+                    <option value="1">Primero</option>
+                    <option value="2">Segundo</option>
+                    <option value="3">Tercero</option>
+                    <option value="4">Cuarto</option>
+                    <option value="5">Quinto</option>
+                    <option value="6">Sexto</option>
+                    <option value="7">Séptimo</option>
+                    <option value="8">Octavo</option>
+                    <option value="9">Noveno</option>
+                    <option value="10">Décimo</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button id="aceptar" type="button" class="green">
+                Aceptar y convertir en estudiante
+            </button>
+
+            <button
+                id="verCredencial"
+                type="button"
+                class="secondary"
+                disabled
+            >
+                Ver credencial estudiantil
+            </button>
+
+        </div>
+
+        <div
+            id="mensajeAceptacion"
+            class="message"
+            role="status"
+        ></div>
+
+    </section>
+
+    <!-- CREDENCIAL DIGITAL -->
+    <section id="credencial" class="card hidden">
+
+        <h2>Credencial digital estudiantil</h2>
+
+        <p class="subtitle">
+            Vista preliminar de la credencial institucional.
+        </p>
+
+        <div class="credential">
+
+            <div class="credential-header">
+                <h3>UPM</h3>
+                <div>Universidad Politécnica Mesoamericana</div>
+                <div class="credential-caption">
+                    CREDENCIAL ESTUDIANTIL · PROTOTIPO
+                </div>
+            </div>
+
+            <div class="credential-body">
+
+                <img
+                    id="fotoCredencial"
+                    class="credential-photo"
+                    alt="Fotografía del estudiante"
+                >
+
+                <div id="cNombre" class="credential-name"></div>
+
+                <div class="credential-info">
+                    <div>
+                        <strong>Matrícula:</strong>
+                        <span id="cMatricula"></span>
+                    </div>
+
+                    <div>
+                        <strong>Carrera:</strong>
+                        <span id="cCarrera"></span>
+                    </div>
+
+                    <div>
+                        <strong>Cuatrimestre:</strong>
+                        <span id="cCuatrimestre"></span>
+                    </div>
+
+                    <div>
+                        <strong>Modalidad:</strong>
+                        <span id="cModalidad"></span>
+                    </div>
+
+                    <div>
+                        <strong>Periodo:</strong>
+                        <span id="cPeriodo"></span>
+                    </div>
+
+                    <div>
+                        <strong>Estado:</strong>
+                        Estudiante activo
+                    </div>
+                </div>
+
+                <div id="qrCredencial" class="credential-qr"></div>
+
+                <div class="small">
+                    Código institucional de demostración
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

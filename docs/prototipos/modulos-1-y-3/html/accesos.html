@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Control de Acceso | UPM</title>
+
+    <!-- Estilos del módulo -->
+    <link rel="stylesheet" href="../css/accesos.css">
+
+    <!-- JavaScript del módulo -->
+    <script src="../js/accesos.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h2>UPM | Servicios Escolares</h2>
+    <p>Administración de accesos por área</p>
+</header>
+
+<div class="layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside>
+        <a href="curp.html">
+            Validación CURP
+        </a>
+
+        <a href="documentos.html">
+            Documentos
+        </a>
+
+        <a href="accesos.html" class="active">
+            Control de accesos
+        </a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <h1>Datos de ingreso</h1>
+
+        <p class="subtitle">
+            Consulta y edición de información según los
+            permisos asignados al área institucional.
+        </p>
+
+        <!-- SIMULACIÓN DE PERMISOS -->
+        <section class="card">
+
+            <h2>Simulación de permisos</h2>
+
+            <div class="field">
+                <label for="area">
+                    Selecciona el área
+                </label>
+
+                <select id="area">
+                    <option value="escolares">
+                        Servicios Escolares
+                    </option>
+
+                    <option value="finanzas">
+                        Finanzas
+                    </option>
+
+                    <option value="academica">
+                        Coordinación Académica
+                    </option>
+
+                    <option value="admin">
+                        Administrador
+                    </option>
+
+                    <option value="aspirante">
+                        Aspirante
+                    </option>
+                </select>
+            </div>
+
+            <span class="badge" id="permiso"></span>
+
+            <div class="notice" id="descripcion"></div>
+
+        </section>
+
+        <!-- EXPEDIENTE DE INGRESO -->
+        <section class="card">
+
+            <h2>Expediente de ingreso</h2>
+
+            <p class="subtitle">
+                Registro ficticio para demostrar
+                el comportamiento de los permisos.
+            </p>
+
+            <form id="formulario">
+
+                <div class="grid">
+
+                    <!-- DATOS PERSONALES -->
+                    <div class="field" data-grupo="personal">
+                        <label for="nombre">
+                            Nombre completo
+                        </label>
+
+                        <input
+                            id="nombre"
+                            value="Alumno de prueba"
+                        >
+                    </div>
+
+                    <div class="field" data-grupo="personal">
+                        <label for="curp">
+                            CURP
+                        </label>
+
+                        <input
+                            id="curp"
+                            value="GODE561231HDFRRN09"
+                        >
+                    </div>
+
+                    <!-- DATOS ACADÉMICOS -->
+                    <div class="field" data-grupo="academico">
+                        <label for="carrera">
+                            Carrera
+                        </label>
+
+                        <select id="carrera">
+                            <option>
+                                Ingeniería en Sistemas
+                            </option>
+
+                            <option>
+                                Ingeniería Industrial
+                            </option>
+
+                            <option>
+                                Otra carrera
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="field" data-grupo="academico">
+                        <label for="modalidad">
+                            Modalidad
+                        </label>
+
+                        <select id="modalidad">
+                            <option>Escolarizada</option>
+                            <option>Mixta</option>
+                        </select>
+                    </div>
+
+                    <!-- DATOS FINANCIEROS -->
+                    <div class="field" data-grupo="financiero">
+                        <label for="pago">
+                            Estado de pago
+                        </label>
+
+                        <select id="pago">
+                            <option>Pendiente</option>
+                            <option>Validado</option>
+                            <option>Observado</option>
+                        </select>
+                    </div>
+
+                    <!-- DATOS DE SERVICIOS ESCOLARES -->
+                    <div class="field" data-grupo="escolares">
+                        <label for="estado">
+                            Estado de ingreso
+                        </label>
+
+                        <select id="estado">
+                            <option>En revisión</option>
+                            <option>Documentación completa</option>
+                            <option>Con observaciones</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="guardar">
+                    Guardar cambios de prueba
+                </button>
+
+            </form>
+
+            <div
+                id="resultado"
+                class="hidden success"
+                role="status"
+            ></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
