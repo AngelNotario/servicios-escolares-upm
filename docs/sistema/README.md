@@ -5,6 +5,9 @@
 > Cómo levantar el entorno y cómo se despliega: [`docs/desarrollo.md`](../desarrollo.md) y el `README.md` de la raíz.
 > Los runbooks de `infra/` (CT en Proxmox, subdominio, CI y despliegue propios) quedan **como referencia**:
 > el entorno real ya existe (CT 100, Docker Compose, Cloudflare Tunnel y despliegue automático desde `main`).
+> **Puesta en marcha sin comandos:** el despliegue carga solo los roles, permisos y catálogos base
+> (migración `datos_base_del_sistema`). El primer administrador se crea desde el navegador en
+> `/instalacion` (aparece un aviso en el login mientras no exista ninguno; luego la pantalla desaparece).
 > Las rutas de código que mencionan los documentos (`app/…`, `database/…`) son relativas a `src/`.
 
 Fuente de verdad del proyecto. Todo lo que diga "PENDIENTE DE LEVANTAMIENTO" no se programa como regla definitiva hasta confirmarlo con Servicios Escolares (S1-10).

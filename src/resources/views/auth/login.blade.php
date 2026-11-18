@@ -5,6 +5,13 @@
 @section('contenido')
     <h2 class="h5 mb-3">Iniciar sesión</h2>
 
+    @if (app(\App\Services\Instalacion::class)->pendiente())
+        <div class="alert alert-info small">
+            El sistema aún no tiene administrador.
+            <a href="{{ route('instalacion') }}" class="alert-link">Configurarlo ahora</a>.
+        </div>
+    @endif
+
     <form method="POST" action="{{ route('login') }}" novalidate>
         @csrf
 

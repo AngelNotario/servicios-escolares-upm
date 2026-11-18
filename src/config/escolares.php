@@ -22,4 +22,9 @@ return [
         'password' => env('DB_MIGRATION_PASSWORD'),
     ],
 
+    /*
+    | Primera configuración desde el navegador (/instalacion): crea el administrador inicial
+    | mientras no exista ninguno. Ponerla en false si se prefiere crearlo por consola.
+    */
+    'instalacion_web' => (bool) env('ESCOLARES_INSTALACION_WEB', true),
 ];
