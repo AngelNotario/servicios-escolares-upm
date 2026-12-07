@@ -100,3 +100,44 @@ $primary: #1f3a5f;
         box-shadow: none !important;
     }
 }
+
+// --- Tema visual del demo v4 del equipo (antes estilos en línea en layouts/app.blade.php) ---
+// TODO(levantamiento P15): ajustar a la identidad institucional cuando se tenga el manual.
+$azul-institucional: #142c48;
+$verde-azulado: #126d70;
+
+body.bg-body-tertiary {
+    background-color: #eef2f7 !important;
+}
+
+.navbar.bg-primary {
+    background-color: $azul-institucional !important;
+    box-shadow: 0 3px 15px rgba(21, 46, 73, .12);
+
+    .nav-link {
+        font-size: .9rem;
+    }
+}
+
+.card {
+    border: 1px solid #dce4ee;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(20, 44, 72, .04);
+}
+
+.table thead th {
+    background-color: #edf3f8;
+    color: #183a57;
+}
+
+.encabezado-modulo {
+    background: linear-gradient(115deg, $azul-institucional, $verde-azulado);
+    color: #fff;
+    padding: 1.75rem;
+    border-radius: 16px;
+
+    p,
+    .encabezado-modulo__seccion {
+        color: #d7ebed;
+    }
+}

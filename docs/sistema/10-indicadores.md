@@ -1,5 +1,12 @@
 # 10 · Módulo 4 · Indicadores — PROPUESTA PARA VALIDAR CON EL ÁREA
 
+> **Implementado (07/12/2026), primera versión:** tablero en `/indicadores` (control escolar, secretaría
+> académica, administrador) con consultas directas a las tablas: solicitudes de ingreso, alumnos, documentos,
+> alertas abiertas, trámites por estado (`tramites_por_estado`), estado documental, situación académica y
+> seguimiento por alumno (créditos, reprobadas, situación). Viene del demo v3/v4 del equipo
+> (`integraciones/2026-12-07-avances-v3-v4.md`). Las demás fórmulas de abajo siguen como propuesta hasta que el
+> área valide la lista (P5); cuando se validen, las cifras pasan a tablas de resumen precalculadas (ADR-006).
+
 Lección del trabajo relacionado (TIDA, UABC 2022): **pocos KPI, con fórmula acordada antes de programar**. Pregunta abierta de la exposición: *¿quién de Servicios Escolares valida la lista y cómo se calcula cada uno?*
 
 | Clave | Indicador | Fórmula (borrador) | Fuente | Periodicidad |

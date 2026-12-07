@@ -65,7 +65,7 @@ class DemoAcademicoSeeder extends Seeder
 
         $alumnos = [
             ['DEMO0001', 'Alumna Demo', 'Uno', 'XEXX010101MDFXXX01', 'M', $isw, $planIsw, $mod['escolarizada'], null, ['ISW-101' => 9, 'ISW-102' => 8.5, 'ISW-103' => 9.5], 'regular', 0],
-            ['DEMO0002', 'Alumno Demo', 'Dos', 'XEXX010101HDFXXX02', 'H', $lca, $planLca, $mod['dual'], $sede, ['LCA-101' => 5, 'LCA-102' => 8], 'irregular', 1],
+            ['DEMO0002', 'Alumno Demo', 'Dos', 'XEXX010101HDFXXX02', 'H', $lca, $planLca, $mod['dual'], $sede, ['LCA-101' => 5, 'LCA-102' => 8], 'irregular', 0],
         ];
 
         foreach ($alumnos as [$matricula, $nombres, $apellido, $curp, $sexo, $carrera, $plan, $modalidad, $sedeAlumno, $califs, $situacion, $reprobadas]) {

@@ -27,7 +27,7 @@ Cada pregunta se cierra con fecha, respuesta y quién respondió; luego se actua
 | P21 | Recursos de la VM | ADR-006, infra/requisitos-vm | Sprint 3 | **Propuesta enviada** | Los define el equipo: `infra/requisitos-vm.md` (2 vCPU, 4 GB, 40 + 50 GB); base dentro de la VM |
 | P22 | ¿DII permite Docker en la VM? (si no, instalación nativa con script) | ADR-006 | Sprint 3 | Abierta | |
 | P23 | Certificados falsos: ¿qué módulo externo los verifica, qué contrato expone, qué evidencia se guarda y qué pasa con el aspirante? | 09 | Sprint 4 | Abierta | Visita 22/10 |
-| P24 | Calificaciones: escala, mínima aprobatoria, ¿parciales? | 13 | Sprint 5 | Abierta | **Dónde viven: cerrado 22/10/2026 — en el sistema.** Escala provisional 0–100 en la BD |
+| P24 | Calificaciones: escala, mínima aprobatoria, ¿parciales? | 13 | Sprint 5 | Abierta | **Dónde viven: cerrado 22/10/2026 — en el sistema.** La BD admite 0–100. **Desde 07/12/2026 la captura docente está deshabilitada en el servidor hasta registrar estos dos parámetros**; solo el entorno local de demostración usa 10 / 6 no confirmados |
 | P25 | Cambio de carrera en el ingreso: requisitos, plazos, cupo, quién autoriza | 08 | Sprint 4 | Abierta | |
 | P26 | Modalidades: ¿qué cambia en lo administrativo en la mixta? Dual (una carrera): sedes, convenio, quién captura la calificación en sitio | 13 | Sprint 5 | Abierta | |
 | P27 | Pre-registro y registro: datos y documentos de cada etapa; cuándo un aspirante pasa a alumno y recibe matrícula | 04 | Sprint 4 | Abierta | |
@@ -38,6 +38,6 @@ Cada pregunta se cierra con fecha, respuesta y quién respondió; luego se actua
 | P32 | Créditos: ¿mínimo o máximo por cuatrimestre? ¿Condicionan la reinscripción, el servicio social o las prácticas? | 13 | Sprint 5 | Abierta | |
 | P33 | Alertas: ¿a quién y con cuánta anticipación? ¿Por correo? | 13 | Sprint 6 | Abierta | |
 | P34 | Portal de docentes: ¿los docentes ya tienen cuenta institucional? | 03 | Sprint 3 | Abierta | **Quién: cerrado 22/10/2026 — el portal está en el sistema** |
-| P35 | Bitácoras: retención, quién las consulta, ¿hay sistema central de registros en DII? | 14 | Sprint 3 | Abierta | |
+| P35 | Bitácoras: retención, quién las consulta, ¿hay sistema central de registros en DII? | 14 | Sprint 3 | Abierta | Provisional 07/12/2026: solo el administrador consulta la bitácora de cambios |
 | P36 | Corrección de calificaciones después del cierre del acta: ¿quién autoriza? | 13 | Sprint 5 | Abierta | |
 | ~~P0~~ | ~~PHP local 8.2 vs Laravel 13~~ | 12 | S2-05 | **Cerrada 2026-10-09** | PHP 8.4.26 en `C:\php84` (ADR-003) |

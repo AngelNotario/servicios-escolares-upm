@@ -1,6 +1,9 @@
 # 14 · Módulo de seguridad y trazabilidad
 
-**Estado:** diseño propuesto (22/10/2026), punto 15 de la visita. Prioridad: **Sprint 3**, porque todo lo que se construya después debe quedar registrado desde el primer día.
+**Estado:** diseño propuesto (22/10/2026), punto 15 de la visita. **Implementado (07/12/2026):** bitácora de cambios
+(`app/Modules/Seguridad/Services/BitacoraCambios.php`) usada por la captura de calificaciones y el recálculo de
+situación académica, y su consulta en `/seguridad/bitacora` (filtro por entidad; provisional solo administrador,
+P35). Falta: bitácora de autenticación y de accesos a datos personales, exportación CSV y registrar la propia consulta. Prioridad: **Sprint 3**, porque todo lo que se construya después debe quedar registrado desde el primer día.
 
 ## 1. Qué se registra
 

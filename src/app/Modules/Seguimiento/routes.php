@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Enums\Permiso;
+use App\Modules\Seguimiento\Http\Controllers\HistorialAcademicoController;
 use App\Modules\Seguimiento\Http\Controllers\PanelAlumnoController;
 use App\Modules\Seguimiento\Http\Controllers\PerfilController;
 use App\Modules\Seguimiento\Http\Controllers\TramitesAlumnoController;
@@ -13,6 +14,7 @@ Route::prefix('alumno')
     ->group(function () {
         Route::get('/', PanelAlumnoController::class)->name('panel');
         Route::get('/perfil', PerfilController::class)->name('perfil');
+        Route::get('/historial', HistorialAcademicoController::class)->name('historial');
 
         Route::get('/tramites', [TramitesAlumnoController::class, 'index'])->name('tramites.index');
         Route::get('/tramites/{tramite}', [TramitesAlumnoController::class, 'show'])->name('tramites.show');

@@ -23,6 +23,10 @@ enum Permiso: string
     case IndicadoresVer = 'indicadores.ver';
     case CatalogosAdministrar = 'catalogos.administrar';
     case UsuariosAdministrar = 'usuarios.administrar';
+    // Calificaciones (doc 13) y trazabilidad (doc 14), dic 2026.
+    case CalificacionesCapturar = 'calificaciones.capturar';
+    case CalificacionesVer = 'calificaciones.ver';
+    case BitacorasVer = 'bitacoras.ver';
 
     /**
      * @return list<string>

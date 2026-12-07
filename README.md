@@ -11,7 +11,8 @@ los contenedores, así que los cambios se ven sin reconstruir la imagen.
 > al sitio de pruebas.
 >
 > **Sistema de Servicios Escolares:** el diseño, las decisiones (ADR) y el plan
-> están en [`docs/sistema/`](docs/sistema/README.md).
+> están en [`docs/sistema/`](docs/sistema/README.md). Las reglas para trabajar en el
+> código (personas y agentes de IA) están en [`CLAUDE.md`](CLAUDE.md).
 >
 > **¿Empiezan un módulo?** Llenen [`docs/entregable-0.md`](docs/entregable-0.md)
 > antes de escribir código y mándenlo en un pull request.

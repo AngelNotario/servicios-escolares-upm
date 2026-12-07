@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Servicios Escolares · UPM</title>
-    <meta name="description" content="Entorno de pruebas del sistema de Servicios Escolares de la Universidad Politécnica Metropolitana.">
+    <meta name="description" content="Entorno de pruebas del sistema de Servicios Escolares de la Universidad Politécnica Mesoamericana.">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="upm-page">
@@ -15,7 +15,7 @@
                 <span class="upm-brand__mark" aria-hidden="true">UPM</span>
                 <span class="upm-brand__text">
                     <strong>Servicios Escolares</strong>
-                    <small>Universidad Politécnica Metropolitana</small>
+                    <small>Universidad Politécnica Mesoamericana</small>
                 </span>
             </div>
             <span class="upm-tag">Entorno de pruebas</span>
@@ -52,7 +52,7 @@
                 </div>
                 <div>
                     <dt>Estado</dt>
-                    <dd>Esqueleto, sin módulos todavía</dd>
+                    <dd>Módulos en pruebas</dd>
                 </div>
             </dl>
         </section>
@@ -73,7 +73,7 @@
                     <li class="upm-card">
                         <div class="upm-card__head">
                             <h3>{{ $nombre }}</h3>
-                            <span class="upm-status">Pendiente</span>
+                            <span class="upm-status">{{ $nombre === "Reinscripciones" ? "Pendiente" : "En pruebas" }}</span>
                         </div>
                         <p>{{ $descripcion }}</p>
                     </li>
@@ -116,7 +116,7 @@ make dev</code></pre>
 
     <footer class="upm-footer">
         <div class="upm-wrap upm-footer__inner">
-            <p>Universidad Politécnica Metropolitana · Servicios Escolares</p>
+            <p>Universidad Politécnica Mesoamericana · Servicios Escolares</p>
             <p class="upm-footer__meta">Entorno de pruebas · CT 100 · no usar con datos reales</p>
         </div>
     </footer>

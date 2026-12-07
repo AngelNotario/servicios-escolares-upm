@@ -8,6 +8,8 @@ namespace App\Core\Enums;
  *
  * TODO(levantamiento P8): confirmar si la aprobación final es de control escolar o de secretaría académica.
  * TODO(levantamiento P17): confirmar quién puede cancelar (hoy solo control escolar).
+ * TODO(levantamiento P34): confirmar si los docentes ya tienen cuenta institucional.
+ * TODO(levantamiento P35): confirmar quién consulta las bitácoras (hoy solo el administrador).
  */
 enum Rol: string
 {
@@ -15,6 +17,7 @@ enum Rol: string
     case ControlEscolar = 'control_escolar';
     case SecretariaAcademica = 'secretaria_academica';
     case Admin = 'admin';
+    case Docente = 'docente';
 
     /**
      * @return list<Permiso>
@@ -37,6 +40,7 @@ enum Rol: string
                 Permiso::DocumentosVerificar,
                 Permiso::DocumentosEmitir,
                 Permiso::IndicadoresVer,
+                Permiso::CalificacionesVer,
             ],
             self::SecretariaAcademica => [
                 Permiso::TramitesVerTodos,
@@ -44,6 +48,7 @@ enum Rol: string
                 Permiso::DocumentosEmitir,
                 Permiso::DocumentosRevocar,
                 Permiso::IndicadoresVer,
+                Permiso::CalificacionesVer,
             ],
             self::Admin => [
                 Permiso::TramitesVerTodos,
@@ -51,6 +56,11 @@ enum Rol: string
                 Permiso::IndicadoresVer,
                 Permiso::CatalogosAdministrar,
                 Permiso::UsuariosAdministrar,
+                Permiso::BitacorasVer,                   // TODO(levantamiento P35): provisional
+            ],
+            // Captura calificaciones solo de sus grupos y con el acta abierta (lo valida CalificacionService).
+            self::Docente => [
+                Permiso::CalificacionesCapturar,
             ],
         };
     }
@@ -62,6 +72,7 @@ enum Rol: string
             self::ControlEscolar => 'Control escolar',
             self::SecretariaAcademica => 'Secretaría académica',
             self::Admin => 'Administrador (DII)',
+            self::Docente => 'Docente',
         };
     }
 }

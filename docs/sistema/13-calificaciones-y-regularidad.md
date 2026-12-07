@@ -17,6 +17,26 @@
 
 **Implementado (22/10/2026):** todas estas tablas existen en la base única (ADR-005), igual que las calificaciones, que viven en el sistema (P24). Ver doc 04.
 
+## Implementado (07/12/2026)
+
+A partir del demo v4 del equipo (`integraciones/2026-12-07-avances-v3-v4.md`), ya con las reglas de este documento:
+
+| Pieza | Dónde | Regla |
+|---|---|---|
+| Portal docente (`/academico`) | `app/Modules/Academico` | El docente ve sus grupos y captura calificaciones solo con el acta ordinaria **abierta** |
+| Escala | `ParametrosAcademicos` | `escala_calificacion_maxima` y `calificacion_minima_aprobatoria` (P24). **Sin valor, la captura está deshabilitada.** En el entorno local de demostración se registran 10 / 6 marcados como no confirmados |
+| Estado de la materia | `CalificacionService` | ≥ mínima → acreditada; < mínima → no acreditada. No admite captura en baja, regularizada, extraordinario ni reprobada definitiva |
+| Créditos (§3) | `SituacionAcademicaService` | Suma de créditos de materias acreditadas o regularizadas |
+| Reprobadas acumuladas | `SituacionAcademicaService` | Materias en **reprobada definitiva** (una no acreditada aún puede regularizarse). TODO P10/P30 |
+| Situación (§4) | `SituacionAcademicaService` | reprobación acumulada (≥ `max_reprobadas_acumuladas`) → en riesgo (≥ `umbral_riesgo_reprobadas`, si tiene valor) → irregular (materias pendientes) → regular. «Repite cuatrimestre» no se sobrescribe |
+| Alertas (§5) | `SituacionAcademicaService` | Una alerta por alumno al llegar a reprobación acumulada (crítica) o al umbral de riesgo (aviso) |
+| Trazabilidad (doc 14) | `BitacoraCambios` | Cada captura y cada cambio de situación queda en `bitacora_cambios` con usuario e IP |
+| Historial del alumno (`/alumno/historial`) | `app/Modules/Seguimiento` | Solo lectura: materias por periodo, calificación, estado, créditos y avance del plan |
+| Consulta del personal | `/academico` | Control escolar y secretaría académica: materias, calificaciones y reinscripciones (solo lectura) |
+
+Pendiente: cierre de acta y corrección autorizada después del cierre (P36), regularización, extraordinario,
+recursamiento, motor de alertas por plazos (tarea programada) e historial de situación académica.
+
 ## 2. Ciclo de una calificación
 
 ```mermaid

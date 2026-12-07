@@ -13,6 +13,11 @@ class InicioController extends Controller
     {
         $usuario = $request->user();
 
+        // Docentes van directo a la captura de calificaciones.
+        if ($usuario->can(Permiso::CalificacionesCapturar->value) && ! $usuario->can(Permiso::TramitesVerTodos->value)) {
+            return redirect()->route('academico.index');
+        }
+
         // Alumnos y aspirantes van directo a su portal.
         if ($usuario->can(Permiso::TramitesVerPropios->value) && ! $usuario->can(Permiso::TramitesVerTodos->value)) {
             return redirect()->route('alumno.panel');

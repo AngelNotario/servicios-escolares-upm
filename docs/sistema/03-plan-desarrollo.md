@@ -68,6 +68,16 @@ El alcance creció más de lo que caben 480 h por persona. Para no prometer de m
 - [ ] Catálogo de trámites además de la solicitud de ingreso (espera S1-01)
 - [ ] Vigencia de credenciales y QR (esperan reglas del área y ADR-002)
 
+## Integración de los avances v3/v4 del equipo (07/12/2026)
+Detalle: `integraciones/2026-12-07-avances-v3-v4.md`. Orden alternativo de sprints propuesto por el equipo: `03-plan-desarrollo-v3.md`.
+- [x] Tablero de indicadores con datos reales (M4, primera versión)
+- [x] Portal docente: captura de calificaciones con escala parametrizada y acta abierta (doc 13)
+- [x] Créditos, reprobadas y situación académica recalculados en cada captura; alertas de reprobación acumulada y riesgo
+- [x] Historial académico del alumno (M3) y consulta académica del personal
+- [x] Bitácora de cambios y su consulta (doc 14, parcial)
+- [x] Rol docente y permisos `calificaciones.*`, `bitacoras.ver`
+- [x] Datos de demostración: 100 alumnos con calificaciones y 50 aspirantes con documentos
+
 ## Sprint 3 · Fundaciones ampliadas (sem 5–6)
 | Tarea | Resp. | Puntos |
 |---|---|---|

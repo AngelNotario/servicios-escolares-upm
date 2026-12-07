@@ -1,9 +1,9 @@
 # 02 · Estructura del proyecto
 
-Repo: `C:\xampp\htdocs\UPM\servicios-escolares` (Laravel 13, PHP 8.4). Creado en S2-05; esta estructura **ya existe**. Lo marcado *(Sprint N)* se crea en ese sprint.
+Repo institucional: `github.com/dsdelao/escolares` (clon local: `C:\xampp\htdocs\UPM\escolares`). El código Laravel vive en **`src/`** (Laravel 13, PHP 8.3 en Docker); el árbol de abajo es el de `src/`. Lo marcado *(Sprint N)* se crea en ese sprint.
 
 ```
-servicios-escolares/
+src/
 ├── app/
 │   ├── Actions/Fortify/                   ← publicado por Fortify (contraseñas)
 │   ├── Console/Commands/
@@ -19,18 +19,21 @@ servicios-escolares/
 │   │   ├── Services/                      ← FolioService, TramiteEstadoService
 │   │   └── Support/                       ← Curp (Sprint 4)
 │   ├── Http/Controllers/                  ← Controller, InicioController
-│   ├── Models/User.php                    ← HasRoles (spatie)
+│   ├── Models/User.php                    ← HasRoles (spatie), relación persona
+│   ├── Models/                        ← Persona, Alumno, Carrera, Modalidad, Periodo, Convocatoria,
+│   │                                      Preregistro, TipoDocumento, Documento, VerificacionDocumento
+│   ├── Policies/                          ← TramitePolicy, DocumentoPolicy
+│   ├── Rules/Curp.php                     ← formato, dígito verificador y coherencia con fecha y sexo
+│   ├── Services/Instalacion.php           ← primer administrador desde el navegador (/instalacion)
 │   ├── Modules/
-│   │   ├── Solicitudes/                   ← M1 · José Alberto (vacío)
-│   │   ├── Seguimiento/                   ← M3 · José Alberto (vacío)
-│   │   ├── ValidacionAcademica/           ← M2 · Ángel
-│   │   │   ├── Http/Controllers/BandejaController.php
-│   │   │   ├── routes.php                 ← /validacion, validacion.*
-│   │   │   ├── Rules/{Contracts,Ingreso,Reinscripcion}/   (Sprint 3)
-│   │   │   ├── Services/ValidacionAcademicaService.php    (Sprint 3)
-│   │   │   └── Models/, Policies/, Http/Requests/         (Sprint 3)
-│   │   ├── Documentos/                    ← M4 · Ángel  → /documentos, documentos.*
-│   │   └── Indicadores/                   ← M4 · Ángel  → /indicadores, indicadores.*
+│   │   ├── Solicitudes/                   ← M1 · /alumno/ingreso, /alumno/documentos (SolicitudIngresoService)
+│   │   ├── Seguimiento/                   ← M3 · /alumno, /alumno/tramites, /alumno/perfil, /alumno/historial
+│   │   ├── ValidacionAcademica/           ← M2 · Ángel · /validacion (bandeja en Sprint 4)
+│   │   ├── Documentos/                    ← M4 · /documentos: revisión de documentos (DocumentoService)
+│   │   ├── Indicadores/                   ← M4 · /indicadores: tablero con datos reales
+│   │   ├── Academico/                     ← doc 13 · /academico: portal docente y consulta del personal
+│   │   │   └── Services/                  ← CalificacionService, SituacionAcademicaService, ParametrosAcademicos
+│   │   └── Seguridad/                     ← doc 14 · /seguridad/bitacora; Services/BitacoraCambios
 │   └── Providers/
 │       ├── AppServiceProvider.php         ← vistas Fortify, modo estricto, proxies de confianza
 │       ├── CoreServiceProvider.php        ← bindings, conexiones padron y pgsql_migraciones
@@ -43,7 +46,8 @@ servicios-escolares/
 │   └── permission.php                     ← spatie
 ├── database/
 │   ├── migrations/                        ← core_* (2026_10_09_0001xx–0004xx) + users/cache/jobs + Fortify + permisos
-│   ├── seeders/                           ← RolesPermisosSeeder (idempotente), UsuariosDemoSeeder (solo local)
+│   ├── seeders/                           ← RolesPermisosSeeder y CatalogosBaseSeeder (idempotentes, también
+│   │                                         los corre la migración datos_base); Demo* solo en local
 │   ├── factories/                         ← UserFactory, TipoTramiteFactory
 │   └── sql/views/                         ← vw_ind_*.sql (Sprint 6)
 ├── lang/es/                               ← auth, passwords, pagination
@@ -53,13 +57,13 @@ servicios-escolares/
 │   │   ├── auth/                          ← login, forgot-password, reset-password (Bootstrap)
 │   │   ├── components/en-construccion.blade.php
 │   │   ├── inicio.blade.php
-│   │   └── modules/{validacion,documentos,indicadores}/index.blade.php
+│   │   └── modules/{solicitudes,seguimiento,validacion,documentos,indicadores,academico,seguridad}/
 │   ├── js/
 │   │   ├── app.js                         ← Bootstrap + window.http
 │   │   ├── lib/http.js                    ← fetch con CSRF y errores normalizados
 │   │   └── modules/                       ← validacion.js, documentos.js, indicadores.js (por sprint)
-│   └── scss/app.scss                      ← Bootstrap 5.3 + variables (color provisional, P15)
-├── routes/web.php                         ← / → /inicio; las rutas de módulos van en app/Modules
+│   └── scss/app.scss                      ← Bootstrap 5.3 + tema del demo v4 (color provisional, P15)
+├── routes/web.php                         ← / portada, /instalacion, /inicio; los módulos van en app/Modules
 ├── scripts/desplegar.sh                   ← despliegue en el CT (S2-04)
 ├── storage/app/private/                   ← expedientes y documentos emitidos (NUNCA public)
 ├── tests/

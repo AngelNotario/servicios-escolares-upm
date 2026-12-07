@@ -22,10 +22,11 @@
                 @can('tramites.ver_propios')
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.panel')) active @endif" href="{{ route('alumno.panel') }}">Mi panel</a></li>
                     @can('tramites.crear')
-                        <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.ingreso.*')) active @endif" href="{{ route('alumno.ingreso.create') }}">Solicitud de ingreso</a></li>
+                        <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.ingreso.*')) active @endif" href="{{ route('alumno.ingreso.create') }}">Solicitud</a></li>
                         <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.documentos.*')) active @endif" href="{{ route('alumno.documentos.index') }}">Mis documentos</a></li>
                     @endcan
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.tramites.*')) active @endif" href="{{ route('alumno.tramites.index') }}">Mis trámites</a></li>
+                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.historial')) active @endif" href="{{ route('alumno.historial') }}">Historial</a></li>
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.perfil')) active @endif" href="{{ route('alumno.perfil') }}">Perfil</a></li>
                 @endcan
                 @canany(['tramites.tomar_revision', 'tramites.validar'])
@@ -34,8 +35,14 @@
                 @canany(['documentos.verificar', 'documentos.emitir', 'documentos.revocar'])
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('documentos.*')) active @endif" href="{{ route('documentos.index') }}">Documentos</a></li>
                 @endcanany
+                @canany(['calificaciones.capturar', 'calificaciones.ver'])
+                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('academico.*')) active @endif" href="{{ route('academico.index') }}">Académico</a></li>
+                @endcanany
                 @can('indicadores.ver')
                     <li class="nav-item"><a class="nav-link @if(request()->routeIs('indicadores.*')) active @endif" href="{{ route('indicadores.index') }}">Indicadores</a></li>
+                @endcan
+                @can('bitacoras.ver')
+                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('seguridad.*')) active @endif" href="{{ route('seguridad.bitacora') }}">Bitácora</a></li>
                 @endcan
             </ul>
             <div class="d-flex align-items-center gap-3 text-white">
