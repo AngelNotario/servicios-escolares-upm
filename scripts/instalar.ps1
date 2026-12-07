@@ -164,6 +164,25 @@ if (-not $Raiz) {
 Set-Location $Raiz
 Ok $Raiz
 
+# Clones hechos en Windows antes de .gitattributes tienen los scripts de los contenedores con CRLF, y
+# Linux no los ejecuta. Se dejan en LF (el repositorio ya los guarda así). Git conserva datos viejos del
+# índice para esos archivos y los marcaría como modificados aunque el contenido sea idéntico: si no hay
+# diferencia real, se refresca su entrada con un "git add" sin efecto.
+Get-ChildItem -Path (Join-Path $Raiz 'docker') -Recurse -File | Where-Object { $_.Extension -in '.sh', '.php', '.ini', '' -or $_.Name -eq 'Dockerfile' } | ForEach-Object {
+    $texto = [IO.File]::ReadAllText($_.FullName)
+    if ($texto.Contains("`r`n")) { [IO.File]::WriteAllText($_.FullName, $texto.Replace("`r`n", "`n")); Write-Host "    LF: $($_.Name)" }
+}
+if (Test-Path (Join-Path $Raiz '.git')) {
+    foreach ($linea in (& git status --porcelain -- docker 2>$null)) {
+        $archivo = $linea.Substring(3).Trim()
+        if ($linea.StartsWith(' M')) {
+            & git diff --quiet -- $archivo 2>$null
+            if ($LASTEXITCODE -eq 0) { & git add -- $archivo 2>$null }   # solo si el contenido es idéntico
+        }
+    }
+    & git update-index -q --refresh 2>$null | Out-Null
+}
+
 if (-not $SinActualizar -and (Test-Path (Join-Path $Raiz '.git'))) {
     $rama = (& git rev-parse --abbrev-ref HEAD 2>$null) -join ''
     $sucio = (& git status --porcelain 2>$null) -join ''
@@ -173,13 +192,6 @@ if (-not $SinActualizar -and (Test-Path (Join-Path $Raiz '.git'))) {
     } else {
         Aviso "No actualizo: rama '$rama'$(if ($sucio) { ' con cambios sin guardar' }). Sigo con la versión local."
     }
-}
-
-# Clones hechos antes de .gitattributes pueden tener los scripts de los contenedores con CRLF, y Linux
-# no los ejecuta. Se dejan en LF (el repositorio ya los guarda así, Git no los verá como cambios).
-Get-ChildItem -Path (Join-Path $Raiz 'docker') -Recurse -File | Where-Object { $_.Extension -in '.sh', '.php', '.ini', '' -or $_.Name -eq 'Dockerfile' } | ForEach-Object {
-    $texto = [IO.File]::ReadAllText($_.FullName)
-    if ($texto.Contains("`r`n")) { [IO.File]::WriteAllText($_.FullName, $texto.Replace("`r`n", "`n")); Write-Host "    LF: $($_.Name)" }
 }
 
 # --- 4. Puertos ---------------------------------------------------------------

@@ -14,6 +14,10 @@ los contenedores, así que los cambios se ven sin reconstruir la imagen.
 > están en [`docs/sistema/`](docs/sistema/README.md). Las reglas para trabajar en el
 > código (personas y agentes de IA) están en [`CLAUDE.md`](CLAUDE.md).
 >
+> **¿Solo quieres probar el sistema en tu computadora?** Doble clic en **`instalar.bat`** (Windows)
+> o `./instalar.sh` (Linux/macOS). Verifica e instala Git y Docker si faltan, levanta PHP + PostgreSQL,
+> crea la base con datos de demostración y abre `http://localhost:8000`. Se apaga con `detener.bat`.
+>
 > **¿Empiezan un módulo?** Llenen [`docs/entregable-0.md`](docs/entregable-0.md)
 > antes de escribir código y mándenlo en un pull request.
 

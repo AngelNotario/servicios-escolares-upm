@@ -32,6 +32,8 @@ Responsables: Ángel Eduardo Notario Posadas (M2, M4 y, desde nov 2026, también
 - Raíz: `docker-compose*.yml`, `Makefile`, `deploy.sh` (infraestructura de DII; no cambiar sin acordarlo).
 
 ## Cómo se trabaja
+Sin comandos: **`instalar.bat`** (Windows) o `./instalar.sh` (Linux/macOS) verifican e instalan Git y Docker,
+levantan todo, migran, cargan la demostración, compilan estilos y comprueban que responde. Repetirlo es seguro.
 ```bash
 make dev && make dev-init            # entorno local en http://localhost:8000 (Docker)
 make artisan CMD="db:seed"           # en local: usuarios y datos de demostración (contraseña: password)
@@ -71,11 +73,13 @@ y no texto fijo en vistas ni constantes en código. Un catálogo nuevo se agrega
 9. **Trazabilidad** (doc 14): todo cambio sensible pasa por `BitacoraCambios` dentro de la misma transacción.
 10. Datos personales mínimos; **sin datos reales** en seeders ni pruebas. Los seeders `Demo*` solo corren en `APP_ENV=local`.
 11. VM limitada (ADR-006): sin servicios extra (Redis, etc.); caché, sesiones y colas en la base; consultas indexadas y paginadas.
-12. **No se versionan** `src/.env`, `vendor/`, `node_modules/`, `public/build/`, ni binarios (PDF, DOC, XLS, PPT, ZIP).
+12. Todo el repositorio usa **fin de línea LF** (`.gitattributes`), salvo `.bat`/`.ps1`; `package.json` fija
+    `"name": "app"` para que npm no reescriba el lock en el servidor (eso detenía el despliegue automático).
+13. **No se versionan** `src/.env`, `vendor/`, `node_modules/`, `public/build/`, ni binarios (PDF, DOC, XLS, PPT, ZIP).
     Imágenes nuevas en `.webp`.
-13. Paquetes nuevos (`composer require`, `npm install`) solo con justificación en el PR. `composer.json` fija
+14. Paquetes nuevos (`composer require`, `npm install`) solo con justificación en el PR. `composer.json` fija
     `platform.php` 8.3.6 para que el lock coincida con la imagen del servidor.
-14. PostgreSQL real en pruebas (no SQLite). Pint y Larastan limpios antes de pedir revisión.
+15. PostgreSQL real en pruebas (no SQLite). Pint y Larastan limpios antes de pedir revisión.
 
 ## Antes de dar algo por terminado
 - Correr `make test`, `make lint` y Larastan, y **leer la salida**. No afirmar que algo funciona sin evidencia.
