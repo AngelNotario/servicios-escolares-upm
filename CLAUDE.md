@@ -34,6 +34,9 @@ Responsables: Ángel Eduardo Notario Posadas (M2, M4 y, desde nov 2026, también
 ## Cómo se trabaja
 Sin comandos: **`instalar.bat`** (Windows) o `./instalar.sh` (Linux/macOS) verifican e instalan Git y Docker,
 levantan todo, migran, cargan la demostración, compilan estilos y comprueban que responde. Repetirlo es seguro.
+En el entorno local, `vendor/` y `storage/framework` viven en volúmenes de Docker (no en la carpeta del equipo) y
+OPcache está encendido: en Windows, leer archivos montados desde el contenedor es ~20 veces más lento.
+Para instalar o quitar paquetes, `composer` se corre dentro del contenedor (`make dev-shell`).
 ```bash
 make dev && make dev-init            # entorno local en http://localhost:8000 (Docker)
 make artisan CMD="db:seed"           # en local: usuarios y datos de demostración (contraseña: password)
