@@ -243,7 +243,7 @@ if ((Test-Path $manifiesto) -and ((Get-Item $manifiesto).LastWriteTime -gt $ulti
     Ok 'Ya compilados y al día'
 } else {
     $src = Join-Path $Raiz 'src'
-    $c = Ejecutar 'docker' @('run', '--rm', '-e', 'npm_config_cache=/tmp/.npm', '-v', "${src}:/app", '-w', '/app', 'node:22-alpine', 'sh', '-c', 'npm install --no-audit --no-fund && npm run build')
+    $c = Ejecutar 'docker' @('run', '--rm', '-e', 'npm_config_cache=/tmp/.npm', '-v', "${src}:/app", '-w', '/app', 'node:22-alpine', 'sh', '-c', 'npm ci --no-audit --no-fund && npm run build')
     if ($c -ne 0) { Detener 'No se pudieron compilar los estilos (ver arriba).' }
     Ok 'Compilados'
 }
