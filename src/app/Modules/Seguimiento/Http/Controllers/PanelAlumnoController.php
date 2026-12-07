@@ -10,6 +10,7 @@ use App\Models\Documento;
 use App\Models\Preregistro;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Módulo 3 · Panel del alumno o aspirante: qué sigue, sus trámites y sus documentos.
@@ -31,7 +32,14 @@ class PanelAlumnoController extends Controller
                 ->selectRaw('estado, count(*) as total')->groupBy('estado')->pluck('total', 'estado')
             : collect();
 
+        $alumno = $persona
+            ? DB::table('alumnos as a')->join('carreras as c', 'c.id', '=', 'a.carrera_id')->join('planes_estudio as pl', 'pl.id', '=', 'a.plan_estudio_id')
+                ->where('a.persona_id', $persona->id)
+                ->first(['a.matricula', 'a.cuatrimestre_actual', 'a.situacion_academica', 'a.creditos_acumulados', 'c.nombre as carrera', 'pl.total_creditos'])
+            : null;
+
         return view('modules.seguimiento.panel', [
+            'alumno' => $alumno,
             'persona' => $persona,
             'preregistro' => $preregistro,
             'convocatoria' => Convocatoria::abierta(),

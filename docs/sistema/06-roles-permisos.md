@@ -46,10 +46,14 @@ Fuente única de la matriz: `app/Core/Enums/Rol.php` (`permisos()`) y `app/Core/
 | `/seguridad/bitacora` | bitacoras.ver | 403 | 403 | 403 | ✔ |
 | `/alumno/historial` | tramites.ver_propios | ✔ | 403 | 403 | 403 |
 
+| `/indicadores` | indicadores.ver | 403 | ✔ | ✔ | ✔ |
+| `/admin` (configuración, doc 15) | catalogos.administrar | 403 | 403 | 403 | ✔ |
+| `/oferta` | pública | ✔ | ✔ | ✔ | ✔ |
+| sin sesión | — | → login | | | |
+
 El docente solo entra a `/academico` (portal docente); la regla de «solo sus grupos y con el acta abierta» la aplica `CalificacionService` (probado en `tests/Feature/Academico/CalificacionesTest.php`).
 Los roles y permisos nuevos los aplica en el servidor la migración `2026_12_07_100000_roles_docente_y_permisos_academicos`, sin comandos.
-| `/indicadores` | indicadores.ver | 403 | ✔ | ✔ | ✔ |
-| sin sesión | — | → login | | | |
+`/inicio` redirige según el perfil: admin → `/admin`, docente → `/academico`, alumno → `/alumno`; el personal ve su bandeja (probado en `tests/Feature/Administracion/OfertaYNavegacionTest.php`).
 
 Decisiones de diseño:
 - **Admin no valida trámites** (separación de funciones: DII administra el sistema, no decide sobre expedientes).

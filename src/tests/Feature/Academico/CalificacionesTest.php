@@ -96,7 +96,7 @@ class CalificacionesTest extends TestCase
 
         $this->actingAs($this->docente)->get(route('inicio'))->assertRedirect(route('academico.index'));
         $this->actingAs($this->docente)->get(route('academico.index'))
-            ->assertOk()->assertSee('Portal docente')->assertSee('Académico')->assertDontSee('Indicadores');
+            ->assertOk()->assertSee('Mis grupos')->assertDontSee('Gestión escolar')->assertDontSee('Indicadores');
     }
 
     public function test_reprobacion_acumulada_abre_una_sola_alerta(): void

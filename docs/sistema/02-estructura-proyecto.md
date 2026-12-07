@@ -33,7 +33,8 @@ src/
 │   │   ├── Indicadores/                   ← M4 · /indicadores: tablero con datos reales
 │   │   ├── Academico/                     ← doc 13 · /academico: portal docente y consulta del personal
 │   │   │   └── Services/                  ← CalificacionService, SituacionAcademicaService, ParametrosAcademicos
-│   │   └── Seguridad/                     ← doc 14 · /seguridad/bitacora; Services/BitacoraCambios
+│   │   ├── Seguridad/                     ← doc 14 · /seguridad/bitacora; Services/BitacoraCambios
+│   │   └── Administracion/                ← doc 15 · /admin: catálogos genéricos (Catalogos.php, CatalogoService)
 │   └── Providers/
 │       ├── AppServiceProvider.php         ← vistas Fortify, modo estricto, proxies de confianza
 │       ├── CoreServiceProvider.php        ← bindings, conexiones padron y pgsql_migraciones
@@ -63,7 +64,7 @@ src/
 │   │   ├── lib/http.js                    ← fetch con CSRF y errores normalizados
 │   │   └── modules/                       ← validacion.js, documentos.js, indicadores.js (por sprint)
 │   └── scss/app.scss                      ← Bootstrap 5.3 + tema del demo v4 (color provisional, P15)
-├── routes/web.php                         ← / portada, /instalacion, /inicio; los módulos van en app/Modules
+├── routes/web.php                         ← / portada, /oferta (pública), /instalacion, /inicio (según el perfil); los módulos van en app/Modules
 ├── scripts/desplegar.sh                   ← despliegue en el CT (S2-04)
 ├── storage/app/private/                   ← expedientes y documentos emitidos (NUNCA public)
 ├── tests/

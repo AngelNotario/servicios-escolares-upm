@@ -23,7 +23,8 @@ class CatalogosBaseSeeder extends Seeder
             ['mixta', 'Mixta', false],
             ['dual', 'Dual', true],
         ] as [$clave, $nombre, $sede]) {
-            DB::table('modalidades')->updateOrInsert(['clave' => $clave], [
+            // insertOrIgnore: si el administrador ya editó el registro, no se sobrescribe.
+            DB::table('modalidades')->insertOrIgnore(['clave' => $clave] + [
                 'nombre' => $nombre, 'requiere_sede_externa' => $sede, 'updated_at' => $ahora, 'created_at' => $ahora,
             ]);
         }
@@ -38,7 +39,7 @@ class CatalogosBaseSeeder extends Seeder
             ['COMPROBANTE_DOMICILIO', 'Comprobante de domicilio', 'manual'],
             ['FOTOGRAFIA', 'Fotografía', 'manual'],
         ] as [$clave, $nombre, $verificacion]) {
-            DB::table('tipos_documento')->updateOrInsert(['clave' => $clave], [
+            DB::table('tipos_documento')->insertOrIgnore(['clave' => $clave] + [
                 'nombre' => $nombre, 'verificacion_sugerida' => $verificacion, 'activo' => true,
                 'updated_at' => $ahora, 'created_at' => $ahora,
             ]);

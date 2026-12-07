@@ -36,6 +36,9 @@
                 <a class="upm-btn upm-btn--primary" href="{{ route('login') }}">
                     Entrar al sistema
                 </a>
+                <a class="upm-btn" href="{{ route('oferta') }}">
+                    Oferta y convocatorias
+                </a>
                 <a class="upm-btn" href="https://github.com/dsdelao/escolares">
                     Ver el repositorio
                 </a>

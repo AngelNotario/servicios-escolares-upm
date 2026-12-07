@@ -40,4 +40,10 @@ Cada pregunta se cierra con fecha, respuesta y quién respondió; luego se actua
 | P34 | Portal de docentes: ¿los docentes ya tienen cuenta institucional? | 03 | Sprint 3 | Abierta | **Quién: cerrado 22/10/2026 — el portal está en el sistema** |
 | P35 | Bitácoras: retención, quién las consulta, ¿hay sistema central de registros en DII? | 14 | Sprint 3 | Abierta | Provisional 07/12/2026: solo el administrador consulta la bitácora de cambios |
 | P36 | Corrección de calificaciones después del cierre del acta: ¿quién autoriza? | 13 | Sprint 5 | Abierta | |
+| P37 | Gratuidad: el sitio dice que la inscripción es «completamente gratis» y la convocatoria 2026 que «los primeros 100 no pagan». ¿Cuál aplica? | 15 | — | Abierta | El sistema no cobra; solo enlaza el tabulador |
+| P38 | El portal institucional tiene un pre-registro en línea (`registro.html`). ¿Lo sustituye este sistema, conviven, o se importan sus datos? | 15, P27 | Sprint 4 | Abierta | Hoy se enlaza como externo |
+| P39 | Modalidades por programa (la convocatoria dice «Escolarizado / Mixto Dual»; reinscripción menciona semiescolarizada) | 15, P26 | Sprint 4 | Abierta | Los cinco programas se cargaron sin modalidad: no aparecen en la solicitud hasta configurarlas en `/admin/programas` |
+| P40 | Claves oficiales de los programas educativos | 04, 15 | — | Abierta | Provisionales: ITIID, IMRN, IPET, LGDT, LCIA |
+| P41 | El enlace «consulta de cédula» del sitio apunta a una URL de otra institución (universidadnaval) | 15 | — | Abierta | Cargado inactivo |
+| P42 | La inscripción y la reinscripción se hacen en persona en la oficina de enlace. ¿Qué parte pasa a línea y con qué documentos (originales)? | 15 | Sprint 4–5 | Abierta | |
 | ~~P0~~ | ~~PHP local 8.2 vs Laravel 13~~ | 12 | S2-05 | **Cerrada 2026-10-09** | PHP 8.4.26 en `C:\php84` (ADR-003) |

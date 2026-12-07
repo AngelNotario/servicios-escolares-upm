@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('titulo', 'Portal docente')
+@section('titulo', 'Mis grupos')
 
 @section('contenido')
-    <x-encabezado-modulo seccion="Servicios Escolares" titulo="Portal docente">
+    <x-encabezado-modulo seccion="Docencia" titulo="Mis grupos">
         Captura de calificaciones de tus grupos mientras el acta está abierta.
     </x-encabezado-modulo>
 

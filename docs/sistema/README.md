@@ -29,6 +29,7 @@ Fuente de verdad del proyecto. Todo lo que diga "PENDIENTE DE LEVANTAMIENTO" no 
 | 12 | [Entorno local](12-entorno-local.md) | — | Vigente |
 | 13 | [Calificaciones, créditos y regularidad](13-calificaciones-y-regularidad.md) | puntos 4, 11–13 | Captura docente, créditos y situación implementados (07/12) · escala P24 |
 | 14 | [Seguridad y trazabilidad](14-seguridad-y-trazabilidad.md) | punto 15 | Bitácora de cambios implementada (07/12) · autenticación y accesos pendientes |
+| 15 | [Diseño funcional provisional](15-diseno-funcional-provisional.md) | — | **Provisional (07/12)**: configuración en `/admin`, oferta pública, inicio por perfil · P37–P42 |
 
 Infraestructura (`infra/`, la ejecuta DII):
 
@@ -43,8 +44,8 @@ Infraestructura (`infra/`, la ejecuta DII):
 
 Carpetas:
 - `integraciones/` — registro de cada integración de trabajo externo al repositorio (qué llegó, cómo quedó y por qué). [07/12/2026: avances v3/v4 del equipo](integraciones/2026-12-07-avances-v3-v4.md).
-- `levantamiento/` — guion de entrevista, plantilla de minuta, preguntas abiertas (P1–P36), registro de la visita del 22/10.
-- `decisiones/` — ADR: 001 monolito modular · 002 folio + SHA-256 · 003 Laravel 13 / PHP 8.4 · 004 siete estados · 005 una sola base de datos · 006 VM limitada y migrable.
+- `levantamiento/` — guion de entrevista, plantilla de minuta, preguntas abiertas (P1–P42), registro de la visita del 22/10.
+- `decisiones/` — ADR: 001 monolito modular · 002 folio + SHA-256 · 003 Laravel 13 / PHP 8.4 · 004 siete estados · 005 una sola base de datos · 006 VM limitada y migrable · 007 diseño provisional configurable · 008 trabajo directo en `main`.
 - `infra/` — runbooks y SQL de infraestructura.
 
 Regla: cuando cambie una decisión, se actualiza el doc **y** se agrega/edita un ADR. Nada se decide "solo en el chat".

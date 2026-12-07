@@ -37,7 +37,8 @@ class SolicitudIngresoController extends Controller
         return view('modules.solicitudes.ingreso', [
             'convocatoria' => $convocatoria?->load('periodo'),
             'persona' => $persona,
-            'carreras' => Carrera::query()->where('activa', true)->with('modalidades')->orderBy('nombre')->get(),
+            // Solo programas con al menos una modalidad configurada en /admin (P39).
+            'carreras' => Carrera::query()->where('activa', true)->whereHas('modalidades')->with('modalidades')->orderBy('nombre')->get(),
             'entidades' => SolicitudIngresoRequest::ENTIDADES,
         ]);
     }

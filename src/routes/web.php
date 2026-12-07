@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\InstalacionController;
+use App\Http\Controllers\OfertaController;
 use Illuminate\Support\Facades\Route;
 
 // Rutas de autenticación: las registra Fortify (login, logout, recuperar contraseña).
@@ -9,6 +10,9 @@ use Illuminate\Support\Facades\Route;
 
 // Portada pública del entorno de pruebas (la mantiene el responsable del repo).
 Route::view('/', 'home')->name('portada');
+
+// Oferta educativa, convocatoria vigente y formatos oficiales (pública; datos de /admin).
+Route::get('/oferta', OfertaController::class)->name('oferta');
 
 // Primera configuración: crear el administrador inicial (solo mientras no exista ninguno).
 Route::middleware('guest')->group(function () {

@@ -18,32 +18,73 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="menu">
+            @php
+                $usuario = auth()->user();
+                $esAlumnoInscrito = $usuario->persona_id && \Illuminate\Support\Facades\DB::table('alumnos')->where('persona_id', $usuario->persona_id)->exists();
+                $ruta = fn (string ...$patrones) => request()->routeIs(...$patrones) ? 'active' : '';
+            @endphp
+            {{-- Menú por permisos (docs/sistema/15 §2). En pantallas chicas Bootstrap lo colapsa en un desplegable. --}}
             <ul class="navbar-nav me-auto">
                 @can('tramites.ver_propios')
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.panel')) active @endif" href="{{ route('alumno.panel') }}">Mi panel</a></li>
-                    @can('tramites.crear')
-                        <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.ingreso.*')) active @endif" href="{{ route('alumno.ingreso.create') }}">Solicitud</a></li>
-                        <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.documentos.*')) active @endif" href="{{ route('alumno.documentos.index') }}">Mis documentos</a></li>
-                    @endcan
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.tramites.*')) active @endif" href="{{ route('alumno.tramites.index') }}">Mis trámites</a></li>
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.historial')) active @endif" href="{{ route('alumno.historial') }}">Historial</a></li>
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('alumno.perfil')) active @endif" href="{{ route('alumno.perfil') }}">Perfil</a></li>
+                    @if ($esAlumnoInscrito)
+                        <li class="nav-item"><a class="nav-link {{ $ruta('alumno.panel') }}" href="{{ route('alumno.panel') }}">Mi trayectoria</a></li>
+                        <li class="nav-item"><a class="nav-link {{ $ruta('alumno.historial') }}" href="{{ route('alumno.historial') }}">Historial</a></li>
+                    @else
+                        <li class="nav-item"><a class="nav-link {{ $ruta('alumno.panel', 'alumno.ingreso.*') }}" href="{{ route('alumno.panel') }}">Mi solicitud</a></li>
+                        @can('tramites.crear')
+                            <li class="nav-item"><a class="nav-link {{ $ruta('alumno.documentos.*') }}" href="{{ route('alumno.documentos.index') }}">Documentos</a></li>
+                        @endcan
+                    @endif
+                    <li class="nav-item"><a class="nav-link {{ $ruta('alumno.tramites.*') }}" href="{{ route('alumno.tramites.index') }}">Mis trámites</a></li>
+                    <li class="nav-item"><a class="nav-link {{ $ruta('oferta') }}" href="{{ route('oferta') }}">{{ $esAlumnoInscrito ? 'Formatos' : 'Convocatorias' }}</a></li>
+                    <li class="nav-item"><a class="nav-link {{ $ruta('alumno.perfil') }}" href="{{ route('alumno.perfil') }}">Perfil</a></li>
                 @endcan
-                @canany(['tramites.tomar_revision', 'tramites.validar'])
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('validacion.*')) active @endif" href="{{ route('validacion.index') }}">Validación</a></li>
-                @endcanany
-                @canany(['documentos.verificar', 'documentos.emitir', 'documentos.revocar'])
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('documentos.*')) active @endif" href="{{ route('documentos.index') }}">Documentos</a></li>
-                @endcanany
-                @canany(['calificaciones.capturar', 'calificaciones.ver'])
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('academico.*')) active @endif" href="{{ route('academico.index') }}">Académico</a></li>
-                @endcanany
-                @can('indicadores.ver')
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('indicadores.*')) active @endif" href="{{ route('indicadores.index') }}">Indicadores</a></li>
+
+                @can('calificaciones.capturar')
+                    <li class="nav-item"><a class="nav-link {{ $ruta('academico.*') }}" href="{{ route('academico.index') }}">Mis grupos</a></li>
                 @endcan
-                @can('bitacoras.ver')
-                    <li class="nav-item"><a class="nav-link @if(request()->routeIs('seguridad.*')) active @endif" href="{{ route('seguridad.bitacora') }}">Bitácora</a></li>
-                @endcan
+
+                @if ($usuario->can('tramites.ver_todos') && ! $usuario->can('catalogos.administrar'))
+                    <li class="nav-item"><a class="nav-link {{ $ruta('inicio') }}" href="{{ route('inicio') }}">{{ $usuario->can('tramites.tomar_revision') ? 'Bandeja de trabajo' : 'Validación académica' }}</a></li>
+                @endif
+                @canany(['tramites.tomar_revision', 'tramites.validar', 'documentos.verificar', 'documentos.emitir', 'calificaciones.ver'])
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {{ $ruta('validacion.*', 'documentos.*', 'academico.*') }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gestión escolar</a>
+                        <ul class="dropdown-menu">
+                            @canany(['tramites.tomar_revision', 'tramites.validar'])
+                                <li><a class="dropdown-item" href="{{ route('validacion.index') }}">Validación académica</a></li>
+                            @endcanany
+                            @canany(['documentos.verificar', 'documentos.emitir', 'documentos.revocar'])
+                                <li><a class="dropdown-item" href="{{ route('documentos.index') }}">Revisión de documentos</a></li>
+                            @endcanany
+                            @can('calificaciones.ver')
+                                <li><a class="dropdown-item" href="{{ route('academico.index') }}">Académico</a></li>
+                            @endcan
+                        </ul>
+                    </li>
+                @endcanany
+
+                @canany(['catalogos.administrar', 'indicadores.ver', 'bitacoras.ver'])
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {{ $ruta('admin.*', 'indicadores.*', 'seguridad.*') }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Administración</a>
+                        <ul class="dropdown-menu">
+                            @can('catalogos.administrar')
+                                <li><a class="dropdown-item" href="{{ route('admin.panel') }}">Configuración</a></li>
+                            @endcan
+                            @can('indicadores.ver')
+                                <li><a class="dropdown-item" href="{{ route('indicadores.index') }}">Indicadores</a></li>
+                            @endcan
+                            @can('bitacoras.ver')
+                                <li><a class="dropdown-item" href="{{ route('seguridad.bitacora') }}">Bitácora</a></li>
+                            @endcan
+                            @can('documentos.revocar')
+                                @cannot('documentos.emitir')
+                                    <li><a class="dropdown-item" href="{{ route('documentos.index') }}">Documentos</a></li>
+                                @endcannot
+                            @endcan
+                        </ul>
+                    </li>
+                @endcanany
             </ul>
             <div class="d-flex align-items-center gap-3 text-white">
                 <span class="small">{{ auth()->user()->name }}</span>

@@ -16,6 +16,7 @@ Tres ejes: **ingreso**, **reinscripción** y **calificaciones** (promovido / no 
 | M4 Documentos e indicadores | Revisión de documentos, emisión verificable (SHA-256), tablero | `src/app/Modules/Documentos`, `Indicadores` |
 | Académico (doc 13) | Portal docente, calificaciones, créditos, situación académica | `src/app/Modules/Academico` |
 | Seguridad (doc 14) | Bitácora de cambios | `src/app/Modules/Seguridad` |
+| Administración (doc 15) | Configuración: programas, modalidades, periodos, convocatorias, documentos, formatos, parámetros | `src/app/Modules/Administracion` |
 | Núcleo | Trámite, folio `SE-AAAA-XXXX`, 7 estados, historial, contratos | `src/app/Core` |
 
 Responsables: Ángel Eduardo Notario Posadas (M2, M4 y, desde nov 2026, también M1 y M3) y José Alberto Hernández Silva (M1, M3).
@@ -38,12 +39,20 @@ make test                            # PHPUnit contra PostgreSQL, base escolares
 make lint                            # Pint
 docker compose -f docker-compose.dev.yml exec app ./vendor/bin/phpstan analyse   # Larastan nivel 5
 ```
-- **`main` se despliega solo** en el entorno de pruebas (`escolares.upm.edu.mx`) en ≤ 3 minutos: `composer install`,
-  `migrate --force`, assets. Nunca se sube directo a `main`: rama `feat/…` o `fix/…` y *pull request* revisado por otra persona.
+- **Se trabaja directo en `main`** (ADR-008, decisión del residente desde el 07/12/2026). `main` **se despliega solo** en el
+  entorno de pruebas (`escolares.upm.edu.mx`) en ≤ 3 minutos: `composer install`, `migrate --force`, assets, *smoke test* y
+  reversión si falla. Por eso **solo se sube trabajo verificado** (sección «Antes de dar algo por terminado»).
 - El despliegue corre migraciones pero **no** seeders: los datos base (roles, permisos, catálogos) van en migraciones que
   llaman a seeders idempotentes (`2026_11_18_100000_datos_base_del_sistema`, `2026_12_07_100000_roles_docente…`).
   El primer administrador se crea en `/instalacion` desde el navegador.
 - Las migraciones **no se revierten solas** en el servidor. Una migración ya aplicada no se edita: se corrige con otra.
+
+## Diseño provisional (ADR-007, doc 15)
+Servicios Escolares no ha entregado sus procesos; el diseño sale del **sitio público de la UPM** y está **sujeto a cambios
+estructurales y de diseño**. Por eso, todo lo que cambia por ciclo o puede corregirse (oferta, modalidades, periodos,
+convocatorias, documentos solicitados, formatos, enlaces, umbrales) es **catálogo o parámetro editable en `/admin`**, con bitácora,
+y no texto fijo en vistas ni constantes en código. Un catálogo nuevo se agrega como definición en
+`app/Modules/Administracion/Catalogos.php` + migración + prueba. Lo que el sitio no dice no se inventa: va a `P#`.
 
 ## Reglas no negociables
 1. **No inventar reglas de negocio.** Lo pendiente de confirmar con Servicios Escolares (`P#` en
@@ -83,14 +92,16 @@ docker compose -f docker-compose.dev.yml exec app ./vendor/bin/phpstan analyse  
 - El PR usa la plantilla de `.github/pull_request_template.md` (cómo probarlo, lista de verificación).
 
 ## Cuentas de demostración (solo local, contraseña `password`)
-`aspirante@demo.test` (solicitud desde cero) · `alumno@demo.test` (DEMO0001) · `docente@demo.test` (portal docente) ·
-`control.escolar@demo.test` · `secretaria.academica@demo.test` · `admin@demo.test` · `exposicion01…50@demo.test`
+`aspirante@demo.test` (solicitud desde cero) · `alumno@demo.test` (DEMO0001) · `docente@demo.test` (Mis grupos) ·
+`control.escolar@demo.test` (bandeja) · `secretaria.academica@demo.test` · `admin@demo.test` (configuración) · `exposicion01…50@demo.test`
 (aspirantes con trámite y documentos). CURP ficticia válida para pruebas: `PEPJ900101HCSRRN02` (01/01/1990, hombre).
 
 ## Estado (07/12/2026)
-- PR #1 (Entregable 0) y PR #2 (núcleo, base de datos, M2/M4 base) abiertos; ramas apiladas encima:
-  `feat/modulos-1-y-3-alumno` → `feat/academico-indicadores-bitacora`.
-- Hecho: núcleo de trámites, base única (42 tablas del dominio), portal del alumno (M1/M3), revisión de documentos, portal docente
-  con calificaciones, créditos y situación académica, tablero de indicadores, bitácora de cambios, puesta en marcha sin comandos.
+- Todo integrado en `main` (PR #1 y #2 incluidos); se trabaja directo en `main` (ADR-008).
+- Hecho: núcleo de trámites, base única (42 tablas del dominio + `formatos_enlaces`), portal del alumno (M1/M3), revisión de
+  documentos, portal docente con calificaciones, créditos y situación académica, tablero de indicadores, bitácora de cambios,
+  puesta en marcha sin comandos, **configuración administrable (`/admin`), oferta pública (`/oferta`), inicio y menú por perfil**.
+- Pendiente de configurar en el servidor (lo señala `/admin`): modalidades de los cinco programas (P39), escala y mínima
+  aprobatoria (P24), convocatoria 2026.
 - Siguiente: bandeja de validación (M2), bitácoras de autenticación y accesos, emisión de documentos con SHA-256,
-  cierre de actas, formatos 911. Bloqueos y preguntas: `docs/sistema/levantamiento/pendientes-y-preguntas.md`.
+  cierre de actas, formatos 911. Bloqueos y preguntas (P1–P42): `docs/sistema/levantamiento/pendientes-y-preguntas.md`.

@@ -35,3 +35,4 @@ institucionales (P8, P34). Las alertas por 4 o más reprobadas quedan sujetas al
 | S6 | Pendiente (situación académica básica ya se calcula) |
 | S7 | Tablero inicial de indicadores hecho; formatos 911 pendientes (P29) |
 | S8 | Pendiente |
+| Transversal | Configuración administrable (`/admin`), oferta pública y navegación por perfil hechas el 07/12/2026 sobre el diseño provisional del doc 15 (ADR-007) |

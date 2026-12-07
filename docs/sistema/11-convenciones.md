@@ -1,6 +1,8 @@
 # 11 · Convenciones
 
 ## Git
+> **Desde el 07/12/2026 se trabaja directo en `main` (ADR-008).** Lo de abajo sobre ramas y PR queda como flujo de referencia si DII o el asesor piden retomarlo.
+
 - Ramas: `main` (protegida, despliega), `develop` (integración), `feature/<ID-notion>-<slug>` → `feature/S3-02-motor-reglas`, `fix/<slug>`.
 - Commits (Conventional Commits en español): `feat(validacion): motor de reglas académicas [S3-02]`, `fix(core): ...`, `test(documentos): ...`, `docs: ...`.
 - PR pequeño (< 400 líneas), descripción con tarea Notion, capturas si hay UI. **CI verde antes de mergear.** Cambios en `app/Core` los revisan ambos residentes.

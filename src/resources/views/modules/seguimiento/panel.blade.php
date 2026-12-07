@@ -1,9 +1,11 @@
 @extends('layouts.app')
 
-@section('titulo', 'Mi panel')
+@section('titulo', $alumno ? 'Mi trayectoria' : 'Mi solicitud')
 
 @section('contenido')
-    <h1 class="h3 mb-4">Hola, {{ $persona?->nombres ?? auth()->user()->name }}</h1>
+    <x-encabezado-modulo seccion="Portal del alumno" :titulo="$alumno ? 'Mi trayectoria' : 'Mi solicitud'">
+        Hola, {{ $persona?->nombres ?? auth()->user()->name }}. {{ $alumno ? 'Tus trámites y tu avance académico.' : 'Tu solicitud de ingreso, tus documentos y tus trámites.' }}
+    </x-encabezado-modulo>
 
     @if ($pendientesDeInformacion > 0)
         <div class="alert alert-warning">
@@ -14,6 +16,21 @@
     @endif
 
     <div class="row g-4">
+        @if ($alumno)
+            @php($avance = $alumno->total_creditos > 0 ? min(100, round(100 * $alumno->creditos_acumulados / $alumno->total_creditos)) : null)
+            <div class="col-12">
+                <section class="card"><div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <div class="small text-body-secondary">Matrícula <span class="folio">{{ $alumno->matricula }}</span> · {{ $alumno->cuatrimestre_actual }}.º cuatrimestre</div>
+                        <h2 class="h5 mb-1">{{ $alumno->carrera }}</h2>
+                        <div class="small">Situación: <strong>{{ ucfirst(str_replace('_', ' ', $alumno->situacion_academica)) }}</strong>
+                            · créditos {{ rtrim(rtrim($alumno->creditos_acumulados, '0'), '.') ?: '0' }}@if ($avance !== null) ({{ $avance }} % del plan)@endif</div>
+                    </div>
+                    <a href="{{ route('alumno.historial') }}" class="btn btn-outline-primary btn-sm">Ver historial y calificaciones</a>
+                </div></section>
+            </div>
+        @endif
+        @unless ($alumno)
         <div class="col-lg-6">
             <section class="card h-100">
                 <div class="card-body">
@@ -31,7 +48,7 @@
                             <a href="{{ route('alumno.ingreso.create') }}" class="btn btn-primary btn-sm">Llenar mi solicitud</a>
                         @endcan
                     @else
-                        <p class="text-body-secondary mb-0">No hay una convocatoria de ingreso abierta en este momento.</p>
+                        <p class="text-body-secondary mb-0">No hay una convocatoria de ingreso abierta en este momento. <a href="{{ route('oferta') }}">Ver oferta y convocatorias</a>.</p>
                     @endif
                 </div>
             </section>
@@ -55,6 +72,7 @@
             </section>
         </div>
 
+        @endunless
         <div class="col-12">
             <section class="card">
                 <div class="card-body">
