@@ -1,0 +1,15 @@
+# Todo el repositorio se guarda y se extrae con fin de línea LF. Sin esto, Git para
+# Windows (core.autocrlf=true) convierte los scripts a CRLF y los contenedores Linux
+# no pueden ejecutarlos (p. ej. docker/php/entrypoint.sh). src/.gitattributes ya
+# hacía lo mismo, pero solo dentro de src/.
+* text=auto eol=lf
+
+# Scripts de Windows: CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.webp binary
+*.png binary
+*.jpg binary
+*.ico binary
