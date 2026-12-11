@@ -36,3 +36,4 @@ institucionales (P8, P34). Las alertas por 4 o más reprobadas quedan sujetas al
 | S7 | Tablero inicial de indicadores hecho; formatos 911 pendientes (P29) |
 | S8 | Pendiente |
 | Transversal | Configuración administrable (`/admin`), oferta pública y navegación por perfil hechas el 07/12/2026 sobre el diseño provisional del doc 15 (ADR-007) |
+| Cierre (11/12/2026) | Con las respuestas de Servicios Escolares: bandeja de trámites, matrícula e inscripción condicionada, ventanilla, reinscripción, constancias con QR y SHA-256, cierre de actas, correcciones y no promovidos (doc 16) |

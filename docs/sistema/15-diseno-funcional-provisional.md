@@ -1,7 +1,7 @@
 # 15 · Diseño funcional provisional (basado en información pública)
 
 - **Fecha:** 07/12/2026
-- **Estado:** Vigente como propuesta, **sujeta a cambios estructurales y de diseño** (ADR-007)
+- **Estado:** Vigente como propuesta, **sujeta a cambios estructurales y de diseño** (ADR-007). **Actualización 11/12/2026:** Servicios Escolares respondió P4, P10, P11, P14, P17, P18, P24, P27, P30, P34, P36–P40 y P42, y entregó normas y formatos; lo confirmado y lo construido está en el **doc 16**.
 - **Responsable:** Ángel Eduardo Notario Posadas
 
 ## Por qué existe este documento

@@ -26,7 +26,8 @@ Fuente única de la matriz: `app/Core/Enums/Rol.php` (`permisos()`) y `app/Core/
 | `tramites.completar_informacion` (solo su trámite) | ✔ | | | | |
 | `tramites.validar` (aprobar/rechazar) | | ✔ | ✔ | | |
 | `tramites.entregar` | | ✔ | | | |
-| `tramites.cancelar` *(provisional P17)* | | ✔ | | | |
+| `tramites.cancelar` *(siempre con motivo, P17)* | | ✔ | | | |
+| `tramites.capturar_presencial` *(solicitud en ventanilla)* | | ✔ | | | |
 | `documentos.verificar` | | ✔ | | | |
 | `documentos.emitir` | | ✔ | ✔ | | |
 | `documentos.revocar` | | | ✔ | ✔ | |
@@ -36,6 +37,11 @@ Fuente única de la matriz: `app/Core/Enums/Rol.php` (`permisos()`) y `app/Core/
 | `calificaciones.capturar` *(solo sus grupos, acta abierta)* | | | | | ✔ |
 | `calificaciones.ver` | | ✔ | ✔ | | |
 | `bitacoras.ver` *(provisional P35)* | | | | ✔ | |
+| `actas.cerrar` | | ✔ | | | |
+| `calificaciones.solicitar_correccion` *(acta cerrada, sus grupos)* | | | | | ✔ |
+| `calificaciones.autorizar_correccion` *(visto bueno, P36)* | | | ✔ | | |
+| `calificaciones.aplicar_correccion` | | ✔ | | | |
+| `alumnos.resolver_situacion` *(baja o repetir, P30)* | | ✔ | | | |
 
 ## Acceso a módulos (probado en `tests/Feature/Seguridad/AccesoPorRolTest.php`)
 | Ruta | Permiso (cualquiera de) | alumno | control | secretaría | admin |
@@ -45,14 +51,19 @@ Fuente única de la matriz: `app/Core/Enums/Rol.php` (`permisos()`) y `app/Core/
 | `/academico` | calificaciones.capturar, calificaciones.ver | 403 | ✔ (consulta) | ✔ (consulta) | 403 |
 | `/seguridad/bitacora` | bitacoras.ver | 403 | 403 | 403 | ✔ |
 | `/alumno/historial` | tramites.ver_propios | ✔ | 403 | 403 | 403 |
-
+| `/alumno/reinscripcion`, constancias | tramites.crear (alumno con matrícula) | ✔ | 403 | 403 | 403 |
+| `/validacion/presencial` | tramites.capturar_presencial | 403 | ✔ | 403 | 403 |
+| `/academico/actas`, `/situacion` | calificaciones.ver (cerrar y resolver: permiso propio) | 403 | ✔ | ✔ (consulta) | 403 |
+| `/academico/correcciones` | autorizar / aplicar / solicitar | 403 | ✔ (aplica) | ✔ (autoriza) | 403 |
+| `/documentos/emitidos` | verificar, emitir, revocar | 403 | ✔ | ✔ (revoca) | ✔ (revoca) |
+| `/verificar` | pública | ✔ | ✔ | ✔ | ✔ |
 | `/indicadores` | indicadores.ver | 403 | ✔ | ✔ | ✔ |
 | `/admin` (configuración, doc 15) | catalogos.administrar | 403 | 403 | 403 | ✔ |
 | `/oferta` | pública | ✔ | ✔ | ✔ | ✔ |
 | sin sesión | — | → login | | | |
 
 El docente solo entra a `/academico` (portal docente); la regla de «solo sus grupos y con el acta abierta» la aplica `CalificacionService` (probado en `tests/Feature/Academico/CalificacionesTest.php`).
-Los roles y permisos nuevos los aplica en el servidor la migración `2026_12_07_100000_roles_docente_y_permisos_academicos`, sin comandos.
+Los roles y permisos nuevos los aplican en el servidor las migraciones `2026_12_07_100000_roles_docente_y_permisos_academicos` y `2026_12_11_100000_respuestas_servicios_escolares`, sin comandos (doc 16).
 `/inicio` redirige según el perfil: admin → `/admin`, docente → `/academico`, alumno → `/alumno`; el personal ve su bandeja (probado en `tests/Feature/Administracion/OfertaYNavegacionTest.php`).
 
 Decisiones de diseño:

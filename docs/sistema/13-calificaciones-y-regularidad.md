@@ -24,18 +24,22 @@ A partir del demo v4 del equipo (`integraciones/2026-12-07-avances-v3-v4.md`), y
 | Pieza | Dónde | Regla |
 |---|---|---|
 | Portal docente (`/academico`) | `app/Modules/Academico` | El docente ve sus grupos y captura calificaciones solo con el acta ordinaria **abierta** |
-| Escala | `ParametrosAcademicos` | `escala_calificacion_maxima` y `calificacion_minima_aprobatoria` (P24). **Sin valor, la captura está deshabilitada.** En el entorno local de demostración se registran 10 / 6 marcados como no confirmados |
+| Escala | `CalificacionService::validarValor` | **0 o de 7 a 10**, un decimal sin redondear; menos de 7 se registra 0; sin parciales (Servicios Escolares 11/12/2026; normas 25ª). Sin valor en los parámetros, la captura está deshabilitada |
 | Estado de la materia | `CalificacionService` | ≥ mínima → acreditada; < mínima → no acreditada. No admite captura en baja, regularizada, extraordinario ni reprobada definitiva |
 | Créditos (§3) | `SituacionAcademicaService` | Suma de créditos de materias acreditadas o regularizadas |
-| Reprobadas acumuladas | `SituacionAcademicaService` | Materias en **reprobada definitiva** (una no acreditada aún puede regularizarse). TODO P10/P30 |
+| Asignaturas que adeuda | `SituacionAcademicaService` | No acreditadas, en extraordinario o reprobadas. Con **4** el alumno no es promovido (P10, 11/12/2026) |
 | Situación (§4) | `SituacionAcademicaService` | reprobación acumulada (≥ `max_reprobadas_acumuladas`) → en riesgo (≥ `umbral_riesgo_reprobadas`, si tiene valor) → irregular (materias pendientes) → regular. «Repite cuatrimestre» no se sobrescribe |
 | Alertas (§5) | `SituacionAcademicaService` | Una alerta por alumno al llegar a reprobación acumulada (crítica) o al umbral de riesgo (aviso) |
 | Trazabilidad (doc 14) | `BitacoraCambios` | Cada captura y cada cambio de situación queda en `bitacora_cambios` con usuario e IP |
 | Historial del alumno (`/alumno/historial`) | `app/Modules/Seguimiento` | Solo lectura: materias por periodo, calificación, estado, créditos y avance del plan |
 | Consulta del personal | `/academico` | Control escolar y secretaría académica: materias, calificaciones y reinscripciones (solo lectura) |
 
-Pendiente: cierre de acta y corrección autorizada después del cierre (P36), regularización, extraordinario,
-recursamiento, motor de alertas por plazos (tarea programada) e historial de situación académica.
+| Cierre de acta (11/12/2026) | `GestionAcademicaService`, `/academico/actas` | Servicios Escolares cierra cuando todo el grupo tiene calificación |
+| Corrección después del cierre (P36) | `/academico/correcciones` | Docente solicita → Secretaría Académica autoriza o rechaza con motivo → Servicios Escolares aplica; recálculo y bitácora |
+| No promovidos (P30) | `/academico/situacion` | Servicios Escolares registra **baja** o **repetir cuatrimestre**; cierra el caso académico y la alerta; historial de situación |
+
+Pendiente: regularización, extraordinario y recursamiento (actas de esos tipos), motor de alertas por plazos
+(tarea programada) y asistencia mínima de 70 % (parámetro registrado; la asistencia no se captura en el sistema).
 
 ## 2. Ciclo de una calificación
 

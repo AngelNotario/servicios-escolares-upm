@@ -25,7 +25,7 @@ Responsables: Ángel Eduardo Notario Posadas (M2, M4 y, desde nov 2026, también
 - `src/` — aplicación **Laravel 13** (PHP 8.3 en Docker), PostgreSQL 16, Blade + Bootstrap 5 + JavaScript (fetch) + Vite.
 - `docs/desarrollo.md` — cómo levantar el entorno y cómo llega un cambio al sitio (lo mantiene DII).
 - `docs/sistema/` — **fuente de verdad del sistema**: plan (03), modelo de datos (04), estados y folio (05), roles (06),
-  contrato entre módulos (07), módulos (08–10), calificaciones (13), seguridad (14), decisiones (`decisiones/ADR-*`),
+  contrato entre módulos (07), módulos (08–10), calificaciones (13), seguridad (14), respuestas de Servicios Escolares (16), decisiones (`decisiones/ADR-*`),
   preguntas abiertas con el área (`levantamiento/pendientes-y-preguntas.md`) e integraciones (`integraciones/`).
 - `docs/entregas/` — entregables (Entregable 0).
 - `docs/prototipos/` — prototipos de pantallas de referencia.
@@ -52,9 +52,12 @@ docker compose -f docker-compose.dev.yml exec app ./vendor/bin/phpstan analyse  
   El primer administrador se crea en `/instalacion` desde el navegador.
 - Las migraciones **no se revierten solas** en el servidor. Una migración ya aplicada no se edita: se corrige con otra.
 
-## Diseño provisional (ADR-007, doc 15)
-Servicios Escolares no ha entregado sus procesos; el diseño sale del **sitio público de la UPM** y está **sujeto a cambios
-estructurales y de diseño**. Por eso, todo lo que cambia por ciclo o puede corregirse (oferta, modalidades, periodos,
+## Reglas confirmadas (doc 16) y diseño configurable (ADR-007, doc 15)
+El 11/12/2026 Servicios Escolares respondió las preguntas clave y entregó las *Normas generales* del Subsistema Tecnológico,
+el reporte de claves de la DGP y el concentrado DSE-RG-14: escala 0 o de 7 a 10 (un decimal), no promovido con 4 asignaturas
+adeudadas (baja o repetir), corrección docente → SAC → Servicios Escolares, motivo obligatorio al cancelar, plazos de 1 a 3 días
+hábiles, matrícula al cumplir requisitos, inscripción en línea y presencial, 6 meses para el certificado, periodo `AA-N`.
+Lo que no se confirmó sigue siendo **sujeto a cambios estructurales y de diseño**. Por eso, todo lo que cambia por ciclo o puede corregirse (oferta, modalidades, periodos,
 convocatorias, documentos solicitados, formatos, enlaces, umbrales) es **catálogo o parámetro editable en `/admin`**, con bitácora,
 y no texto fijo en vistas ni constantes en código. Un catálogo nuevo se agrega como definición en
 `app/Modules/Administracion/Catalogos.php` + migración + prueba. Lo que el sitio no dice no se inventa: va a `P#`.
@@ -100,15 +103,17 @@ y no texto fijo en vistas ni constantes en código. Un catálogo nuevo se agrega
 
 ## Cuentas de demostración (solo local, contraseña `password`)
 `aspirante@demo.test` (solicitud desde cero) · `alumno@demo.test` (DEMO0001) · `docente@demo.test` (Mis grupos) ·
-`control.escolar@demo.test` (bandeja) · `secretaria.academica@demo.test` · `admin@demo.test` (configuración) · `exposicion01…50@demo.test`
-(aspirantes con trámite y documentos). CURP ficticia válida para pruebas: `PEPJ900101HCSRRN02` (01/01/1990, hombre).
+`control.escolar@demo.test` (bandeja, ventanilla, actas) · `secretaria.academica@demo.test` (visto bueno de correcciones, revocación) ·
+`admin@demo.test` (configuración) · `exposicion01…50@demo.test` (aspirantes con trámite y documentos). En local hay un periodo
+27-1 con la reinscripción abierta para probarla con `alumno@demo.test`. CURP ficticia válida para pruebas: `PEPJ900101HCSRRN02` (01/01/1990, hombre).
 
-## Estado (07/12/2026)
-- Todo integrado en `main` (PR #1 y #2 incluidos); se trabaja directo en `main` (ADR-008).
-- Hecho: núcleo de trámites, base única (42 tablas del dominio + `formatos_enlaces`), portal del alumno (M1/M3), revisión de
-  documentos, portal docente con calificaciones, créditos y situación académica, tablero de indicadores, bitácora de cambios,
-  puesta en marcha sin comandos, **configuración administrable (`/admin`), oferta pública (`/oferta`), inicio y menú por perfil**.
-- Pendiente de configurar en el servidor (lo señala `/admin`): modalidades de los cinco programas (P39), escala y mínima
-  aprobatoria (P24), convocatoria 2026.
-- Siguiente: bandeja de validación (M2), bitácoras de autenticación y accesos, emisión de documentos con SHA-256,
-  cierre de actas, formatos 911. Bloqueos y preguntas (P1–P42): `docs/sistema/levantamiento/pendientes-y-preguntas.md`.
+## Estado (11/12/2026)
+- Se trabaja directo en `main` (ADR-008). Los tres ejes funcionan de punta a punta:
+  **ingreso** (solicitud en línea o en ventanilla → revisión de documentos → matrícula, con inscripción condicionada),
+  **reinscripción** (solicitud y documentos → validación → siguiente cuatrimestre) y **calificaciones** (captura docente →
+  cierre de acta → corrección en tres pasos → situación académica y resolución de no promovidos).
+- Bandeja de trámites con plazos en días hábiles, constancias con folio, QR y SHA-256 y verificación pública (`/verificar`),
+  configuración en `/admin`, indicadores y bitácora de cambios.
+- Pendiente: P43–P46 (formato de matrícula, carta del tutor, días inhábiles, quién más valida), materias de los planes,
+  regularización/extraordinario, formato 911, bitácoras de autenticación y accesos.
+  Preguntas: `docs/sistema/levantamiento/pendientes-y-preguntas.md`.
