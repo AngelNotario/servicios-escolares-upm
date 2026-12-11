@@ -29,7 +29,6 @@ class DemoCalificacionesSeeder extends Seeder
         }
 
         $t = now();
-        $this->escalaProvisional($t);
 
         $docente = User::query()->where('email', 'docente@demo.test')->firstOrFail();
         $base = DB::table('alumnos')->whereIn('matricula', ['DEMO0001', 'DEMO0002'])->orderBy('matricula')->get();
@@ -63,9 +62,9 @@ class DemoCalificacionesSeeder extends Seeder
                     $acta = DB::table('actas')->where(['grupo_id' => $grupo, 'tipo' => 'ordinaria'])->value('id')
                         ?? DB::table('actas')->insertGetId(['grupo_id' => $grupo, 'tipo' => 'ordinaria', 'estado' => 'abierta', 'created_at' => $t, 'updated_at' => $t]);
 
-                    $nota = ($i + $materia->id) % 7 + 4;            // 4 a 10, determinista
+                    $nota = (($i + $materia->id) % 5 === 0) ? 0 : (($i + $materia->id) % 4) + 7; // 0 o de 7 a 10 (escala oficial), determinista
                     $inscripcion = DB::table('inscripciones_materia')->insertGetId([
-                        'alumno_id' => $alumno, 'grupo_id' => $grupo, 'estado' => $nota >= 6 ? 'acreditada' : 'no_acreditada',
+                        'alumno_id' => $alumno, 'grupo_id' => $grupo, 'estado' => $nota >= 7 ? 'acreditada' : 'no_acreditada',
                         'calificacion_final' => $nota, 'created_at' => $t, 'updated_at' => $t,
                     ]);
                     DB::table('calificaciones')->insert([
@@ -96,16 +95,6 @@ class DemoCalificacionesSeeder extends Seeder
                 'periodo_id' => $demo2->periodo_ingreso_id, 'mensaje' => $mensaje, 'estado' => 'abierta',
                 'clave_unica' => 'demo:'.$tipo.':'.$demo2->id, 'created_at' => $t, 'updated_at' => $t,
             ]);
-        }
-    }
-
-    private function escalaProvisional(\DateTimeInterface $t): void
-    {
-        foreach (['escala_calificacion_maxima' => '10', 'calificacion_minima_aprobatoria' => '6'] as $clave => $valor) {
-            DB::table('parametros_academicos')
-                ->where('clave', $clave)->whereNull('plan_estudio_id')->whereNull('vigente_desde_periodo_id')
-                ->whereNull('valor')
-                ->update(['valor' => $valor, 'confirmado' => false, 'fuente' => 'DEMO local: provisional, no normativa UPM (P24)', 'updated_at' => $t]);
         }
     }
 }

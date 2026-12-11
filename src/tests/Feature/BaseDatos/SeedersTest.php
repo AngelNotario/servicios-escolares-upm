@@ -64,10 +64,10 @@ class SeedersTest extends TestCase
         $this->assertSame(0, DB::table('tramites')->where('folio', 'not like', 'SE-%')->count());
         $sinHistorial = DB::table('tramites as t')->whereNotExists(fn ($q) => $q->from('tramite_historial as h')->whereColumn('h.tramite_id', 't.id')->whereColumn('h.estado_nuevo', 't.estado'))->count();
         $this->assertSame(0, $sinHistorial);
-        // Escala provisional SOLO en local y marcada como no confirmada.
+        // Escala oficial (normas 25ª; Servicios Escolares 11/12/2026): 0 o de 7 a 10.
         $escala = DB::table('parametros_academicos')->where('clave', 'calificacion_minima_aprobatoria')->first();
-        $this->assertSame('6', $escala->valor);
-        $this->assertFalse((bool) $escala->confirmado);
+        $this->assertSame('7', $escala->valor);
+        $this->assertTrue((bool) $escala->confirmado);
         // Los archivos demo existen en el disco privado y son PDF.
         $ruta = DB::table('documentos')->value('ruta');
         $this->assertStringStartsWith('%PDF-1.4', Storage::disk('local')->get($ruta));

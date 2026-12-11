@@ -43,8 +43,10 @@ class SituacionAcademicaService
                 ->where('i.alumno_id', $alumnoId);
 
             $creditos = (float) (clone $inscripciones)->whereIn('i.estado', ['acreditada', 'regularizada'])->sum('m.creditos');
-            $reprobadas = (clone $inscripciones)->where('i.estado', 'reprobada_definitiva')->count();
+            // Servicios Escolares (11/12/2026): el alumno no es promovido cuando DEBE 4 asignaturas
+            // acumuladas; se cuentan todas las que adeuda (no acreditadas, en extraordinario o reprobadas).
             $pendientes = (clone $inscripciones)->whereIn('i.estado', self::PENDIENTES)->count();
+            $reprobadas = $pendientes;
 
             $maximo = $this->parametros->entero('max_reprobadas_acumuladas');
             $umbral = $this->parametros->entero('umbral_riesgo_reprobadas');

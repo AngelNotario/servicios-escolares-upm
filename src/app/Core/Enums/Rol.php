@@ -36,11 +36,15 @@ enum Rol: string
                 Permiso::TramitesPedirInformacion,
                 Permiso::TramitesValidar,
                 Permiso::TramitesEntregar,
-                Permiso::TramitesCancelar,               // TODO(levantamiento P17): provisional
+                Permiso::TramitesCancelar,               // siempre con motivo (P17, 11/12/2026)
+                Permiso::TramitesCapturarPresencial,     // la inscripción también es presencial
                 Permiso::DocumentosVerificar,
                 Permiso::DocumentosEmitir,
                 Permiso::IndicadoresVer,
                 Permiso::CalificacionesVer,
+                Permiso::ActasCerrar,
+                Permiso::CorreccionesAplicar,            // ejecuta la corrección ya autorizada por SAC
+                Permiso::SituacionResolver,              // registra baja o repetición de cuatrimestre
             ],
             self::SecretariaAcademica => [
                 Permiso::TramitesVerTodos,
@@ -49,6 +53,7 @@ enum Rol: string
                 Permiso::DocumentosRevocar,
                 Permiso::IndicadoresVer,
                 Permiso::CalificacionesVer,
+                Permiso::CorreccionesAutorizar,          // visto bueno de SAC (P36, 11/12/2026)
             ],
             self::Admin => [
                 Permiso::TramitesVerTodos,
@@ -61,6 +66,7 @@ enum Rol: string
             // Captura calificaciones solo de sus grupos y con el acta abierta (lo valida CalificacionService).
             self::Docente => [
                 Permiso::CalificacionesCapturar,
+                Permiso::CorreccionesSolicitar,          // después del cierre del acta
             ],
         };
     }

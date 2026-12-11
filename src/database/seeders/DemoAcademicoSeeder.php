@@ -65,7 +65,7 @@ class DemoAcademicoSeeder extends Seeder
 
         $alumnos = [
             ['DEMO0001', 'Alumna Demo', 'Uno', 'XEXX010101MDFXXX01', 'M', $isw, $planIsw, $mod['escolarizada'], null, ['ISW-101' => 9, 'ISW-102' => 8.5, 'ISW-103' => 9.5], 'regular', 0],
-            ['DEMO0002', 'Alumno Demo', 'Dos', 'XEXX010101HDFXXX02', 'H', $lca, $planLca, $mod['dual'], $sede, ['LCA-101' => 5, 'LCA-102' => 8], 'irregular', 0],
+            ['DEMO0002', 'Alumno Demo', 'Dos', 'XEXX010101HDFXXX02', 'H', $lca, $planLca, $mod['dual'], $sede, ['LCA-101' => 0, 'LCA-102' => 8], 'irregular', 0],
         ];
 
         foreach ($alumnos as [$matricula, $nombres, $apellido, $curp, $sexo, $carrera, $plan, $modalidad, $sedeAlumno, $califs, $situacion, $reprobadas]) {
@@ -79,7 +79,7 @@ class DemoAcademicoSeeder extends Seeder
                 $acta = DB::table('actas')->where(['grupo_id' => $grupo, 'tipo' => 'ordinaria'])->value('id')
                     ?? DB::table('actas')->insertGetId(['grupo_id' => $grupo, 'tipo' => 'ordinaria', 'estado' => 'cerrada', 'cerrada_por' => $docente->id, 'cerrada_at' => $t, 'created_at' => $t, 'updated_at' => $t]);
                 // Demo: se toma 6 como mínima aprobatoria SOLO para estos datos ficticios (la oficial es P24).
-                $acredito = $calificacion >= 6;
+                $acredito = $calificacion >= 7; // escala oficial: 0 o de 7 a 10
                 $inscripcion = DB::table('inscripciones_materia')->insertGetId(['alumno_id' => $alumno, 'grupo_id' => $grupo, 'estado' => $acredito ? 'acreditada' : 'no_acreditada', 'calificacion_final' => $calificacion, 'created_at' => $t, 'updated_at' => $t]);
                 DB::table('calificaciones')->insert(['acta_id' => $acta, 'inscripcion_materia_id' => $inscripcion, 'calificacion' => $calificacion, 'capturada_por' => $docente->id, 'capturada_ip' => '127.0.0.1', 'created_at' => $t, 'updated_at' => $t]);
                 if ($acredito) {

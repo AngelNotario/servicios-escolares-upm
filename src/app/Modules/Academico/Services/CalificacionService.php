@@ -41,6 +41,14 @@ class CalificacionService
         if ($calificacion < 0 || $calificacion > $maxima) {
             throw ValidationException::withMessages(['calificacion' => "La calificación debe estar entre 0 y {$this->formato($maxima)}."]);
         }
+        // Normas 25ª: un entero y un decimal, sin redondear. Servicios Escolares (11/12/2026): la escala
+        // aprobatoria va de la mínima a la máxima y lo que no acredita se registra como 0.
+        if (round($calificacion * 10) !== $calificacion * 10) {
+            throw ValidationException::withMessages(['calificacion' => 'La calificación lleva a lo más un decimal, sin redondear (por ejemplo 8.5).']);
+        }
+        if ($calificacion > 0 && $calificacion < $minima) {
+            throw ValidationException::withMessages(['calificacion' => "Una calificación menor a {$this->formato($minima)} se registra como 0 (no acreditada)."]);
+        }
 
         return DB::transaction(function () use ($inscripcionId, $calificacion, $minima, $docente, $ip): array {
             $inscripcion = DB::table('inscripciones_materia')->where('id', $inscripcionId)->lockForUpdate()->first();

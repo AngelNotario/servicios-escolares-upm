@@ -35,17 +35,17 @@ enum EstadoTramite: string
             self::Recibido => [
                 [self::EnRevision, Permiso::TramitesTomarRevision],
                 [self::Rechazado, Permiso::TramitesValidar],
-                ...self::cancelacionProvisional(),
+                ...self::cancelacion(),
             ],
             self::EnRevision => [
                 [self::EsperaInformacion, Permiso::TramitesPedirInformacion],
                 [self::ListoParaEntrega, Permiso::TramitesValidar],
                 [self::Rechazado, Permiso::TramitesValidar],
-                ...self::cancelacionProvisional(),
+                ...self::cancelacion(),
             ],
             self::EsperaInformacion => [
                 [self::EnRevision, Permiso::TramitesCompletarInformacion],
-                ...self::cancelacionProvisional(),
+                ...self::cancelacion(),
             ],
             self::ListoParaEntrega => [
                 [self::Entregado, Permiso::TramitesEntregar],
@@ -62,7 +62,7 @@ enum EstadoTramite: string
      *
      * @return list<array{0: self, 1: Permiso}>
      */
-    private static function cancelacionProvisional(): array
+    private static function cancelacion(): array
     {
         return [[self::Cancelado, Permiso::TramitesCancelar]];
     }
@@ -103,7 +103,8 @@ enum EstadoTramite: string
      */
     public function requiereMotivo(): bool
     {
-        return $this === self::Rechazado || $this === self::EsperaInformacion;
+        // Cancelar cualquier trámite pide motivo (Servicios Escolares, 11/12/2026).
+        return $this === self::Rechazado || $this === self::EsperaInformacion || $this === self::Cancelado;
     }
 
     public function etiqueta(): string

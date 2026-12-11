@@ -66,10 +66,10 @@ class EstadoTramiteTest extends TestCase
         }
     }
 
-    public function test_motivo_obligatorio_al_rechazar_y_al_pedir_informacion(): void
+    public function test_motivo_obligatorio_al_rechazar_pedir_informacion_y_cancelar(): void
     {
         foreach (E::cases() as $estado) {
-            $exige = in_array($estado, [E::Rechazado, E::EsperaInformacion], true);
+            $exige = in_array($estado, [E::Rechazado, E::EsperaInformacion, E::Cancelado], true);
             $this->assertSame($exige, $estado->requiereMotivo(), $estado->value);
         }
     }

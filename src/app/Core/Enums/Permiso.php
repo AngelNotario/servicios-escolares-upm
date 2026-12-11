@@ -28,6 +28,14 @@ enum Permiso: string
     case CalificacionesVer = 'calificaciones.ver';
     case BitacorasVer = 'bitacoras.ver';
 
+    // Respuestas de Servicios Escolares, 11/12/2026 (doc 16).
+    case ActasCerrar = 'actas.cerrar';
+    case CorreccionesSolicitar = 'calificaciones.solicitar_correccion';
+    case CorreccionesAutorizar = 'calificaciones.autorizar_correccion';
+    case CorreccionesAplicar = 'calificaciones.aplicar_correccion';
+    case SituacionResolver = 'alumnos.resolver_situacion';
+    case TramitesCapturarPresencial = 'tramites.capturar_presencial';
+
     /**
      * @return list<string>
      */

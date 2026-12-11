@@ -172,7 +172,7 @@ class TramiteEstadoServiceTest extends TestCase
         $tramite = $this->tramiteRecibido();
         $control = $this->usuarioCon(Rol::ControlEscolar);
 
-        $this->servicio->cambiar($tramite, EstadoTramite::Cancelado, $control);
+        $this->servicio->cambiar($tramite, EstadoTramite::Cancelado, $control, 'El aspirante desistió');
 
         $this->expectException(TransicionInvalidaException::class);
         $this->servicio->cambiar($tramite, EstadoTramite::EnRevision, $control);
@@ -186,7 +186,19 @@ class TramiteEstadoServiceTest extends TestCase
         $this->servicio->cambiar($tramite, EstadoTramite::ListoParaEntrega, $control);
 
         $this->expectException(TransicionInvalidaException::class);
-        $this->servicio->cambiar($tramite, EstadoTramite::Cancelado, $control);
+        $this->servicio->cambiar($tramite, EstadoTramite::Cancelado, $control, 'Ya no se requiere');
+    }
+
+    public function test_cancelar_sin_motivo_no_procede(): void
+    {
+        $tramite = $this->tramiteRecibido();
+
+        $this->expectException(TransicionInvalidaException::class);
+        try {
+            $this->servicio->cambiar($tramite, EstadoTramite::Cancelado, $this->usuarioCon(Rol::ControlEscolar), '   ');
+        } finally {
+            $this->assertSame(EstadoTramite::Recibido, $tramite->fresh()?->estado);
+        }
     }
 
     public function test_transicion_invalida_no_cambia_nada(): void
@@ -212,13 +224,13 @@ class TramiteEstadoServiceTest extends TestCase
         $this->servicio->cambiar($tramite, EstadoTramite::EnRevision, $this->usuarioCon(Rol::Alumno));
     }
 
-    public function test_un_alumno_no_puede_cancelar_provisional_p17(): void
+    public function test_un_alumno_no_puede_cancelar(): void
     {
         $alumno = $this->usuarioCon(Rol::Alumno);
         $tramite = $this->tramiteDe($alumno);
 
         $this->expectException(AuthorizationException::class);
-        $this->servicio->cambiar($tramite, EstadoTramite::Cancelado, $alumno);
+        $this->servicio->cambiar($tramite, EstadoTramite::Cancelado, $alumno, 'Me equivoqué de trámite');
     }
 
     public function test_personal_no_puede_crear_tramites_a_nombre_propio(): void
