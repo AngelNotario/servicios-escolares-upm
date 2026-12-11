@@ -12,10 +12,11 @@
             <strong>Captura deshabilitada.</strong> Servicios Escolares aún no confirma la escala de calificación
             ni la mínima aprobatoria. Puedes consultar tus grupos; la captura se activa cuando se registren.
         </div>
-    @elseif (app()->environment('local'))
-        <div class="alert alert-info small mb-3">
-            Escala vigente: 0 a {{ rtrim(rtrim(number_format($maxima, 2), '0'), '.') }}, mínima aprobatoria {{ rtrim(rtrim(number_format($minima, 2), '0'), '.') }}
-            (valores provisionales del entorno de demostración, no normativa de la UPM).
+    @else
+        <div class="alert alert-info small mb-3 d-flex flex-wrap justify-content-between gap-2">
+            <span>Escala: <strong>0 o de {{ rtrim(rtrim(number_format($minima, 2), '0'), '.') }} a {{ rtrim(rtrim(number_format($maxima, 2), '0'), '.') }}</strong>, con un decimal y sin redondear.
+                Menos de {{ rtrim(rtrim(number_format($minima, 2), '0'), '.') }} se registra como 0 (no acreditada). No hay parciales.</span>
+            <a href="{{ route('academico.correcciones') }}">Mis solicitudes de corrección</a>
         </div>
     @endif
 
@@ -62,13 +63,30 @@
                                             @if ($editable && in_array($alumno->estado, ['inscrita', 'en_curso', 'acreditada', 'no_acreditada'], true))
                                                 <form method="POST" action="{{ route('academico.calificar', $alumno->id) }}" class="d-flex gap-1">
                                                     @csrf
-                                                    <input type="number" name="calificacion" min="0" max="{{ $maxima }}" step="0.01" required
+                                                    <input type="number" name="calificacion" min="0" max="{{ $maxima }}" step="0.1" required
                                                            value="{{ $alumno->calificacion_final }}" class="form-control form-control-sm" style="width: 6rem"
                                                            aria-label="Calificación de {{ $alumno->nombres }} {{ $alumno->primer_apellido }}">
                                                     <button class="btn btn-sm btn-primary">Guardar</button>
                                                 </form>
                                             @else
                                                 {{ $alumno->calificacion_final ?? '—' }}
+                                                @if ($grupo->acta === 'cerrada' && $alumno->calificacion_final !== null)
+                                                    @if ($alumno->correccion)
+                                                        <div><span class="badge text-bg-warning">Corrección {{ $alumno->correccion === 'solicitada' ? 'en espera de SAC' : 'autorizada' }}</span></div>
+                                                    @else
+                                                        @can('calificaciones.solicitar_correccion')
+                                                            <details class="mt-1">
+                                                                <summary class="small link-primary" style="cursor: pointer">Solicitar corrección</summary>
+                                                                <form method="POST" action="{{ route('academico.correcciones.solicitar', $alumno->id) }}" class="mt-1">
+                                                                    @csrf
+                                                                    <input type="number" name="calificacion" min="0" max="{{ $maxima }}" step="0.1" required class="form-control form-control-sm mb-1" style="width: 6rem" aria-label="Calificación correcta">
+                                                                    <input type="text" name="motivo" required maxlength="1000" class="form-control form-control-sm mb-1" placeholder="Motivo" aria-label="Motivo de la corrección">
+                                                                    <button class="btn btn-sm btn-outline-primary">Enviar a Servicios Escolares</button>
+                                                                </form>
+                                                            </details>
+                                                        @endcan
+                                                    @endif
+                                                @endif
                                             @endif
                                         </td>
                                         <td>@include('modules.academico.partials.estado-materia', ['estado' => $alumno->estado])</td>

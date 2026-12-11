@@ -34,6 +34,7 @@ class AcademicoController extends Controller
     public function calificar(Request $request, int $inscripcion, CalificacionService $servicio): RedirectResponse
     {
         $datos = $request->validate(['calificacion' => ['required', 'numeric', 'min:0', 'max:100']]);
+        // El valor exacto (0 o de 7 a 10, un decimal) lo valida CalificacionService.
 
         $resultado = $servicio->capturar($inscripcion, (float) $datos['calificacion'], $request->user(), $request->ip());
 
@@ -63,6 +64,8 @@ class AcademicoController extends Controller
                 ->join('personas as p', 'p.id', '=', 'a.persona_id')
                 ->where('i.grupo_id', $grupo->id)
                 ->select('i.id', 'a.matricula', 'p.nombres', 'p.primer_apellido', 'p.segundo_apellido', 'i.calificacion_final', 'i.estado')
+                ->selectSub(fn ($q) => $q->from('correcciones_calificacion as co')->join('calificaciones as c', 'c.id', '=', 'co.calificacion_id')
+                    ->whereColumn('c.inscripcion_materia_id', 'i.id')->whereIn('co.estado', ['solicitada', 'autorizada'])->limit(1)->select('co.estado'), 'correccion')
                 ->orderBy('p.primer_apellido')->orderBy('p.nombres')
                 ->get()
             : collect();

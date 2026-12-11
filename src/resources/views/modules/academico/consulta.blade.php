@@ -6,6 +6,7 @@
     <x-encabezado-modulo seccion="Servicios Escolares" titulo="Gestión académica">
         Materias, calificaciones y reinscripciones de los alumnos.
     </x-encabezado-modulo>
+    @include('modules.academico.partials.navegacion')
 
     <form method="GET" class="row g-2 align-items-end mb-3">
         <div class="col-sm-6 col-md-4">
