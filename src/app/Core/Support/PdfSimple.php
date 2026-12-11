@@ -50,7 +50,8 @@ class PdfSimple
      */
     public function qr(string $contenido, float $x, float $y, float $lado): self
     {
-        $matriz = Encoder::encode($contenido, ErrorCorrectionLevel::M(), 'UTF-8')->getMatrix();
+        // Sin ECI (codificación por omisión): los lectores de los teléfonos lo leen mejor; la URL es ASCII.
+        $matriz = Encoder::encode($contenido, ErrorCorrectionLevel::M())->getMatrix();
         $n = $matriz->getWidth();
         $modulo = $lado / ($n + 8);   // 4 módulos de margen por lado
         $rectangulos = [];
