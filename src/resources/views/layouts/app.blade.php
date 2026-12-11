@@ -52,8 +52,11 @@
                         <a class="nav-link dropdown-toggle {{ $ruta('validacion.*', 'documentos.*', 'academico.*') }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gestión escolar</a>
                         <ul class="dropdown-menu">
                             @canany(['tramites.tomar_revision', 'tramites.validar'])
-                                <li><a class="dropdown-item" href="{{ route('validacion.index') }}">Validación académica</a></li>
+                                <li><a class="dropdown-item" href="{{ route('validacion.index') }}">Bandeja de trámites</a></li>
                             @endcanany
+                            @can('tramites.capturar_presencial')
+                                <li><a class="dropdown-item" href="{{ route('validacion.presencial.create') }}">Solicitud en ventanilla</a></li>
+                            @endcan
                             @canany(['documentos.verificar', 'documentos.emitir', 'documentos.revocar'])
                                 <li><a class="dropdown-item" href="{{ route('documentos.index') }}">Revisión de documentos</a></li>
                             @endcanany

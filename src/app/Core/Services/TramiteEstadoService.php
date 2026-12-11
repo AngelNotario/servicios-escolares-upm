@@ -42,6 +42,7 @@ class TramiteEstadoService
             ]);
             $tramite->folio = $this->folios->siguiente();
             $tramite->estado = EstadoTramite::Recibido;
+            $tramite->vence_el = $this->vencimiento($tipo, EstadoTramite::Recibido);
             $tramite->save();
 
             $this->registrar($tramite, null, EstadoTramite::Recibido, $solicitante, null);
@@ -81,6 +82,7 @@ class TramiteEstadoService
 
             Tramite::conCambioDeEstadoAutorizado(function () use ($actual, $destino): void {
                 $actual->estado = $destino;
+                $actual->vence_el = $this->vencimiento($actual->tipo()->firstOrFail(), $destino);
                 $actual->save();
             });
 
@@ -90,6 +92,20 @@ class TramiteEstadoService
 
             return $tramite;
         });
+    }
+
+    /**
+     * Fecha límite de la etapa: Servicios Escolares atiende (recibido, en revisión) y el solicitante
+     * responde (espera de información) dentro de los días hábiles del tipo de trámite.
+     */
+    private function vencimiento(TipoTramite $tipo, EstadoTramite $estado): ?string
+    {
+        $conPlazo = [EstadoTramite::Recibido, EstadoTramite::EnRevision, EstadoTramite::EsperaInformacion];
+        if ($tipo->dias_atencion === null || ! in_array($estado, $conPlazo, true)) {
+            return null;
+        }
+
+        return DiasHabiles::sumar(now(config('escolares.zona_horaria')), (int) $tipo->dias_atencion)->toDateString();
     }
 
     private function autorizar(User $usuario, Permiso $permiso, Tramite $tramite, EstadoTramite $destino): void

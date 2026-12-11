@@ -26,14 +26,18 @@ class SolicitudIngresoService
     /**
      * @param  array<string, mixed>  $datos  Datos ya validados por SolicitudIngresoRequest.
      */
-    public function registrar(User $aspirante, Convocatoria $convocatoria, array $datos): Preregistro
+    /**
+     * @param  array<string, mixed>  $datos
+     * @param  User|null  $capturadoPor  Personal de Servicios Escolares cuando la solicitud se recibe en ventanilla.
+     */
+    public function registrar(User $aspirante, Convocatoria $convocatoria, array $datos, ?User $capturadoPor = null): Preregistro
     {
         $tipo = TipoTramite::query()->where('clave', self::CLAVE_TIPO)->where('activo', true)->first();
         if ($tipo === null) {
             throw ValidationException::withMessages(['solicitud' => 'La solicitud de ingreso no está disponible por ahora.']);
         }
 
-        return DB::transaction(function () use ($aspirante, $convocatoria, $datos, $tipo): Preregistro {
+        return DB::transaction(function () use ($aspirante, $convocatoria, $datos, $tipo, $capturadoPor): Preregistro {
             $persona = $this->persona($aspirante, $datos);
 
             $yaExiste = Preregistro::query()
@@ -49,7 +53,13 @@ class SolicitudIngresoService
                 'convocatoria_id' => $convocatoria->id,
                 'carrera_id' => (int) $datos['carrera_id'],
                 'modalidad_id' => (int) $datos['modalidad_id'],
-            ], $convocatoria->periodo->clave ?? null);
+            ] + ($capturadoPor ? ['capturado_por' => $capturadoPor->id] : []), $convocatoria->periodo->clave ?? null);
+
+            if ($capturadoPor) {
+                // La inscripción puede ser en línea o presencial (Servicios Escolares, 11/12/2026).
+                $tramite->canal = 'presencial';
+                $tramite->save();
+            }
 
             return Preregistro::create([
                 'folio' => $tramite->folio,

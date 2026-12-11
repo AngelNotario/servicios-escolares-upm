@@ -43,7 +43,7 @@ class InicioController extends Controller
             ->join('tipos_tramite as tt', 'tt.id', '=', 't.tipo_tramite_id')
             ->join('users as u', 'u.id', '=', 't.solicitante_id')
             ->whereIn('t.estado', array_map(fn ($e) => $e->value, self::ACTIVOS))
-            ->select('t.folio', 't.estado', 't.created_at', 'tt.nombre as tipo', 'u.name as solicitante')
+            ->select('t.uuid', 't.folio', 't.estado', 't.created_at', 'tt.nombre as tipo', 'u.name as solicitante')
             ->orderBy('t.created_at')
             ->limit(10)
             ->get();

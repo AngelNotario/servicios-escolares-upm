@@ -42,6 +42,7 @@ class Tramite extends Model
         return [
             'estado' => EstadoTramite::class,
             'datos' => 'array',
+            'vence_el' => 'date',
         ];
     }
 
@@ -105,6 +106,11 @@ class Tramite extends Model
     /**
      * @return HasMany<TramiteHistorial, $this>
      */
+    public function vencido(): bool
+    {
+        return $this->vence_el !== null && $this->vence_el->lt(now(config('escolares.zona_horaria'))->startOfDay());
+    }
+
     public function historial(): HasMany
     {
         return $this->hasMany(TramiteHistorial::class)->orderBy('created_at')->orderBy('id');

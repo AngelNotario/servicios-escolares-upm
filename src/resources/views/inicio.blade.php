@@ -26,14 +26,16 @@
         </div>
 
         <section class="card"><div class="card-body">
-            <h2 class="h6">Trámites más antiguos por atender</h2>
-            <p class="small text-body-secondary">Las acciones de validación (tomar, pedir información, aprobar, rechazar) se completan en la bandeja de validación académica, en desarrollo.</p>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h6 mb-0">Trámites más antiguos por atender</h2>
+                <a href="{{ route('validacion.index') }}" class="btn btn-sm btn-primary">Abrir la bandeja</a>
+            </div>
             @if ($pendientes->isEmpty())
                 <p class="text-body-secondary mb-0">No hay trámites pendientes.</p>
             @else
                 <div class="table-responsive">
                     <table class="table align-middle mb-0">
-                        <thead><tr><th>Folio</th><th>Trámite</th><th>Solicitante</th><th>Recibido</th><th>Estado</th></tr></thead>
+                        <thead><tr><th>Folio</th><th>Trámite</th><th>Solicitante</th><th>Recibido</th><th>Estado</th><th></th></tr></thead>
                         <tbody>
                         @foreach ($pendientes as $tramite)
                             @php($estado = \App\Core\Enums\EstadoTramite::from($tramite->estado))
@@ -43,6 +45,7 @@
                                 <td>{{ $tramite->solicitante }}</td>
                                 <td class="small text-nowrap">{{ \Illuminate\Support\Carbon::parse($tramite->created_at)->timezone(config('escolares.zona_horaria'))->format('d/m/Y') }}</td>
                                 <td><span class="badge text-bg-{{ $estado->color() }}">{{ $estado->etiqueta() }}</span></td>
+                                <td class="text-end"><a href="{{ route('validacion.show', $tramite->uuid) }}" class="btn btn-sm btn-outline-primary">Atender</a></td>
                             </tr>
                         @endforeach
                         </tbody>

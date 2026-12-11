@@ -59,7 +59,7 @@ class AccesoPorRolTest extends TestCase
         $this->actingAs($this->usuarioCon(Rol::ControlEscolar))
             ->get('/inicio')
             ->assertOk()
-            ->assertSee('Validación académica')
+            ->assertSee('Bandeja de trámites')
             ->assertDontSee('Mis trámites');
     }
 }

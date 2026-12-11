@@ -3,9 +3,16 @@
 @section('titulo', 'Solicitud de ingreso')
 
 @section('contenido')
+    @php($presencial = $presencial ?? false)
     <div class="mb-4">
-        <h1 class="h3 mb-1">Solicitud de ingreso</h1>
-        <p class="text-body-secondary mb-0">Completa el formulario para iniciar tu proceso de admisión.</p>
+        @if ($presencial)
+            <a href="{{ route('validacion.index') }}" class="small">← Bandeja de trámites</a>
+            <h1 class="h3 mb-1">Solicitud de ingreso en ventanilla</h1>
+            <p class="text-body-secondary mb-0">Captura los datos del aspirante que acude en persona. Si su correo no tiene cuenta, el sistema la crea con una contraseña temporal para que siga su folio en línea.</p>
+        @else
+            <h1 class="h3 mb-1">Solicitud de ingreso</h1>
+            <p class="text-body-secondary mb-0">Completa el formulario para iniciar tu proceso de admisión.</p>
+        @endif
     </div>
 
     @if ($convocatoria === null)
@@ -26,7 +33,7 @@
             <div class="alert alert-danger" role="alert">Revisa los campos marcados en rojo.</div>
         @endif
 
-        <form method="POST" action="{{ route('alumno.ingreso.store') }}" novalidate>
+        <form method="POST" action="{{ $presencial ? route('validacion.presencial.store') : route('alumno.ingreso.store') }}" novalidate>
             @csrf
 
             <section class="card mb-4">
@@ -56,7 +63,7 @@
                 <div class="card-body">
                     <h2 class="h5 d-flex align-items-center gap-2 mb-3"><span class="seccion-numero">2</span> Datos de contacto</h2>
                     <div class="row g-3">
-                        <x-campo nombre="correo" etiqueta="Correo electrónico" tipo="email" requerido maxlength="150" autocomplete="email" placeholder="ejemplo@correo.com" :valor="$persona?->correo ?? auth()->user()->email" />
+                        <x-campo nombre="correo" etiqueta="Correo electrónico" tipo="email" requerido maxlength="150" autocomplete="email" placeholder="ejemplo@correo.com" :valor="$persona?->correo ?? ($presencial ? null : auth()->user()->email)" />
                         <x-campo nombre="telefono" etiqueta="Teléfono celular" tipo="tel" requerido maxlength="10" inputmode="numeric" placeholder="10 dígitos" :valor="$persona?->telefono" />
                         <div class="col-md-4">
                             <label for="entidad_residencia" class="form-label">Estado de residencia <span class="text-danger">*</span></label>
