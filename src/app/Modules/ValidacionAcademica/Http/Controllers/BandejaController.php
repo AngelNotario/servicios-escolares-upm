@@ -11,6 +11,8 @@ use App\Core\Services\TramiteEstadoService;
 use App\Http\Controllers\Controller;
 use App\Models\Documento;
 use App\Models\User;
+use App\Modules\Documentos\Services\EmisionDocumentoService;
+use App\Modules\Solicitudes\Services\ReinscripcionService;
 use App\Modules\ValidacionAcademica\Services\IngresoService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -69,11 +71,11 @@ class BandejaController extends Controller
         ]);
     }
 
-    public function show(Request $request, Tramite $tramite, IngresoService $ingreso): View
+    public function show(Request $request, Tramite $tramite, IngresoService $ingreso, ReinscripcionService $reinscripciones): View
     {
         $tramite->load(['tipo', 'solicitante.persona', 'historial.usuario']);
         $preregistro = $ingreso->preregistro($tramite);
-        $persona = $preregistro?->persona ?? $tramite->solicitante?->persona;
+        $persona = $preregistro->persona ?? $tramite->solicitante->persona;
 
         $documentos = $persona
             ? Documento::query()->with(['tipo', 'ultimaVerificacion.verificador'])->where('persona_id', $persona->id)->latest()->get()
@@ -92,12 +94,19 @@ class BandejaController extends Controller
             'requisitos' => $preregistro ? $ingreso->requisitos($preregistro) : collect(),
             'esMenor' => $preregistro ? $ingreso->esMenor($preregistro) : false,
             'acciones' => $this->acciones($tramite, $request->user()),
+            'reinscripcion' => $reinscripcion = ReinscripcionService::esReinscripcion($tramite)
+                ? DB::table('reinscripciones as r')->join('periodos as pe', 'pe.id', '=', 'r.periodo_id')->where('r.tramite_id', $tramite->id)->first(['r.*', 'pe.nombre as periodo'])
+                : null,
+            'requisitosReinscripcion' => $reinscripcion ? $reinscripciones->requisitos($reinscripcion) : collect(),
+            'emitidos' => DB::table('documentos_emitidos')->where('tramite_id', $tramite->id)->orderByDesc('id')->get(),
+            'puedeEmitir' => $tramite->tipo->clave === 'CONSTANCIA_ESTUDIOS' && $tramite->estado === EstadoTramite::EnRevision
+                && $request->user()->can(Permiso::DocumentosEmitir->value) && $request->user()->can(Permiso::TramitesValidar->value),
             'puedeAsignarMatricula' => $preregistro !== null && $alumno === null
                 && $tramite->estado === EstadoTramite::EnRevision && $request->user()->can(Permiso::TramitesValidar->value),
         ]);
     }
 
-    public function mover(Request $request, Tramite $tramite, TramiteEstadoService $servicio, IngresoService $ingreso): RedirectResponse
+    public function mover(Request $request, Tramite $tramite, TramiteEstadoService $servicio, IngresoService $ingreso, ReinscripcionService $reinscripciones): RedirectResponse
     {
         $datos = $request->validate([
             'destino' => ['required', Rule::in(EstadoTramite::valores())],
@@ -110,11 +119,15 @@ class BandejaController extends Controller
         if ($destino === EstadoTramite::ListoParaEntrega && IngresoService::esIngreso($tramite)) {
             return back()->withErrors(['destino' => 'Para validar una solicitud de ingreso asigna la matrícula.']);
         }
+        if ($destino === EstadoTramite::ListoParaEntrega && $tramite->tipo->clave === 'CONSTANCIA_ESTUDIOS') {
+            return back()->withErrors(['destino' => 'Para validar una constancia, emítela.']);
+        }
 
         try {
-            DB::transaction(function () use ($servicio, $ingreso, $tramite, $destino, $request, $datos): void {
+            DB::transaction(function () use ($servicio, $ingreso, $reinscripciones, $tramite, $destino, $request, $datos): void {
                 $servicio->cambiar($tramite, $destino, $request->user(), $datos['motivo'] ?? null);
                 $ingreso->reflejarCierre($tramite, $destino, $request->user(), $datos['motivo'] ?? null);
+                $reinscripciones->reflejar($tramite, $destino, $request->user(), $request->ip());
             });
         } catch (TransicionInvalidaException $e) {
             return back()->withInput()->withErrors(['motivo' => $e->getMessage()]);
@@ -138,6 +151,15 @@ class BandejaController extends Controller
             ->with('status', 'Matrícula '.strtoupper(trim($datos['matricula'])).' asignada. El aspirante ya es alumno.');
     }
 
+    public function emitir(Request $request, Tramite $tramite, EmisionDocumentoService $emision): RedirectResponse
+    {
+        $tramite->loadMissing('tipo');
+        $documento = $emision->emitir($tramite, EmisionDocumentoService::CONSTANCIA, $request->user());
+
+        return redirect()->route('validacion.show', $tramite)
+            ->with('status', "Constancia emitida. Código de verificación {$documento->codigoVerificacion}; el alumno ya puede descargarla.");
+    }
+
     /**
      * Cambios de estado que este usuario puede hacer desde el estado actual.
      *
@@ -151,7 +173,7 @@ class BandejaController extends Controller
             if ($permiso === null || $permiso === Permiso::TramitesCompletarInformacion || ! $usuario->can($permiso->value)) {
                 continue;
             }
-            if ($destino === EstadoTramite::ListoParaEntrega && IngresoService::esIngreso($tramite)) {
+            if ($destino === EstadoTramite::ListoParaEntrega && (IngresoService::esIngreso($tramite) || $tramite->tipo->clave === 'CONSTANCIA_ESTUDIOS')) {
                 continue;
             }
             $acciones[] = ['destino' => $destino, 'motivo' => $destino->requiereMotivo()];

@@ -71,6 +71,38 @@
                 </section>
             @endif
 
+            @if ($reinscripcion)
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="h5">Reinscripción</h2>
+                        <p class="small mb-2">{{ $reinscripcion->periodo }} · pasa a {{ $reinscripcion->cuatrimestre }}.º cuatrimestre · {{ ucfirst(str_replace('_', ' ', $reinscripcion->estado)) }}</p>
+                        <ul class="list-unstyled small mb-0">
+                            @foreach ($requisitosReinscripcion as $r)
+                                @php($color = ['valido' => 'success', 'pendiente' => 'warning', 'rechazado' => 'danger', 'falta' => 'secondary'][$r['estado']])
+                                @php($texto = ['valido' => 'Validado', 'pendiente' => 'Por revisar', 'rechazado' => 'Con observaciones', 'falta' => 'No entregado'][$r['estado']])
+                                <li class="d-flex justify-content-between border-bottom py-1">
+                                    <span>{{ $r['nombre'] }}{{ $r['obligatorio'] ? '' : ' (si aplica)' }}</span>
+                                    <span class="badge text-bg-{{ $color }}">{{ $texto }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </section>
+            @endif
+
+            @if ($emitidos->isNotEmpty())
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="h5">Documentos emitidos</h2>
+                        @foreach ($emitidos as $e)
+                            <p class="small mb-1">Código <a href="{{ route('verificar.mostrar', $e->codigo_verificacion) }}" target="_blank" rel="noopener" class="folio">{{ $e->codigo_verificacion }}</a>
+                                · {{ $e->revocado_at ? 'Revocado: '.$e->motivo_revocacion : 'Vigente' }}</p>
+                            <p class="small text-body-secondary mb-2 text-break">SHA-256 {{ $e->sha256 }}</p>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+
             @if ($alumno)
                 <section class="card mb-4 border-success">
                     <div class="card-body">
@@ -146,6 +178,19 @@
                                 <label class="form-check-label small" for="condicionada">Inscripción condicionada (adeuda el certificado; firmó la carta compromiso)</label>
                             </div>
                             <button class="btn btn-primary w-100">Asignar matrícula</button>
+                        </form>
+                    </div>
+                </section>
+            @endif
+
+            @if ($puedeEmitir)
+                <section class="card mb-4 border-primary">
+                    <div class="card-body">
+                        <h2 class="h5">Emitir constancia de estudios</h2>
+                        <p class="small text-body-secondary">Se genera el PDF con folio, código QR y huella SHA-256; cualquiera puede verificarlo en línea. El trámite pasa a «Listo para entrega» y el alumno lo descarga.</p>
+                        <form method="POST" action="{{ route('validacion.emitir', $tramite) }}">
+                            @csrf
+                            <button class="btn btn-primary w-100">Emitir constancia</button>
                         </form>
                     </div>
                 </section>

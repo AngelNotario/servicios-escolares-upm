@@ -23,6 +23,8 @@ use LogicException;
  * @property EstadoTramite $estado
  * @property string|null $periodo
  * @property array<string, mixed>|null $datos
+ * @property string $canal en_linea | presencial
+ * @property Carbon|null $vence_el
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
@@ -103,14 +105,15 @@ class Tramite extends Model
         return $this->belongsTo(User::class, 'solicitante_id');
     }
 
-    /**
-     * @return HasMany<TramiteHistorial, $this>
-     */
+    /** El plazo de la etapa actual (días hábiles) ya pasó. */
     public function vencido(): bool
     {
         return $this->vence_el !== null && $this->vence_el->lt(now(config('escolares.zona_horaria'))->startOfDay());
     }
 
+    /**
+     * @return HasMany<TramiteHistorial, $this>
+     */
     public function historial(): HasMany
     {
         return $this->hasMany(TramiteHistorial::class)->orderBy('created_at')->orderBy('id');

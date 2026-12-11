@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Core\Contracts\EmisionDocumentoContract;
 use App\Core\Contracts\PadronAlumnosContract;
 use App\Core\Padron\FakePadronAlumnos;
 use App\Core\Padron\PadronAlumnosBaseDatos;
 use App\Core\Services\FolioService;
 use App\Core\Services\TramiteEstadoService;
+use App\Modules\Documentos\Services\EmisionDocumentoService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 
@@ -27,6 +29,7 @@ class CoreServiceProvider extends ServiceProvider
 
         $this->app->singleton(FolioService::class);
         $this->app->singleton(TramiteEstadoService::class);
+        $this->app->bind(EmisionDocumentoContract::class, EmisionDocumentoService::class);
 
         $this->app->singleton(PadronAlumnosContract::class, function () {
             if (config('padron.driver') === 'fake') {

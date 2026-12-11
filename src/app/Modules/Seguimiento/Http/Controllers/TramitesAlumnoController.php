@@ -10,6 +10,7 @@ use App\Models\Preregistro;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 /**
@@ -42,6 +43,7 @@ class TramitesAlumnoController extends Controller
             'preregistro' => Preregistro::query()->where('folio', $tramite->folio)->with(['carrera', 'modalidad', 'convocatoria.periodo'])->first(),
             'motivoPendiente' => $tramite->estado === EstadoTramite::EsperaInformacion ? $ultimo?->motivo : null,
             'pasos' => [EstadoTramite::Recibido, EstadoTramite::EnRevision, EstadoTramite::ListoParaEntrega, EstadoTramite::Entregado],
+            'documentoEmitido' => DB::table('documentos_emitidos')->where('tramite_id', $tramite->id)->whereNull('revocado_at')->exists(),
         ]);
     }
 

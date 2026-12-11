@@ -97,11 +97,11 @@ class IngresoService
                 ->first(['id', 'estado']);
 
             return [
-                'clave' => $pedido->clave,
-                'nombre' => $pedido->nombre,
+                'clave' => (string) $pedido->clave,
+                'nombre' => (string) $pedido->nombre,
                 'obligatorio' => (bool) $pedido->obligatorio,
-                'estado' => $documento->estado ?? 'falta',
-                'documento_id' => $documento->id ?? null,
+                'estado' => $documento === null ? 'falta' : (string) $documento->estado,
+                'documento_id' => $documento === null ? null : (int) $documento->id,
             ];
         });
     }

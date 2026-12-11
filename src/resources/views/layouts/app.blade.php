@@ -29,6 +29,7 @@
                     @if ($esAlumnoInscrito)
                         <li class="nav-item"><a class="nav-link {{ $ruta('alumno.panel') }}" href="{{ route('alumno.panel') }}">Mi trayectoria</a></li>
                         <li class="nav-item"><a class="nav-link {{ $ruta('alumno.historial') }}" href="{{ route('alumno.historial') }}">Historial</a></li>
+                        <li class="nav-item"><a class="nav-link {{ $ruta('alumno.reinscripcion.*') }}" href="{{ route('alumno.reinscripcion.index') }}">Reinscripción</a></li>
                     @else
                         <li class="nav-item"><a class="nav-link {{ $ruta('alumno.panel', 'alumno.ingreso.*') }}" href="{{ route('alumno.panel') }}">Mi solicitud</a></li>
                         @can('tramites.crear')
@@ -59,6 +60,7 @@
                             @endcan
                             @canany(['documentos.verificar', 'documentos.emitir', 'documentos.revocar'])
                                 <li><a class="dropdown-item" href="{{ route('documentos.index') }}">Revisión de documentos</a></li>
+                                <li><a class="dropdown-item" href="{{ route('documentos.emitidos') }}">Documentos emitidos</a></li>
                             @endcanany
                             @can('calificaciones.ver')
                                 <li><a class="dropdown-item" href="{{ route('academico.index') }}">Académico</a></li>
@@ -82,7 +84,7 @@
                             @endcan
                             @can('documentos.revocar')
                                 @cannot('documentos.emitir')
-                                    <li><a class="dropdown-item" href="{{ route('documentos.index') }}">Documentos</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('documentos.emitidos') }}">Documentos emitidos</a></li>
                                 @endcannot
                             @endcan
                         </ul>

@@ -5,9 +5,11 @@ namespace App\Modules\Documentos\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Documento;
 use App\Modules\Documentos\Services\DocumentoService;
+use App\Modules\Documentos\Services\EmisionDocumentoService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -68,5 +70,26 @@ class DocumentosController extends Controller
         $mensaje = $datos['resultado'] === 'valido' ? 'validado' : 'marcado con observaciones';
 
         return back()->with('status', "Documento «{$documento->tipo->nombre}» {$mensaje}.");
+    }
+
+    public function emitidos(Request $request): View
+    {
+        $emitidos = DB::table('documentos_emitidos as d')
+            ->join('tramites as t', 't.id', '=', 'd.tramite_id')
+            ->join('users as e', 'e.id', '=', 'd.emitido_por')
+            ->leftJoin('users as s', 's.id', '=', 't.solicitante_id')
+            ->select('d.*', 't.folio', 't.uuid as tramite_uuid', 'e.name as emisor', 's.name as solicitante')
+            ->orderByDesc('d.emitido_at')
+            ->paginate(25);
+
+        return view('modules.documentos.emitidos', compact('emitidos'));
+    }
+
+    public function revocar(Request $request, string $codigo, EmisionDocumentoService $emision): RedirectResponse
+    {
+        $datos = $request->validate(['motivo' => ['required', 'string', 'max:500']]);
+        $emision->revocar($codigo, $datos['motivo'], $request->user());
+
+        return back()->with('status', 'Documento revocado: la verificación pública ya lo muestra como no válido.');
     }
 }

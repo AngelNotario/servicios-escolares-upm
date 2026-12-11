@@ -15,6 +15,9 @@ Route::prefix('documentos')
     ->group(function () {
         Route::get('/', [DocumentosController::class, 'index'])->name('index');
         Route::get('/{documento}/archivo', [DocumentosController::class, 'archivo'])->name('archivo');
+        Route::get('/emitidos', [DocumentosController::class, 'emitidos'])->name('emitidos');
+        Route::post('/emitidos/{codigo}/revocar', [DocumentosController::class, 'revocar'])
+            ->middleware('permission:'.Permiso::DocumentosRevocar->value)->name('emitidos.revocar');
         Route::post('/{documento}/verificar', [DocumentosController::class, 'verificar'])
             ->middleware('permission:'.Permiso::DocumentosVerificar->value)
             ->name('verificar');

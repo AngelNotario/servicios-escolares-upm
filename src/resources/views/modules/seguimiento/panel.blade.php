@@ -7,6 +7,10 @@
         Hola, {{ $persona?->nombres ?? auth()->user()->name }}. {{ $alumno ? 'Tus trámites y tu avance académico.' : 'Tu solicitud de ingreso, tus documentos y tus trámites.' }}
     </x-encabezado-modulo>
 
+    @if ($errors->any())
+        <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+    @endif
+
     @if ($pendientesDeInformacion > 0)
         <div class="alert alert-warning">
             <strong>Servicios Escolares te pidió información.</strong>
@@ -26,8 +30,20 @@
                         <div class="small">Situación: <strong>{{ ucfirst(str_replace('_', ' ', $alumno->situacion_academica)) }}</strong>
                             · créditos {{ rtrim(rtrim($alumno->creditos_acumulados, '0'), '.') ?: '0' }}@if ($avance !== null) ({{ $avance }} % del plan)@endif</div>
                     </div>
-                    <a href="{{ route('alumno.historial') }}" class="btn btn-outline-primary btn-sm">Ver historial y calificaciones</a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ route('alumno.historial') }}" class="btn btn-outline-primary btn-sm">Historial y calificaciones</a>
+                        <a href="{{ route('alumno.reinscripcion.index') }}" class="btn btn-outline-primary btn-sm">Reinscripción</a>
+                        @can('tramites.crear')
+                            <form method="POST" action="{{ route('alumno.constancias.store') }}">
+                                @csrf
+                                <button class="btn btn-primary btn-sm">Solicitar constancia de estudios</button>
+                            </form>
+                        @endcan
+                    </div>
                 </div></section>
+                @if ($alumno->inscripcion_condicionada ?? false)
+                    <div class="alert alert-warning mt-3 mb-0">Tu inscripción es <strong>condicionada</strong>: entrega tu certificado de bachillerato en Servicios Escolares a más tardar el {{ \Illuminate\Support\Carbon::parse($alumno->certificado_limite)->format('d/m/Y') }}.</div>
+                @endif
             </div>
         @endif
         @unless ($alumno)

@@ -22,7 +22,12 @@
             <p class="mb-0">Folio <span class="folio fw-semibold">{{ $tramite->folio }}</span> ·
                 <span class="badge text-bg-{{ $estado->color() }}">{{ $estado->etiqueta() }}</span></p>
         </div>
-        <a href="{{ route('alumno.tramites.comprobante', $tramite) }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener">Comprobante para imprimir</a>
+        <div class="d-flex gap-2">
+            @if ($documentoEmitido)
+                <a href="{{ route('alumno.tramites.documento', $tramite) }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Descargar constancia (PDF)</a>
+            @endif
+            <a href="{{ route('alumno.tramites.comprobante', $tramite) }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener">Comprobante para imprimir</a>
+        </div>
     </div>
 
     @if ($indiceActual !== null)
@@ -37,11 +42,18 @@
         <div class="alert alert-{{ $estado->color() }}">Este trámite está <strong>{{ strtolower($estado->etiqueta()) }}</strong>.</div>
     @endif
 
+    @if ($tramite->vence_el && in_array($estado, [\App\Core\Enums\EstadoTramite::Recibido, \App\Core\Enums\EstadoTramite::EnRevision], true))
+        <p class="small text-body-secondary">Servicios Escolares atiende este trámite a más tardar el {{ $tramite->vence_el->format('d/m/Y') }} (días hábiles).</p>
+    @endif
+
     @if ($motivoPendiente !== null)
         <section class="card border-warning mb-4">
             <div class="card-body">
                 <h2 class="h5">Servicios Escolares necesita información</h2>
                 <p class="mb-3"><strong>Qué falta:</strong> {{ $motivoPendiente }}</p>
+                @if ($tramite->vence_el)
+                    <p class="small mb-3">Responde a más tardar el <strong>{{ $tramite->vence_el->format('d/m/Y') }}</strong>.</p>
+                @endif
                 @can('tramites.completar_informacion')
                     <form method="POST" action="{{ route('alumno.tramites.completar', $tramite) }}">
                         @csrf

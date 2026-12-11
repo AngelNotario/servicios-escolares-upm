@@ -35,7 +35,7 @@ class PanelAlumnoController extends Controller
         $alumno = $persona
             ? DB::table('alumnos as a')->join('carreras as c', 'c.id', '=', 'a.carrera_id')->join('planes_estudio as pl', 'pl.id', '=', 'a.plan_estudio_id')
                 ->where('a.persona_id', $persona->id)
-                ->first(['a.matricula', 'a.cuatrimestre_actual', 'a.situacion_academica', 'a.creditos_acumulados', 'c.nombre as carrera', 'pl.total_creditos'])
+                ->first(['a.matricula', 'a.cuatrimestre_actual', 'a.situacion_academica', 'a.creditos_acumulados', 'a.inscripcion_condicionada', 'a.certificado_limite', 'c.nombre as carrera', 'pl.total_creditos'])
             : null;
 
         return view('modules.seguimiento.panel', [

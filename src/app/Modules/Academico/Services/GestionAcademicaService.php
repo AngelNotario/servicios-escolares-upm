@@ -134,9 +134,7 @@ class GestionAcademicaService
         });
     }
 
-    /**
-     * @param  'baja'|'repetir_cuatrimestre'  $resolucion
-     */
+    /** $resolucion: 'baja' o 'repetir_cuatrimestre'. */
     public function resolverSituacion(int $alumnoId, string $resolucion, string $motivo, User $por, ?string $ip): void
     {
         $this->exigir($por, Permiso::SituacionResolver, 'resolver la situación académica');
